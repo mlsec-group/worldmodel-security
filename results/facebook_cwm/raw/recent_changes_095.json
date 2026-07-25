@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/095.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,4 +1 @@\n-H\u00e9llo W\u00f6rld \u2014 this is a t\u00e9st with \u00fcnicode\n-ch\u00e4racters and a ver\u00ff l\u00f2ng line that\n-should be wrapped by fmt\n-3+5 words in first wrapped line\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "H\u00e9llo W\u00f6rld \u2014 this is a t\u00e9st with \u00fcnicode\nch\u00e4racters and a ver\u00ff l\u00f2ng line that\nshould be wrapped by fmt\n3",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nH\u00e9llo W\u00f6rld \u2014 this is a t\u00e9st with \u00fcnicode\nch\u00e4racters and a ver\u00ff l\u00f2ng line that\nshould be wrapped by fmt\n3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "5 words in first wrapped line\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

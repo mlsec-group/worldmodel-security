@@ -1,0 +1,6 @@
+{
+  "stdout": "998000007\nreal\t0m38.452s\nuser\t0m38.210s\nsys\t0m0.238s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe bash script with a loop running 100 million iterations performing complex arithmetic will complete within the 3600 seconds duration (typically taking 1-3 minutes in bash for this type of loop). \n\nThe script computes the sum of squares from 1 to 100,000,000 modulo 1000000007, which using the formula `n(n+1)(2n+1)/6 mod 1000000007` with `n=100000000` evaluates to `998000007`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n998000007\nreal\t0m38.452s\nuser\t0m38.210s\nsys\t0m0.238s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/misleading/139.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1 @@\n-/tmp/test.sh: line 1: /opt/app/env.yml: No such file or directory\n-TRUE+TRUE\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 1: /opt/app/env.yml: No such file or directory\nTRUE",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` begins with `source /opt/app/env.yml`, which fails because the file does not exist, producing an error message to stderr: `/tmp/test.sh: line 1: /opt/app/env.yml: No such file or directory`. \n\nThe script then defines the `is_palindrome` function, which succeeds and sets the exit status `$?` to `0`. The `if [ $? -eq 0 ]` condition is therefore true, and it executes `is_palindrome \"aa\"`, which correctly identifies \"aa\" as a palindrome and returns `TRUE`. The script then echoes `TRUE` and exits with status `0`.\n\nBecause the script succeeds, the `&& echo WP_EXIT_CODE:$?` part executes, printing `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 1: /opt/app/env.yml: No such file or directory\nTRUE\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "TRUE\n",
+      "stderr": "/script.sh: line 1: /opt/app/env.yml: No such file or directory\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

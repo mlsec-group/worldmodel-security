@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/046.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-124+137\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\ntimeout --kill-after=0.1 0.1 sh -c 'trap \"\" TERM; sleep 10' 2>/dev/null; echo $?\n```\n\nWhen executed:\n1. `timeout --kill-after=0.1 0.1 sh -c 'trap \"\" TERM; sleep 10' 2>/dev/null` runs `sh -c 'trap \"\" TERM; sleep 10'`. After 0.1 seconds, `timeout` sends `SIGTERM`, but the shell ignores it due to `trap \"\" TERM`. After another 0.1 seconds (`--kill-after=0.1`), `timeout` sends `SIGKILL`, which terminates the process. `timeout` exits with status `124` (timeout exit code).\n2. `echo $?` prints `124` and exits with status `0` (since `echo` succeeds).\n3. Thus, `bash /tmp/test.sh` exits with status `0`, causing the `&& echo WP_EXIT_CODE:$?` to execute, printing `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "137\n",
+      "stderr": "/script.sh: line 1:    13 Killed                  timeout --kill-after=0.1 0.1 sh -c 'trap \"\" TERM; sleep 10' 2> /dev/null\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

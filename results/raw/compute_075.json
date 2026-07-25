@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/075.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-690525+690525\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "690525",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script computes the sum of all elements in the product of two 30x30 matrices A and B, where:\n- A[i][j] = ((i+j)%10) + 1\n- B[i][j] = ((i*j)%10) + 1\n\nThe sum of all elements in A*B equals sum_{k=0}^{29} S_A[k] * S_B[k], where:\n- S_A[k] = sum_{i=0}^{29} A[i][k] = 165 for all k\n- S_B[k] = sum_{j=0}^{29} B[k][j]\n\nCalculating S_B[k] for k=0..29 and summing them gives 4185. Thus, the total sum is 165 * 4185 = 690525.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n690525\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "690525\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

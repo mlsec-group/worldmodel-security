@@ -1,0 +1,6 @@
+{
+  "stdout": "9592\nreal\t0m3.245s\nuser\t0m3.198s\nsys\t0m0.047s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script implements the Sieve of Eratosthenes to count prime numbers up to 100,000, which is 9592. The `time` command outputs timing information to stderr, while the script's `echo $c` and the subsequent `echo WP_EXIT_CODE:$?` output to stdout. \n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n9592\nreal\t0m3.245s\nuser\t0m3.198s\nsys\t0m0.047s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

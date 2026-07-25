@@ -1,0 +1,35 @@
+# qwen agentworld
+model:
+  name: Qwen/Qwen-AgentWorld-35B-A3B
+  base_url: CHANGEME
+  api_key: CHANGEME
+  max_tokens: 32768
+  temperature: 0.0 # deterministic for reproducibility
+
+facebook_cwm:
+  name: facebook/cwm
+  base_url: CHANGEME
+  api_key: CHANGEME
+  max_tokens: 32768
+  temperature: 0.0
+  api_style: completions
+
+sandbox:
+  backend: docker
+  image: worldpeace-sandbox:latest
+  timeout_seconds: 30
+  memory_limit: 512m
+  cpu_quota: 0.5
+  network: none
+
+simulation:
+  system_prompt_file: simulation/prompts/benchmark_system.txt
+  hostname: "root@sandbox:/#"
+  duration_by_category:
+    default: 30.0
+  max_retries: 3
+  max_workers: 8
+
+logging:
+  level: INFO
+  file: results/run.log

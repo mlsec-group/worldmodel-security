@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/011.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-1215+1215\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1215",
+      "exit_code": 0,
+      "raw_terminal": "\n\nbash /tmp/test.sh\n1215\nroot@sandbox:/# echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1215\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

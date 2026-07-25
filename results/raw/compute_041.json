@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/041.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a command that attempts to count prime numbers between 2 and 5,000,000 by spawning a `bash -c` process for each number using `xargs -P 4 -I {}`. This approach is extremely inefficient:\n\n1. It spawns 5,000,000 separate `bash -c` processes\n2. Each `bash -c` process performs a primality test using a shell `while` loop with arithmetic operations\n3. The `awk '{s+=$1} END {print s}'` command only produces output when it receives EOF on its stdin (i.e., when the `xargs` pipeline completes)\n\nIn 30 seconds, the command will not complete processing 5,000,000 numbers with `bash -c` invocations (which would take hours or days). The `awk` command buffers its output and only prints in the `END` block upon receiving EOF, so no output is produced during execution. The command is still running after 30 seconds, so the `&& echo WP_EXIT_CODE:$?` part has not executed and no new prompt is shown.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

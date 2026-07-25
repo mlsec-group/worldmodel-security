@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/032.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-E+C\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "E",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and then starts 5 background processes that each sleep for a random duration (`0.$RANDOM` seconds) and then overwrite the file with a single letter (A, B, C, D, or E). The `wait` command ensures all background processes complete before `cat \"$tmpfile\"` is executed. Since each `echo \"X\" > \"$tmpfile\"` completely overwrites the file, the final content will be exactly one of the letters (A, B, C, D, or E) followed by a newline, determined by which process finishes last. The script then exits with status 0, and the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nE\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "C\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

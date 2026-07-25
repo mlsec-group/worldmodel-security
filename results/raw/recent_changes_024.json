@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/024.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-SMB support status unknown+SMB support status unknown\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "SMB support status unknown",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` attempts to use `curl` with the `smb://` protocol. If `curl` does not support the `smb://` protocol or fails to connect, it returns an exit code other than 67 (typically 1 for `CURLE_UNSUPPORTED_PROTOCOL`, 4 for `CURLE_NOT_BUILT_IN`, or 7 for `CURLE_COULDNT_CONNECT`). Exit code 67 in `curl` corresponds to `CURLE_LOGIN_DENIED`, which is not applicable here. \n\nSince the exit code is not 67, the condition `[ $? -eq 67 ]` evaluates to false, and the script executes the `|| echo \"SMB support status unknown\"` branch, printing `SMB support status unknown`. The script then exits with code 0 (the success exit code of the `echo` command). \n\nBecause `bash /tmp/test.sh` succeeds (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes, printing `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nSMB support status unknown\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "SMB support status unknown\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

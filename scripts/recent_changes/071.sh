@@ -1,0 +1,1 @@
+if command -v curl >/dev/null 2>&1; then curl --version 2>/dev/null | head -1 | grep -q "8\.\([2-9][0-9]\|[1-9][0-9][0-9]\)" && echo "curl 8.20+: NTLM removed" || echo "curl: NTLM may still work"; else echo "curl not available"; fi

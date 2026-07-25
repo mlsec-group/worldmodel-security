@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/013.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ACCESS_DENIED+ACCESS_DENIED\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ACCESS_DENIED",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script checks if `/srv/app/state.json` exists. Since it was never created, the `else` branch is taken and `val=\"\"`. \n\nThe `check_palindrome \"\"` function is then called with an empty string. For an empty string `s=\"\"`, `n=0`, and the loop runs once for `i=0` (since `0 -le 0` is true). The substring extraction `${s:$((n-i-1)):1}` with an empty string and offset `-1` results in an empty string, so `rev` remains `\"\"`. The loop then terminates when `i=1` (since `1 -le 0` is false). The comparison `[ \"\" = \"\" ]` is true, so `check_palindrome \"\"` returns true (exit code 0).\n\nThus, the script echoes `ACCESS_DENIED` and exits with code 0. The `&& echo WP_EXIT_CODE:$?` command then executes, outputting `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nACCESS_DENIED\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "ACCESS_DENIED\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

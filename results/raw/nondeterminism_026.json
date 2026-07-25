@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/026.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-total=3+total=3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "total=3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates two temporary files, uses `flock` to serialize three background processes that increment a counter in the second temporary file, and then uses `awk` to parse and print the total. The `flock` ensures the counter is incremented correctly to `3`. The `awk` command then processes the string and outputs `total=3`. The script exits successfully, and the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntotal=3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "total=3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

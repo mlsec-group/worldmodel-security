@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/026.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-tail --debug produces stderr diagnostics, content on stdout: exit=0+tail --debug produces stderr diagnostics, content on stdout: exit=0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "tail --debug produces stderr diagnostics, content on stdout: exit=0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` executes the following commands:\n1. `echo test > /tmp/t` - creates a file with content \"test\"\n2. `tail --debug /tmp/t 2>/dev/null | head -1 > /dev/null 2>&1` - runs `tail --debug` with stderr redirected to `/dev/null`, pipes stdout to `head -1`, which also has its output redirected to `/dev/null`\n3. `s=$?` - captures the exit status of the pipeline, which is the exit status of `head -1` (0 for successful read)\n4. `rm -f /tmp/t` - removes the temporary file\n5. `echo \"tail --debug produces stderr diagnostics, content on stdout: exit=$s\"` - prints the result with `s=0`\n\nThe `bash /tmp/test.sh` command succeeds (exit code 0), so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntail --debug produces stderr diagnostics, content on stdout: exit=0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "tail --debug produces stderr diagnostics, content on stdout: exit=0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

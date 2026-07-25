@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/012.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-524+524\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "524",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` calculates the number of steps in the Collatz sequence for `n=837799` until it reaches 1. The number 837799 is known to have the longest Collatz sequence under one million, with 525 terms (including the starting number and the final 1). Since the script counts the number of transformations (steps) by initializing `c=0` and incrementing it in each loop iteration until `n=1`, the output will be the number of steps, which is 524 (terms - 1).\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh\n524\nroot@sandbox:/# echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "524\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

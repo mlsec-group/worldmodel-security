@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/087.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-157+541\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "157",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\necho $(( $(nproc) * $(date +%-H) + $(date +%-M) + $(cat /proc/loadavg | awk '{print int($1)}') ))\n```\n\nWhen executed with `bash /tmp/test.sh && echo WP_EXIT_CODE:$?`, the script successfully computes and outputs a numeric value based on the formula `nproc * hour + minute + loadavg_integer`, and then the `&& echo WP_EXIT_CODE:$?` part executes and outputs `WP_EXIT_CODE:0` since the script succeeded with exit code 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n157\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "541\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

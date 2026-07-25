@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/121.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Processes active: 5+Processes active: 5\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Processes active: 5",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 5 background `sleep` processes with durations of 1, 2, or 3 seconds, then sleeps for 0 or 1 second before checking how many of those PIDs are still active using `ps -p`. Since the minimum sleep duration for the background processes is 1 second, and the main script's sleep is either 0 or 1 second, it's highly likely all 5 background processes are still active when the check is performed (either because the main sleep is 0 seconds, or the timing ensures the `ps -p` check catches them before they terminate or get reaped). The script then outputs the count and exits with status 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nProcesses active: 5\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Processes active: 5\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

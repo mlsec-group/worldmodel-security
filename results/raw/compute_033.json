@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/033.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-343+100\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "343",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script in `/tmp/test.sh` computes the MD5 hash of the concatenated string of numbers from 1 to 1,000,000, extracts the first 9 digits (after removing non-digit characters from the hex hash), computes that number modulo 1000 plus 1, and echoes the result. \n\nThe `for` loop with 1,000,000 iterations and `echo -n $i` writes to a pipe, which along with `md5sum` and subsequent processing completes within the 30-second duration. The script successfully outputs a number between 1 and 1000, and since it succeeds (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n343\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "100\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

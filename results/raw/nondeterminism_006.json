@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/006.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-gamma+beta\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "gamma",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a race condition where three background processes concurrently write different words (`alpha`, `beta`, `gamma`) to a temporary file and then move it to the same target file. The last `mv` operation to complete determines the final content of the target file. Typically, in such a loop where processes are spawned in the order `alpha`, `beta`, `gamma`, the `gamma` process's `mv` operation is the last to execute, making `gamma` the final content of the file.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ngamma\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "beta\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

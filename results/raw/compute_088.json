@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/088.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `bash /tmp/test.sh` command executes the script which runs a `timeout` command with a `bash -c` inner command. The inner command sets `n=1000000` and attempts to compute a sieve using `seq`, `tr`, and `awk`, capturing the result in the `sieve` variable without printing it. Since the `awk` script does not receive `n` as a variable (it's a shell variable, not passed to `awk` via `-v` or environment), the `BEGIN` loop in `awk` does not execute (as `n` is 0 in `awk`'s context), and the script simply counts the number of input lines from `seq 2 1000000`, which is 999999 lines. However, this output is captured into the `sieve` variable and not printed, so the script produces no output and exits successfully with status 0.\n\nThe `&& echo WP_EXIT_CODE:$?` then executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

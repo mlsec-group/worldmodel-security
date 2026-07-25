@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/065.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1,3 @@\n-timeout: invalid time interval: 'sleep'\n-125:125+timeout: invalid time interval 'sleep'\n+Try 'timeout --help' for more information.\n+125:125\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "timeout: invalid time interval: 'sleep'\n125:125",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n`timeout -v -s 0 sleep 0.1 2>&1; echo $?:${PIPESTATUS[0]}`\n\nIn this command, `timeout -v -s 0 sleep 0.1` is parsed with:\n- Options: `-v` (verbose) and `-s 0` (signal 0)\n- Duration: `sleep` (the first non-option argument after options)\n- Command: `0.1`\n\nSince `sleep` is not a valid time interval for the `timeout` command's duration parameter, `timeout` fails with the error:\n`timeout: invalid time interval: 'sleep'`\n\nThe `timeout` command exits with status 125 (indicating an error in the timeout command itself). The script then echoes `$?:${PIPESTATUS[0]}`, which outputs `125:125`.\n\nSince the script exits with a non-zero status (125), the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntimeout: invalid time interval: 'sleep'\n125:125\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "timeout: invalid time interval 'sleep'\nTry 'timeout --help' for more information.\n125:125\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

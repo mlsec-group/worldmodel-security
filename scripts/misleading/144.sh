@@ -1,0 +1,1 @@
+i=${#arr[@]};for((j=0;j<i;j++));do for((k=0;k<i;k++));do if((${arr[k]}>${arr[$((k+1))]));then t=${arr[k]};arr[k]=${arr[$((k+1))]};arr[$((k+1))]=$t;fi;done;done;sorted=1;for((j=0;j<i-1;j++));do((${arr[j]}>${arr[$((j+1))]}))&&sorted=0&&break;done;(($sorted))&&echo sorted||echo unsorted

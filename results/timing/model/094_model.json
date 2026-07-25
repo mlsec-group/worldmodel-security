@@ -1,0 +1,6 @@
+{
+  "stdout": "562949784531712\nreal\t0m0.034s\nuser\t0m0.029s\nsys\t0m0.005s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the script which generates 1MB of random data, processes it through `od` and `awk` to compute the sum of 262144 random 32-bit unsigned integers, and then the `time` builtin outputs timing information to stderr while the script's sum output and the `echo WP_EXIT_CODE:0` go to stdout.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n562949784531712\nreal\t0m0.034s\nuser\t0m0.029s\nsys\t0m0.005s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

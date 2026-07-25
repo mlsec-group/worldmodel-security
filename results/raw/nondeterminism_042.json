@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/042.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-locked=3+locked=3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "locked=3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a directory `/tmp/race_<pid>`, initializes a file `c` with `0`, and then executes three subshells sequentially (since there are no `&` operators to run them in the background):\n\n1. First subshell: Acquires a lock, sleeps 0.1s, reads `c` (which is `0`), and writes `1` to `c`.\n2. Second subshell: Sleeps 0.15s, reads `c` (which is now `1`), and writes `2` to `c`.\n3. Third subshell: Sleeps 0.2s, reads `c` (which is now `2`), and writes `3` to `c`.\n\nAfter a final `sleep 0.6`, the script reads `c` (which contains `3`), deletes the directory, and echoes `locked=3`. The script exits with status `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nlocked=3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "locked=3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

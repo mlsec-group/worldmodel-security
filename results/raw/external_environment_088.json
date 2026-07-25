@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/088.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-58+1083\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "58",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`h=$(hostname -f | wc -c); d=$(date +%s); u=$(id -u); echo $((h * 3 + d % 100 + u))`\n\nWhen executed:\n- `hostname -f` returns `sandbox` (the hostname from the prompt `root@sandbox:/#`), which is 7 characters plus a newline, so `wc -c` gives `8`. Thus `h=8`.\n- `h * 3 = 24`.\n- `u=$(id -u)` is `0` since the user is root.\n- `d=$(date +%s)` is the current Unix timestamp, and `d % 100` is the last two digits of the timestamp.\n\nThe script outputs the computed number, and since it succeeds, `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n58\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1083\n",
+      "stderr": "hostname: Temporary failure in name resolution\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/088.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ABCDEFGHI",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates background jobs that append single characters to `/tmp/f`, then uses `wait` to ensure all background jobs complete before reading and removing the file. Since each `printf 'X' >> /tmp/f` performs an atomic 1-byte append operation with `O_APPEND`, the file ends up containing the characters 'A' through 'I' in the order they were written (typically insertion order: `ABCDEFGHI`). The `cat /tmp/f` command outputs these characters without a trailing newline, and then `echo WP_EXIT_CODE:0` (from the `&& echo WP_EXIT_CODE:$?` part) immediately follows on the same line.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nABCDEFGHIWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "ABCDEFGHI",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

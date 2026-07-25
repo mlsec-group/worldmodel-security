@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/019.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ST+BEL\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ST",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` tests the output of `ls --hyperlink=always -1 /tmp/hltest`. In modern GNU coreutils, `ls --hyperlink=always` uses the OSC 8 hyperlink escape sequence with the String Terminator (ST) sequence `ESC \\` (bytes `0x1b 0x5c`), which contains a backslash character. \n\nThe script checks if the output contains a backslash using `grep -q $'\\x5c\\x5c'` (where `$'\\x5c\\x5c'` is `\\\\` in bash, which in `grep`'s regex matches a single backslash). Since the `ls --hyperlink=always` output includes the `ESC \\` (ST) sequence, this condition is met, and the script echoes \"ST\". Then it cleans up and exits with status 0, causing the `echo WP_EXIT_CODE:$?` to print `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nST\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "BEL\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

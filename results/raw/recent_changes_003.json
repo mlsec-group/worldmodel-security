@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/003.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-abcdef +abcdef \n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "abcdef ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\nprintf \"abcdef\\n\" | fmt -w 3 | tr '\\n' ' '; echo\n```\n\nWhen executed:\n1. `printf \"abcdef\\n\"` outputs `abcdef\\n`\n2. `fmt -w 3` receives `abcdef\\n`. Since `fmt` only breaks lines at spaces and does not break words, it outputs `abcdef\\n` unchanged.\n3. `tr '\\n' ' '` replaces the newline with a space, outputting `abcdef ` (with a trailing space, no newline).\n4. `; echo` is a separate command that executes after the pipeline, outputting a newline.\n\nSo the script's output is `abcdef ` followed by a newline. The script exits with code 0, so the `&& echo WP_EXIT_CODE:$?` part executes and outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nabcdef \nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "abcdef \n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

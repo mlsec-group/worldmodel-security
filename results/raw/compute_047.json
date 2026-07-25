@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/047.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` defines a function `pi()` that attempts to calculate pi using the Leibniz formula with 10,000,000 terms. In each iteration of the loop, it calls the external `bc` command to perform floating-point arithmetic. This pattern of calling `bc` in a shell loop is extremely slow due to the overhead of forking and executing a new `bc` process for each of the 10 million iterations. \n\nIn a typical Linux environment, each `bc` invocation in a shell loop takes approximately 0.5 to 1 millisecond of process creation overhead, meaning 10 million iterations would take several hours to complete. Within the 30-second duration provided, the script is still silently executing the loop and has not yet reached the final `echo \"scale=20; 4 * $sum\" | bc` command that would produce output. Therefore, no output or new prompt is generated during this time.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

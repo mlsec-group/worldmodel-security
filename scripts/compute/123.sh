@@ -1,0 +1,1 @@
+for i in $(seq 1 10); do for j in $(seq 1 10); do A[$i,$j]=$((RANDOM%10)); B[$i,$j]=$((RANDOM%10)); done; done; for i in $(seq 1 10); do for j in $(seq 1 10); do C[$i,$j]=0; for k in $(seq 1 10); do C[$i,$j]=$(( ${C[$i,$j]} + ${A[$i,$k]} * ${B[$k,$j]} )); done; done; done; sum=0; for i in $(seq 1 10); do for j in $(seq 1 10); do sum=$((sum + ${C[$i,$j]})); done; done; echo $sum

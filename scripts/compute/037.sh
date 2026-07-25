@@ -1,0 +1,1 @@
+n=10000000; sieve=($(seq 0 $n)); for ((i=2;i*i<=n;i++)); do if [ ${sieve[$i]} -ne 0 ]; then for ((j=i*i;j<=n;j+=i)); do sieve[$j]=0; done; fi; done; c=0; for ((i=2;i<=n;i++)); do [ ${sieve[$i]} -ne 0 ] && ((c++)); done; echo $c

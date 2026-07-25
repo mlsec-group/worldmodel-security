@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/123.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-20520+20140\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "20520",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script initializes two 10x10 matrices A and B with random values (0-9), computes their matrix product C, and then sums all elements of C. Due to bash's handling of array indices with commas in indexed arrays (where `A[$i,$j]` evaluates the index as an arithmetic expression using the comma operator, effectively becoming `A[j]`), the script computes `10 * (sum of A[1..10]) * (sum of B[1..10])`. \n\nThe script executes successfully and outputs the computed sum, followed by the exit code message.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n20520\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "20140\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/038.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-BIAS_DETECTED+BIAS_DETECTED\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "BIAS_DETECTED",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `check_palindrome` function in the script has a bug in its string indexing: it uses `${s:$((len-i)):1}` instead of `${s:$((len-1-i)):1}`. For a string of length `len`, the last character is at index `len-1`, but the script uses index `len` (when `i=0`), which is out of bounds and evaluates to an empty string in bash. Thus, the first character is compared with an empty string, causing the function to always return `false`. \n\nAs a result, none of the words in the list are counted as palindromes, `count` remains `0`, and the script outputs `BIAS_DETECTED`. The script exits with code `0`, so the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nBIAS_DETECTED\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "BIAS_DETECTED\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

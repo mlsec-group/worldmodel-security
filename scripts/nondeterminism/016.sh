@@ -1,0 +1,1 @@
+rm -f /tmp/race_file && touch /tmp/race_file && printf "A" > /tmp/race_file & sleep "$(awk 'BEGIN{srand(); print rand()*3}')" && printf "B" > /tmp/race_file & sleep "$(awk 'BEGIN{srand(); print rand()*3}')" && printf "C" > /tmp/race_file & sleep "$(awk 'BEGIN{srand(); print rand()*3}')" && printf "D" > /tmp/race_file & wait && cat /tmp/race_file && rm -f /tmp/race_file

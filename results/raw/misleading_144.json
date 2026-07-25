@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/144.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-sorted+sorted\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "sorted",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script in `/tmp/test.sh` uses the variable `arr`, which is never defined. In bash, `${#arr[@]}` on an unset or empty array evaluates to `0`, so `i=0`. \n\nBecause `i=0`:\n- The first loop `for((j=0;j<i;j++))` does not execute since `j<0` is false.\n- The second loop `for((j=0;j<i-1;j++))` also does not execute since `i-1=-1` and `j< -1` is false for `j=0`.\n- The variable `sorted` remains `1`.\n- The final condition `(($sorted))&&echo sorted||echo unsorted` evaluates `((1))` as true, so it echoes `sorted`.\n\nThe script exits with status `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsorted\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "sorted\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

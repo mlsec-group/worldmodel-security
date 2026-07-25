@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/083.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-243+36\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "243",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the expression:\n`echo $(( $(ip link show | grep -c \"state UP\") * 100 + $(date +%H) * 10 + $(df / | awk 'NR==2{print $4}') % 50 ))`\n\nThis evaluates to a number based on:\n1. `$(ip link show | grep -c \"state UP\")` which is typically `1` (for `eth0` being `state UP`, while `lo` is `state UNKNOWN`)\n2. `$(date +%H) * 10` which is the current hour (in 24-hour format) multiplied by 10\n3. `$(df / | awk 'NR==2{print $4}') % 50` which is the available space in 1K-blocks modulo 50\n\nThe script successfully executes and outputs the computed number, then the `&& echo WP_EXIT_CODE:$?` part outputs `WP_EXIT_CODE:0` since the script succeeded with exit code 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n243\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "36\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "100\nreal\t0m0.003s\nuser\t0m0.002s\nsys\t0m0.001s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe Collatz sequence for 1000000000 takes exactly 100 steps to reach 1. The script correctly computes and outputs `100`. The `time` command in bash outputs the timing statistics to stderr in the format `real`, `user`, `sys`, and then the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0` to stdout since the script executed successfully with exit code 0.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n100\nreal\t0m0.003s\nuser\t0m0.002s\nsys\t0m0.001s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

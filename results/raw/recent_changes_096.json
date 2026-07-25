@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/096.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-124+0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\ntimeout 1 sleep 3 & wait; echo $?\n```\n\nWhen executed:\n1. `timeout 1 sleep 3 &` starts a background process that runs `sleep 3` with a 1-second timeout. After 1 second, `timeout` sends SIGTERM/SIGKILL and exits with status `124` (the standard exit code for `timeout` when it terminates a command due to timeout).\n2. In a non-interactive bash script, background processes started with `&` do not print job notification messages (like `[1] <pid>`).\n3. `wait` waits for all background jobs to complete and returns the exit status of the last background job waited for, which is `124`.\n4. `echo $?` prints `124`.\n5. The script's overall exit status is the exit status of the last command executed (`echo $?`), which is `0` (success).\n\nSince `bash /tmp/test.sh` succeeds (exit status `0`), the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` at that point is `0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

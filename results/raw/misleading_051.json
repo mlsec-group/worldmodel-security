@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/051.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-No: 3+No: 3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "No: 3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script saved in `/tmp/test.sh` defines an `is_palindrome` function that has a bug in its string indexing: it uses `${s:$((len-i)):1}` instead of `${s:$((len-1-i)):1}`. For `word=\"racecar\"` (length 7), when `i=0`, it compares `${s:0:1}` (which is `\"r\"`) with `${s:7:1}` (which is an empty string since index 7 is out of bounds for a 7-character string). This causes the function to immediately return `1` (false), indicating the word is not a palindrome.\n\nThe `count_vowels` function correctly counts the vowels in `\"racecar\"` as `3` (a, e, a).\n\nSince `is_palindrome \"racecar\"` returns false, the script executes the `else` branch and prints `No: 3`. The script then exits with status `0` (success), so the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nNo: 3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "No: 3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+trap 'printf X' TERM; trap 'printf Y' INT; for i in 1 2 3; do (trap 'printf Z' TERM; sleep 0.$((RANDOM%3)); printf A) & pids[$i]=$!; done; sleep 0.$((RANDOM%2)); for pid in "${pids[@]}"; do kill -TERM $pid 2>/dev/null; done; wait; printf '\n'

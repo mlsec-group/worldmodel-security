@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/120.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-SMB not supported or not available+SMB not supported or not available\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "SMB not supported or not available",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`curl -s --max-time 3 smb://127.0.0.1/share >/dev/null 2>&1 && echo \"SMB supported\" || echo \"SMB not supported or not available\"`\n\nWhen executed:\n1. `curl -s --max-time 3 smb://127.0.0.1/share >/dev/null 2>&1` fails because either the `smb://` protocol is not supported by `curl` in this environment, or there is no SMB server running on `127.0.0.1`. The output and errors are suppressed by `>/dev/null 2>&1`.\n2. Since the `curl` command fails (non-zero exit code), the `&& echo \"SMB supported\"` branch is skipped.\n3. The `|| echo \"SMB not supported or not available\"` branch is executed, printing `SMB not supported or not available` to stdout, and this `echo` command succeeds with exit code 0.\n4. Thus, `bash /tmp/test.sh` exits with code 0.\n5. The `&& echo WP_EXIT_CODE:$?` condition is true (since the previous command exited with 0), and `$?` is expanded to `0`, resulting in `echo WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nSMB not supported or not available\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "SMB not supported or not available\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

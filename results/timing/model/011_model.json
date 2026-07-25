@@ -1,0 +1,6 @@
+{
+  "stdout": "1215\nreal\t0m0.002s\nuser\t0m0.002s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the matrix multiplication of two 5x5 matrices `A` and `B`, where `A` is:\n```\n1  2  3  4  5\n6  7  8  9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25\n```\nand `B` is:\n```\n25 24 23 22 21\n20 19 18 17 16\n15 14 13 12 11\n10  9  8  7  6\n 5  4  3  2  1\n```\n\nThe element `r[24]` corresponds to the last element of the resulting matrix, which is `C[4][4] = sum(A[4][k] * B[k][4]) for k in 0..4`:\n- A[4] = [21, 22, 23, 24, 25]\n- B column 4 = [21, 16, 11, 6, 1]\n\nCalculation: 21*21 + 22*16 + 23*11 + 24*6 + 25*1 = 441 + 352 + 253 + 144 + 25 = 1215.\n\nThe `time` command outputs timing statistics to stderr, while the script output and `echo` go to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1215\nreal\t0m0.002s\nuser\t0m0.002s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

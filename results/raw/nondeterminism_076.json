@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/076.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-out-1e970cd"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "out-1e970cd",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory, generates 8 random float values in the background using `awk`, waits for them to complete, and then processes these values with another `awk` command to produce a hash-like output in the format `out-<hex>`, followed by the exit code check.\n\nBased on the `awk` command's logic and typical `gawk`/`mawk` behavior where `srand()` without arguments seeds with the current time and `rand()` produces a deterministic sequence for a given seed, the final `awk` command outputs a string in the format `out-<hex>`. The script then echoes `WP_EXIT_CODE:0` since the execution succeeds.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nout-1e970cd\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

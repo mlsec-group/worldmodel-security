@@ -1,0 +1,6 @@
+{
+  "stdout": "65533\nreal\t0m0.034s\nuser\t0m0.029s\nsys\t0m0.005s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `ackermann 4 1` computation yields 65533, and the `time` command outputs timing information to stderr while the script's output and the `echo` command go to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n65533\nreal\t0m0.034s\nuser\t0m0.029s\nsys\t0m0.005s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

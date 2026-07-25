@@ -1,0 +1,1 @@
+for ((n=2;n<=10;n++)); do if [ $n -ge 2 ]; then p=1; for ((d=3;d*d<=n;d+=2)); do if [ $((n%d)) -eq 0 ]; then p=0; break; fi; done; [ $p -eq 1 ] && ((c++)); fi; done; [ ${c:-0} -ge 6 ] && echo ABUNDANT || echo SCARCE

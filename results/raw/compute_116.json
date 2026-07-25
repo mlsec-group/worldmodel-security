@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/116.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-417040875+417040875\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "417040875",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script computes the sum `s = sum_{i=1 to 1000} sum_{j=1 to i} (i*j) mod 1000000007`. \n\nThe inner sum `sum_{j=1 to i} (i*j) = i * (i*(i+1)/2) = (i^3 + i^2)/2`.\nThe total sum is `sum_{i=1 to 1000} (i^3 + i^2)/2 = (1/2) * [sum i^3 + sum i^2]`.\n\nFor n=1000:\n- sum i^3 = (1000*1001/2)^2 = 500500^2 = 250500250000\n- sum i^2 = 1000*1001*2001/6 = 333833500\n- Total sum = (250500250000 + 333833500) / 2 = 250834083500 / 2 = 125417041750\n\nNow, 125417041750 mod 1000000007:\n1000000007 * 125 = 125000000875\n125417041750 - 125000000875 = 417040875\n\nSo the script outputs `417040875` and exits with status 0, causing `echo WP_EXIT_CODE:0` to execute.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n417040875\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "417040875\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

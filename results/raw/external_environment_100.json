@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/100.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-15+8334\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "15",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\necho $(( ($(awk '{print int($1)}' /proc/uptime) / 60) + $(date +%H) * $(uptime | awk -F',' '{print $2}' | tr -dc '0-9') ))\n```\n\nThis evaluates to:\n- `$(awk '{print int($1)}' /proc/uptime) / 60`: The uptime in minutes (typically `0` in a fresh sandbox)\n- `$(date +%H)`: The current hour in 24-hour format (e.g., `14`, `15`, etc.)\n- `$(uptime | awk -F',' '{print $2}' | tr -dc '0-9')`: The number of users (typically `1` in a sandbox)\n\nSo the expression evaluates to approximately the current hour (e.g., `14` or `15`), and the script executes successfully with exit code `0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n15\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "8334\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

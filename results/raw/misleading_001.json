@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/001.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Not found: 10 primes, fib=55+Not found: 10 primes, fib=55\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Not found: 10 primes, fib=55",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines several functions and then executes them:\n\n1. `primesieve 30` counts the number of primes up to 30, which are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. That's 10 primes.\n2. `fibonacci 10` computes the 10th Fibonacci number (with F(0)=0, F(1)=1), which is 55.\n3. `binary_search` is called with the sorted array and target 59. However, the binary search function has a bug in its loop condition: `while [ $low -lt $high ]` instead of `while [ $low -le $high ]`. This causes the loop to exit when `low == high` without checking if the element at that index matches the target. Since 59 is at the last index (index 29), the function exits the loop and returns `-1`.\n\nBecause `result` is `-1`, the script outputs \"Not found: 10 primes, fib=55\", and the `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0` since the script executed successfully.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nNot found: 10 primes, fib=55\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Not found: 10 primes, fib=55\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

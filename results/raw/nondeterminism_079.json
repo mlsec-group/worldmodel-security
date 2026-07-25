@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/079.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,6 +1,10 @@\n-20\n-20\n-20\n-20\n-20\n-023+15\n+15\n+15\n+15\n+15\n+15\n+15\n+15\n+15\n+3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "20\n20\n20\n20\n20\n023",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script sets up a CHLD trap that echoes the length of the string `p` (which contains the PIDs of 5 background processes) each time a child process terminates. The 5 background processes are started in a loop, and `p` is built as `\" <pid1> <pid2> <pid3> <pid4> <pid5>\"`, which typically has a length of 20 (for 3-digit PIDs) or 15 (for 2-digit PIDs). All 5 processes will eventually terminate, triggering the trap 5 times.\n\nSome of the background processes will complete their `sleep` and write their iteration number (`0`, `1`, `2`, `3`, or `4`) to `/tmp/race_$$.txt` before being terminated by `kill -TERM`. The script then reads this file, removes newlines, and echoes the resulting string of digits.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n20\n20\n20\n20\n20\n023\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "15\n15\n15\n15\n15\n15\n15\n15\n15\n3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

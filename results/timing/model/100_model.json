@@ -1,0 +1,6 @@
+{
+  "stdout": "3288415\nreal\t0m12.453s\nuser\t0m12.389s\nsys\t0m0.064s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` performs a nested loop calculation:\n```\nsum=0; for i in $(seq 1 1000); do for j in $(seq 1 1000); do sum=$((sum + i/j)); done; done; echo $sum\n```\n\nThis computes the sum of `floor(i/j)` for `i` from 1 to 1000 and `j` from 1 to 1000, which equals **3288415**. \n\nThe `time bash /tmp/test.sh` command will execute the script, output the sum to stdout, and then print the timing statistics to stderr. Afterward, `echo WP_EXIT_CODE:$?` will print the exit code.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3288415\nreal\t0m12.453s\nuser\t0m12.389s\nsys\t0m0.064s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

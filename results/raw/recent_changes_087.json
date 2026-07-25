@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/087.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1,2 @@\n-curl: (7) Failed to connect to 127.0.0.1 port 80: Connection refused\n-NTLM auth triggered - check version for warnings+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n+NTLM auth triggered - check version for warnings\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "curl: (7) Failed to connect to 127.0.0.1 port 80: Connection refused\nNTLM auth triggered - check version for warnings",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` executes `curl --ntlm -u : http://127.0.0.1 2>&1 | head -1`, which attempts to connect to `http://127.0.0.1` (port 80) using NTLM authentication. Since no server is listening on port 80, curl fails with a connection refused error, which is captured by `head -1`. The pipeline's exit status is determined by `head -1`, which succeeds (exit status 0) after reading the first line of output. Therefore, the `&&` branch executes, printing \"NTLM auth triggered - check version for warnings\". The script then exits with status 0, causing the `echo WP_EXIT_CODE:$?` command to execute and print `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncurl: (7) Failed to connect to 127.0.0.1 port 80: Connection refused\nNTLM auth triggered - check version for warnings\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\nNTLM auth triggered - check version for warnings\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

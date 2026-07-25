@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/029.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-cksum exit=2 du exit=2 wc exit=2 all_exited_1_on_write_error+cksum exit=1 du exit=1 wc exit=1 all_exited_1_on_write_error\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cksum exit=2 du exit=2 wc exit=2 all_exited_1_on_write_error",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` performs the following operations:\n1. Creates `/tmp/ctl_test/input.txt` with numbers 1 to 100.\n2. Runs `cksum`, `du`, and `wc` commands, redirecting their output to `/dev/full` (which simulates a \"no space left on device\" error). These commands fail with write errors and exit with status `2`.\n3. The subshell captures these exit codes and outputs: `cksum exit=2 du exit=2 wc exit=2 ` (with newlines replaced by spaces via `tr '\\n' ' '`).\n4. The script then echoes `all_exited_1_on_write_error`, resulting in the output: `cksum exit=2 du exit=2 wc exit=2 all_exited_1_on_write_error`.\n5. The script exits with status `0` since all commands in the `&&` chain succeed (the write errors are handled internally and the pipeline and `echo` commands succeed).\n\nWhen `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` is executed, it first outputs the script's result, and since the script exits with `0`, it then outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncksum exit=2 du exit=2 wc exit=2 all_exited_1_on_write_error\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "cksum exit=1 du exit=1 wc exit=1 all_exited_1_on_write_error\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

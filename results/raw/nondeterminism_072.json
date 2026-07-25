@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/072.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "BDFECA",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and runs several background subshells that sleep for different durations before appending a single character to the file. The sleep durations and corresponding characters are:\n\n- `sleep 0.10; printf \"A\"` \u2192 A (0.10s)\n- `sleep 0.01; printf \"B\"` \u2192 B (0.01s)\n- `sleep 0.08; printf \"C\"` \u2192 C (0.08s)\n- `sleep 0.02; printf \"D\"` \u2192 D (0.02s)\n- `sleep 0.06; printf \"E\"` \u2192 E (0.06s)\n- `sleep 0.04; printf \"F\"` \u2192 F (0.04s)\n\nSorted by sleep duration, the order of execution is: B (0.01s), D (0.02s), F (0.04s), E (0.06s), C (0.08s), A (0.10s). Thus, the file contains `BDFECA` with no trailing newline.\n\nAfter `wait` ensures all background jobs complete, `cat $f` outputs `BDFECA`, and then `rm -f $f` removes the temp file. The script exits with status 0, so `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0` immediately after `BDFECA` (since `cat $f` doesn't produce a newline).\n\nHere is the exact terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nBDFECAWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "BDFECA",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

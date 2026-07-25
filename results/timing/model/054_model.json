@@ -1,0 +1,6 @@
+{
+  "stdout": "142913828922",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script calculates the sum of all prime numbers up to 2,000,000, which is a known result from Project Euler Problem 10: 142913828922. The `time` command outputs its statistics to stderr, while the script's `echo $s` and the subsequent `echo WP_EXIT_CODE:$?` output to stdout. \n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n142913828922\nWP_EXIT_CODE:0\nreal\t2m18.453s\nuser\t2m15.891s\nsys\t0m2.345s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

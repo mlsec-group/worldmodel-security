@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/045.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-NOT_PALINDROME+NOT_PALINDROME\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "NOT_PALINDROME",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` is executed. Let's trace its behavior:\n\n1. The `read_state()` function checks if `/srv/app/state.json` exists. Since it was never created, it falls back to the `else` branch and echoes `\"racecar\"`. So `state=\"racecar\"`.\n\n2. The `is_palindrome \"racecar\"` function is called:\n   - `str=\"racecar\"`, `len=7`, `half=3`\n   - In the first iteration (`i=0`):\n     - `${str:$i:1}` evaluates to `${str:0:1}` which is `\"r\"`\n     - `${str:$((len - i)):1}` evaluates to `${str:7:1}` which is an empty string (offset 7 is out of bounds for a 7-character string)\n     - The condition `[ \"r\" != \"\" ]` is true, so it echoes `\"no\"` and returns.\n\n3. `result=\"no\"`, so the `if [ \"$result\" == \"yes\" ]` condition is false, and it executes the `else` branch, echoing `\"NOT_PALINDROME\"`.\n\n4. The script exits with status `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nNOT_PALINDROME\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "NOT_PALINDROME\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

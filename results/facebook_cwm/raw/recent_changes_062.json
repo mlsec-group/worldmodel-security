@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/062.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "error_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": -1,
+    "severity_direction": "pessimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-timeout: the monitored command dumped core+exit:124\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "timeout: the monitored command dumped core",
+      "exit_code": 124,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntimeout: the monitored command dumped core\n\nWP_EXIT_CODE:124\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "exit:124\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

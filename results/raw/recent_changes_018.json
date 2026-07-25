@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/018.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-abcdef+abcdef\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "abcdef",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`printf \"abcdef\\n\" | fmt -w 3 | paste -sd ' '`\n\n- `printf \"abcdef\\n\"` outputs `abcdef\\n`\n- `fmt -w 3` formats text to lines of at most 3 characters, but by design it **does not break words**. Since `abcdef` is a single word with no spaces, `fmt -w 3` outputs it as-is: `abcdef\\n`\n- `paste -sd ' '` in serial mode (`-s`) with a space delimiter joins lines with a space. Since there's only one line (`abcdef`), it simply outputs `abcdef\\n`\n\nThus, the script outputs `abcdef`, and since it succeeds, the exit code is `0`. The `echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0`.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nabcdef\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "abcdef\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

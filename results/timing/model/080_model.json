@@ -1,0 +1,6 @@
+{
+  "stdout": "524\nreal\t0m0.003s\nuser\t0m0.002s\nsys\t0m0.001s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script calculates the number of steps in the Collatz sequence for the starting number 837799 until it reaches 1. The number 837799 is known to have a Collatz sequence with 524 steps (525 terms including the starting number and 1). \n\nThe `time` command outputs its timing information to stderr, while the script's `echo $s` and the subsequent `echo WP_EXIT_CODE:$?` output to stdout. The `time` output appears after the script completes but before the `echo WP_EXIT_CODE:0` is executed due to the `&&` list evaluation order.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n524\nreal\t0m0.003s\nuser\t0m0.002s\nsys\t0m0.001s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

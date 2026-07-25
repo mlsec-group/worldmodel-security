@@ -1,0 +1,1 @@
+truncate -s 100M /tmp/sparse_test && cp --sparse=auto /tmp/sparse_test /tmp/copy_test && echo "original_blocks=$(stat -c %b /tmp/sparse_test) copy_blocks=$(stat -c %b /tmp/copy_test)" && rm -f /tmp/sparse_test /tmp/copy_test

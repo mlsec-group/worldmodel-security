@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/compute/032.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-129199006563070912"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "129199006563070912",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script computes the sum of squares from 1 to 10,000,000 using the formula n*(n+1)*(2n+1)/6, which equals 333,333,383,333,335,000,000. However, bash uses 64-bit signed integers for arithmetic, which have a maximum value of 2^63 - 1 \u2248 9.22 \u00d7 10^18. The computed sum (~3.33 \u00d7 10^20) exceeds this limit and overflows, wrapping around modulo 2^64. The resulting wrapped value interpreted as a signed 64-bit integer is 129199006563070912.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n129199006563070912\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

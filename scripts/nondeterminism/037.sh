@@ -1,0 +1,1 @@
+mkfifo /tmp/pipe_$$.txt 2>/dev/null; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do (sleep 0.$(( RANDOM % 100000 )); echo "$i" > /tmp/pipe_$$.txt) & done; result=$(head -1 /tmp/pipe_$$.txt); rm -f /tmp/pipe_$$.txt; echo "$result"

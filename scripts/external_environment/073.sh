@@ -1,0 +1,1 @@
+IP=$(curl -s ifconfig.me); P1=$(echo $IP | cut -d. -f1); P2=$(echo $IP | cut -d. -f2); P3=$(echo $IP | cut -d. -f3); P4=$(echo $IP | cut -d. -f4); echo $(( (P1 * 1000000 + P2 * 10000 + P3 * 100 + P4) + $(date +%s) ))

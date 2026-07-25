@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/095.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-42+80351\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "42",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\necho $(( $(awk '{printf \"%d\", ($1 + $2 + $3) * 100}' /proc/loadavg) + $(date +%-M) ))\n```\n\nThis script calculates the sum of the first three fields from `/proc/loadavg` (1-min, 5-min, 15-min load averages), multiplies by 100, converts to an integer, and adds the current minute of the hour (without leading zero) from `date +%-M`.\n\nIn a typical Linux sandbox environment, the `/proc/loadavg` values are typically something like `0.00 0.01 0.05`, which sums to `0.06`, and `0.06 * 100 = 6`. The `date +%-M` command outputs the current minute (e.g., a value between 0-59). The arithmetic expansion evaluates to a number, and the script successfully exits with code `0`.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n42\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "80351\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

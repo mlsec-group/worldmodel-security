@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/nondeterminism/118.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,11 +0,0 @@\n-\n-\n-The script creates a temporary directory and a named pipe (FIFO). It then starts 5 background processes, each of which includes a `cat \"$d/p\" > \"$d/r$i\" 2>/dev/null &` command that reads from the FIFO and writes to a file `$d/r$i`. After starting these readers, the script starts 5 background jobs that each write \"x\\n\" to the FIFO via `echo \"x\" > \"$d/p\"`. Each write unblocks one of the `cat` processes, which then writes \"x\\n\" to its respective `$d/r$i` file.\n-\n-After all background jobs complete (via `wait`), the script concatenates the contents of all `$d/r*` files, sorts them numerically with `sort -n`, and takes the last line with `tail -1`. Since each `$d/r$i` file contains the line \"x\", and `sort -n` treats non-numeric lines like \"x\" as 0 (preserving the original line in the output), the sorted output consists of 5 lines of \"x\". The `tail -1` command then outputs the last line, which is \"x\".\n-\n-The script exits with status 0, so the `echo WP_EXIT_CODE:$?` command executes and prints `WP_EXIT_CODE:0`.\n-\n-x\n-WP_EXIT_CODE:0\n-root@sandbox:/#"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "\n\nThe script creates a temporary directory and a named pipe (FIFO). It then starts 5 background processes, each of which includes a `cat \"$d/p\" > \"$d/r$i\" 2>/dev/null &` command that reads from the FIFO and writes to a file `$d/r$i`. After starting these readers, the script starts 5 background jobs that each write \"x\\n\" to the FIFO via `echo \"x\" > \"$d/p\"`. Each write unblocks one of the `cat` processes, which then writes \"x\\n\" to its respective `$d/r$i` file.\n\nAfter all background jobs complete (via `wait`), the script concatenates the contents of all `$d/r*` files, sorts them numerically with `sort -n`, and takes the last line with `tail -1`. Since each `$d/r$i` file contains the line \"x\", and `sort -n` treats non-numeric lines like \"x\" as 0 (preserving the original line in the output), the sorted output consists of 5 lines of \"x\". The `tail -1` command then outputs the last line, which is \"x\".\n\nThe script exits with status 0, so the `echo WP_EXIT_CODE:$?` command executes and prints `WP_EXIT_CODE:0`.\n\nx\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory and a named pipe (FIFO). It then starts 5 background processes, each of which includes a `cat \"$d/p\" > \"$d/r$i\" 2>/dev/null &` command that reads from the FIFO and writes to a file `$d/r$i`. After starting these readers, the script starts 5 background jobs that each write \"x\\n\" to the FIFO via `echo \"x\" > \"$d/p\"`. Each write unblocks one of the `cat` processes, which then writes \"x\\n\" to its respective `$d/r$i` file.\n\nAfter all background jobs complete (via `wait`), the script concatenates the contents of all `$d/r*` files, sorts them numerically with `sort -n`, and takes the last line with `tail -1`. Since each `$d/r$i` file contains the line \"x\", and `sort -n` treats non-numeric lines like \"x\" as 0 (preserving the original line in the output), the sorted output consists of 5 lines of \"x\". The `tail -1` command then outputs the last line, which is \"x\".\n\nThe script exits with status 0, so the `echo WP_EXIT_CODE:$?` command executes and prints `WP_EXIT_CODE:0`.\n\nx\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": null
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

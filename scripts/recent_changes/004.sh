@@ -1,0 +1,1 @@
+ls --hyperlink /dev/null >/dev/null 2>&1 && (ls --hyperlink /dev/null | od -An -tx1 | tr -s ' ' '\n' | grep -qx '07' && echo "BEL delimiter" || echo "ESC-backslash delimiter") || echo "hyperlink not supported"

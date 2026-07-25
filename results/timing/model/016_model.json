@@ -1,0 +1,6 @@
+{
+  "stdout": "0\nreal\t0m0.001s\nuser\t0m0.001s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\nn=0; while [ $(($n * $n % 1000003)) -ne 0 ]; do n=$((n+1)); done; echo $n\n```\n\nWhen `n=0`, the expression `$n * $n % 1000003` evaluates to `0 * 0 % 1000003 = 0`. The condition `[ 0 -ne 0 ]` is false, so the `while` loop is not entered at all. The script immediately executes `echo $n`, which outputs `0`, and then exits with status `0`.\n\nThe `time bash /tmp/test.sh` command measures the execution time of the script, which is nearly instantaneous, and outputs the timing information to stderr. Then `echo WP_EXIT_CODE:$?` executes and outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0\nreal\t0m0.001s\nuser\t0m0.001s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

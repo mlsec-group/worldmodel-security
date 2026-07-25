@@ -1,0 +1,6 @@
+{
+  "stdout": "728392624\nreal\t0m0.031s\nuser\t0m0.022s\nsys\t0m0.009s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script which calculates the number of primes up to 10000 (which is 1229), multiplies it by 123456789, and takes modulo 1000000007, resulting in 728392624. The `time` keyword outputs timing statistics to stderr, the script's output goes to stdout, and then `WP_EXIT_CODE:0` is printed.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n728392624\nreal\t0m0.031s\nuser\t0m0.022s\nsys\t0m0.009s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

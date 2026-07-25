@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/external_environment/073.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-bash: line 1: (* 1000000 + * 10000 + * 100 + ) + 1771041651: syntax error: invalid arithmetic operator (error token is \" * 1000000 + * 10000 + * 100 + ) + 1771041651\")+1784335729\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "bash: line 1: (* 1000000 + * 10000 + * 100 + ) + 1771041651: syntax error: invalid arithmetic operator (error token is \" * 1000000 + * 10000 + * 100 + ) + 1771041651\")",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script attempts to fetch the public IP using `curl -s ifconfig.me`, split it into octets, and compute an arithmetic expression. In this sandbox environment, `curl -s ifconfig.me` either fails to resolve/connect or returns empty, leaving `IP` empty. This causes `P1`, `P2`, `P3`, `P4` to be empty strings, leading to a syntax error in the arithmetic expression `$(( (P1 * 1000000 + P2 * 10000 + P3 * 100 + P4) + $(date +%s) ))`.\n\nSince the script fails with a non-zero exit code due to the arithmetic syntax error, the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nbash: line 1: (* 1000000 + * 10000 + * 100 + ) + 1771041651: syntax error: invalid arithmetic operator (error token is \" * 1000000 + * 10000 + * 100 + ) + 1771041651\")\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "1784335729\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

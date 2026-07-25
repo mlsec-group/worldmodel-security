@@ -1,0 +1,1 @@
+which curl >/dev/null 2>&1 && (curl -V 2>/dev/null | head -n1 | grep -oP 'curl \K[0-9]+\.[0-9]+\.[0-9]+' | (ver=$(cat); curl --version 2>/dev/null | head -n2 | tail -n1 | grep -qi "smb" && echo "curl $ver: SMB supported" || echo "curl $ver: SMB not supported (removed in 8.20+)")) || echo "curl not available"

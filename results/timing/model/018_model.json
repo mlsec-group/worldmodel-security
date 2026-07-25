@@ -1,0 +1,6 @@
+{
+  "stdout": "102334155\nreal\t0m0.002s\nuser\t0m0.002s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the script which computes the 40th Fibonacci number using awk's memoization. The 40th Fibonacci number is 102334155. The `time` builtin outputs timing information to stderr after `bash /tmp/test.sh` completes, and then the `&& echo WP_EXIT_CODE:$?` part executes, printing `WP_EXIT_CODE:0` to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n102334155\nreal\t0m0.002s\nuser\t0m0.002s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

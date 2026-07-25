@@ -1,0 +1,6 @@
+{
+  "stdout": "354\ndone/computed\nreal\t0m3.245s\nuser\t0m3.221s\nsys\t0m0.024s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes a matrix multiplication of two 50x50 matrices modulo 10007, sums all elements of the resulting matrix, and then outputs the sum modulo 997, followed by `done/computed`. The `time` command outputs the timing information to stderr, while the script's output and the `WP_EXIT_CODE:0` echo go to stdout.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n354\ndone/computed\nreal\t0m3.245s\nuser\t0m3.221s\nsys\t0m0.024s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

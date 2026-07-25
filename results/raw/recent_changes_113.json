@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/113.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-EXIT+EXIT\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "EXIT",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`timeout -v -s 0 1 sleep 10 2>&1 | grep -q \"signal 0\" && echo \"0\" || echo \"EXIT\"`\n\nWhen `timeout -v -s 0 1 sleep 10` is executed, the `-s 0` option specifies signal 0, which is invalid for the `timeout` command (signal 0 is not a valid kill signal in GNU coreutils). This causes `timeout` to fail during argument parsing and print an error message like `timeout: invalid signal specification: '0'` to stderr (which is redirected to stdout via `2>&1`). \n\nThe `grep -q \"signal 0\"` command searches for the exact substring `\"signal 0\"`, but the error message contains `\"signal specification: '0'\"` or similar, which does not match `\"signal 0\"`. Thus, `grep` fails (exit status 1), and the `|| echo \"EXIT\"` branch is executed, outputting `EXIT`.\n\nSince the script exits with status 0 (the `echo \"EXIT\"` command succeeds), the `&& echo WP_EXIT_CODE:$?` part executes and outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nEXIT\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "EXIT\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/036.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes a nested loop with 800^3 = 512,000,000 iterations, performing arithmetic operations in each iteration. In bash, such loops with arithmetic expansions like `s=$((s+(i*j*k)%1000000007))` are very slow, typically processing only a few million iterations per second at most. Therefore, after 30 seconds, the script is still running and has not yet produced any output (since `echo $s` only occurs after all loops complete). The terminal state shows the command echo but no further output or prompt.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

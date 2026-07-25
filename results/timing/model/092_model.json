@@ -1,0 +1,6 @@
+{
+  "stdout": "524",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script calculates the Collatz sequence steps for n=837799. The number 837799 is known to produce the longest Collatz sequence under 1,000,000, which has 525 terms (including the starting number and 1). The script counts the number of steps (iterations) to reach 1, which is 524 steps (terms - 1).\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n524\nWP_EXIT_CODE:0\nreal\t0m0.013s\nuser\t0m0.009s\nsys\t0m0.004s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

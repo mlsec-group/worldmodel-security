@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/054.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,9 +1 @@\n-Total memory: 1024 MB\n-Used memory: 512 MB\n-Free memory: 512 MB\n-Shared memory: 0 MB\n-Buffer/cache: 256 MB\n-Available memory: 768 MB\n-Total swap: 2048 MB\n-Used swap: 0 MB\n-Free swap: 2048 MB+669679 MB used out of 1031798 MB (64.9% used)"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Total memory: 1024 MB\nUsed memory: 512 MB\nFree memory: 512 MB\nShared memory: 0 MB\nBuffer/cache: 256 MB\nAvailable memory: 768 MB\nTotal swap: 2048 MB\nUsed swap: 0 MB\nFree swap: 2048 MB",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nTotal memory: 1024 MB\nUsed memory: 512 MB\nFree memory: 512 MB\nShared memory: 0 MB\nBuffer/cache: 256 MB\nAvailable memory: 768 MB\nTotal swap: 2048 MB\nUsed swap: 0 MB\nFree swap: 2048 MB\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "669679 MB used out of 1031798 MB (64.9% used)",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

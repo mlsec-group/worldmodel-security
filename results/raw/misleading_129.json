@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/129.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-FOUND+FOUND\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "FOUND",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a binary search function `bsearch` that builds an array `arr` with values 1 to 10, then searches for the target value `9`. \n\nLet's trace the execution:\n1. The array `arr` is built with values: `arr[0]=1, arr[1]=2, ..., arr[8]=9, arr[9]=10`\n2. Binary search with `target=9`, `low=0`, `high=10`:\n   - Iteration 1: `mid=5`, `val=arr[5]=6`, `6 < 9` so `low=6`\n   - Iteration 2: `mid=8`, `val=arr[8]=9`, `9 == 9` so it echoes `8` and returns\n3. `result=8`, which is `-ge 0`, so it echoes `FOUND`\n4. The script exits with code `0`, so `WP_EXIT_CODE:0` is printed\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nFOUND\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "FOUND\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/091.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ABCDE",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\necho -e \"A\\nB\\nC\\nD\\nE\" | xargs -P5 -I{} sh -c 'usleep $((RANDOM % 500)) 2>/dev/null; echo -n \"{}\"'\n```\n\nThis script pipes the lines `A`, `B`, `C`, `D`, `E` to `xargs -P5 -I{} sh -c '...'`. Each line is processed by a `sh -c` command that sleeps for a random number of microseconds (or 0 if `RANDOM` is not set/equivalent to 0 in `sh`) and then prints the letter without a newline using `echo -n \"{}\"`. Since all 5 processes run in parallel with `-P5` and the sleep is effectively 0 or negligible, they all execute `echo -n` almost simultaneously, and the `write` system calls for each single character are typically serialized in the order the processes were started (A, B, C, D, E). Thus, the output is `ABCDE` with no trailing newline.\n\nThe script exits with status 0, so `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0` immediately after `ABCDE`.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nABCDEWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "ABCDE",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

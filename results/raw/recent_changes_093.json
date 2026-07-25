@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/093.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-cksum:1 du:1 wc:1+cksum:1 du:1 wc:1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cksum:1 du:1 wc:1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in Turn 1 executes the following commands:\n1. `cksum /dev/null >/dev/full 2>/dev/null;e1=$?` - `cksum` attempts to write to `/dev/full`, which fails with \"No space left on device\" (ENOSPC), resulting in exit code `1`.\n2. `du /dev/null >/dev/full 2>/dev/null;e2=$?` - `du` similarly fails to write to `/dev/full`, resulting in exit code `1`.\n3. `wc /dev/null >/dev/full 2>/dev/null;e3=$?` - `wc` also fails to write to `/dev/full`, resulting in exit code `1`.\n4. `echo cksum:$e1 du:$e2 wc:$e3` - This prints `cksum:1 du:1 wc:1` and succeeds with exit code `0`.\n\nSince the script exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncksum:1 du:1 wc:1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "cksum:1 du:1 wc:1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

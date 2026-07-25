@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/046.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-214100 151152 17215 112157 216106+2176193743201185112226232\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "214100 151152 17215 112157 216106",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 5 background jobs that each generate 2 random bytes using `od -An -N2 -tu1 /dev/urandom`, remove spaces and certain characters using `tr -d ' \\n'`, and save the result to `/tmp/<PID>_1` through `/tmp/<PID>_5`. After waiting for all jobs to complete, it concatenates and echoes the contents of these files, which results in 5 space-separated numbers (each being a concatenation of two unsigned decimal numbers from 0-255). The script then exits with code 0, causing `WP_EXIT_CODE:0` to be printed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n214100 151152 17215 112157 216106\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "2176193743201185112226232\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

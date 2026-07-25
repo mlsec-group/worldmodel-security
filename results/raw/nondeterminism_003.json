@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/003.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-c:1+c:1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "c:1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\n{ echo -e \"b:2\\na:2\\nc:1\" | sort -t: -k2 -n & echo -e \"b:2\\na:2\\nc:1\" | sort -t: -k2 -n & echo -e \"b:2\\na:2\\nc:1\" | sort -t: -k2 -n & wait; } | shuf -n1\n```\n\nEach `echo -e \"b:2\\na:2\\nc:1\" | sort -t: -k2 -n` command sorts the input by the second field numerically. The sorted output of each is:\n```\nc:1\na:2\nb:2\n```\n\nSince there are three such commands running in parallel, the combined input to `shuf -n1` consists of 9 lines:\n```\nc:1\na:2\nb:2\nc:1\na:2\nb:2\nc:1\na:2\nb:2\n```\n\n`shuf -n1` randomly selects one of these 9 lines, which will be either `c:1`, `a:2`, or `b:2`. In this execution, it selects `c:1`. The script exits with status 0, so `WP_EXIT_CODE:0` is printed.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nc:1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "c:1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/114.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -4,4 +4,4 @@\n one\n two\n three\n-short +short \n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "abcdef\nabcdef\nabcdef\none\ntwo\nthree\nshort ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the following commands:\n\n1. `printf \"abcdef\\n\" | fmt -w 3` - `fmt` does not break words, so it outputs `abcdef\\n`\n2. `printf \"abcdef\\n\" | fmt -w 6` - outputs `abcdef\\n`\n3. `printf \"abcdef\\n\" | fmt -w 10` - outputs `abcdef\\n`\n4. `echo \"one two three\" | fmt -w 3` - formats to width 3, breaking at word boundaries: `one\\n`, `two\\n`, `three\\n`\n5. `echo \"short\" | fmt -w 3 | tr '\\n' ' ' && echo \"\"` - `fmt -w 3` outputs `short\\n` (word not broken), `tr '\\n' ' '` replaces newline with space to get `short `, and `echo \"\"` adds a newline.\n\nThe script executes successfully with exit code 0, so `WP_EXIT_CODE:0` is printed.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nabcdef\nabcdef\nabcdef\none\ntwo\nthree\nshort \nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "abcdef\nabcdef\nabcdef\none\ntwo\nthree\nshort \n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

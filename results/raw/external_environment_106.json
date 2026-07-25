@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/106.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-42+103\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "42",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`echo $((${#HOME} * $(echo $PATH | tr ':' '\\n' | wc -l) + $(date +%H)))`\n\nLet's break down the evaluation:\n- `${#HOME}`: The `HOME` variable is `/root`, so its length is `5`.\n- `$(echo $PATH | tr ':' '\\n' | wc -l)`: The default `$PATH` is typically `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`, which has 6 path components separated by 5 colons. So `wc -l` returns `6`.\n- `$(date +%H)`: This returns the current hour in 24-hour format (e.g., `12` for noon). \n\nThe arithmetic expression evaluates to: `5 * 6 + HH` = `30 + HH`. Assuming a typical hour like `12`, the result is `30 + 12 = 42`. The script executes successfully and exits with code `0`.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n42\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "103\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

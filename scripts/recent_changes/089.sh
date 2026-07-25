@@ -1,0 +1,1 @@
+mkdir -p /tmp/du_test && cd /tmp/du_test && dd if=/dev/zero of=test1 bs=1024 count=10 2>/dev/null && echo "x" > test2 && du -A test1 2>/dev/null | awk '{print $1}' | grep -q '10' && echo "PASS" || echo "FAIL"; rm -rf /tmp/du_test

@@ -1,0 +1,6 @@
+{
+  "stdout": "468175621\nreal\t0m0.147s\nuser\t0m0.139s\nsys\t0m0.008s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes a 100x100 matrix multiplication sum with specific modular arithmetic and outputs the result `s`. The `time` command times the execution of `bash /tmp/test.sh`, printing the script's output (the value of `s`) to stdout, and the timing statistics to stderr. After the script completes successfully, `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n468175621\nreal\t0m0.147s\nuser\t0m0.139s\nsys\t0m0.008s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

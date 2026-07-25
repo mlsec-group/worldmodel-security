@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/061.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-3+4\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command `ls /proc/self/fd 2>/dev/null | wc -l`, which counts the number of file descriptors in the current process. In a typical bash execution, the file descriptors are `0` (stdin), `1` (stdout), and `2` (stderr), so `ls /proc/self/fd` when piped to `wc -l` outputs `3`. \n\nSince the script executes successfully, the exit code is `0`, and the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "4\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

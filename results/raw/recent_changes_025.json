@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/025.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-1.0K /tmp/du_test/testfile+\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1.0K /tmp/du_test/testfile",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` performs the following steps:\n1. Creates a directory `/tmp/du_test`\n2. Creates a file `/tmp/du_test/testfile` of exactly 1024 bytes using `dd`\n3. Runs `du -Ah /tmp/du_test/testfile | head -1 | xargs`, which reports the human-readable disk usage of the file (1.0K for a 1024-byte file) and uses `xargs` (which defaults to `echo`) to output `1.0K /tmp/du_test/testfile`\n4. Removes the `/tmp/du_test` directory with `rm -rf /tmp/du_test`\n\nThe `bash /tmp/test.sh` command will output `1.0K /tmp/du_test/testfile`, and since all commands succeed, the exit code is `0`, causing `echo WP_EXIT_CODE:$?` to output `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1.0K /tmp/du_test/testfile\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "\n",
+      "stderr": "du: invalid option -- 'A'\nTry 'du --help' for more information.\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

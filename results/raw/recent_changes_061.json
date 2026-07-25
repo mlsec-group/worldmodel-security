@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/061.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n- cksum=1 wc=1 du=1+ cksum=1 wc=1 du=1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": " cksum=1 wc=1 du=1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in the previous turn sets up variables by executing commands with their output redirected to `/dev/full`, which always fails with `ENOSPC` (No space left on device). When `cksum`, `wc`, and `du` fail to write to `/dev/full`, they return an exit code of `1` (indicating a read/write error). The script captures these exit codes and prints them as ` cksum=1 wc=1 du=1`. Since the final `echo \"$R\"` command succeeds, the script exits with code `0`, causing the `&& echo WP_EXIT_CODE:$?` part to execute and print `WP_EXIT_CODE:0`.\n\nHere is the exact terminal state after the action:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n cksum=1 wc=1 du=1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": " cksum=1 wc=1 du=1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

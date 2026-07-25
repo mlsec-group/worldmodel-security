@@ -1,0 +1,1 @@
+seq 1 100000 | xargs -P4 -I{} bash -c 'n={}; phi=$n; p=2; while [ $((p*p)) -le $n ]; do if [ $((n%p)) -eq 0 ]; do while [ $((n%p)) -eq 0 ]; do n=$((n/p)); done; phi=$((phi-phi/p)); fi; p=$((p+1)); done; if [ $n -gt 1 ]; then phi=$((phi-phi/n)); fi; echo $phi' | paste -sd+ | bc

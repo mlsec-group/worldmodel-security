@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/093.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-B1315+C15105\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "B1315",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO, starts a background reader (`cat`), then a background writer for \"A...\", sleeps, then starts background writers for \"B...\" and \"C...\", and finally uses `head -n 1 < /tmp/f` to read the first line. \n\nThe `cat < /tmp/f > /dev/null &` reader reads the \"A...\" line and exits when the writer closes. The \"B...\" and \"C...\" writers are started as background processes and block on `open(O_WRONLY)` until `head -n 1 < /tmp/f` opens the FIFO for reading. When `head` opens the FIFO, it unblocks the writers, with the \"B...\" writer writing first, followed by the \"C...\" writer. `head -n 1` reads and outputs the first line (\"B<random>\"), then exits successfully.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nB1315\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "C15105\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

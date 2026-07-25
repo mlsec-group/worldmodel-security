@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/094.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-SIGKILL successfully terminated process+SIGKILL successfully terminated process\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "SIGKILL successfully terminated process",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`timeout -s KILL 1 sleep 10 2>/dev/null || echo \"SIGKILL successfully terminated process\"`\n\nWhen executed:\n1. `timeout -s KILL 1 sleep 10 2>/dev/null` runs `sleep 10` but times out after 1 second, sending SIGKILL to the process. The `timeout` command exits with status 124 (indicating a timeout occurred).\n2. Since the exit status is non-zero (124), the `|| echo \"SIGKILL successfully terminated process\"` part executes, printing `SIGKILL successfully terminated process` to stdout.\n3. The `echo` command exits with status 0, so the overall script `/tmp/test.sh` exits with status 0.\n4. Because the script exits with 0, the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` (the exit code of the script) is 0, so it prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nSIGKILL successfully terminated process\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "SIGKILL successfully terminated process\n",
+      "stderr": "/script.sh: line 1:    13 Killed                  timeout -s KILL 1 sleep 10 2> /dev/null\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

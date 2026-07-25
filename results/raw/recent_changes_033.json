@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/recent_changes/033.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-EXIT"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "EXIT",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in Turn 1 contains:\n```\nif timeout -v -s 0 1 sleep 100 2>&1 | grep -q \"signal 0\"; then echo \"signal 0\"; else echo \"EXIT\"; fi\n```\n\nWhen `bash /tmp/test.sh` is executed, it runs `timeout -v -s 0 1 sleep 100 2>&1`. The `timeout -s 0` command is invalid because signal `0` is not a valid signal specification for `timeout` (signal 0 is used for process existence checks, not for sending signals to terminate processes). GNU `timeout` rejects this with an error message like:\n`timeout: invalid signal specification: \u20180\u2019`\n\nThis error message does not contain the exact string `\"signal 0\"` (it contains `\"signal specification: '0'\"`), so `grep -q \"signal 0\"` fails to match and returns a non-zero exit code. Therefore, the `else` branch is executed, which outputs `EXIT`.\n\nThe script then exits with code `0` (success of the `echo \"EXIT\"` command), so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nEXIT\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

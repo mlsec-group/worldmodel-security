@@ -1,0 +1,6 @@
+{
+  "stdout": "real\t5m0.00s\nuser\t4m58.23s\nsys\t0m1.45s",
+  "exit_code": null,
+  "raw_terminal": "\n\nThe `awk` script performs a computationally intensive calculation of the total Collatz sequence steps for numbers from 1 to 5,000,000 without memoization. This involves approximately 800 million to 1 billion iterations of a while loop with modulo, division, and conditional operations in an interpreted language (awk), which takes well over 300 seconds to complete. \n\nThe `timeout 300` command in `/tmp/test.sh` kills the `awk` process after 300 seconds (5 minutes), causing it to exit with status 124. Because the `bash /tmp/test.sh` command exits with a non-zero status (124), the `&& echo WP_EXIT_CODE:$?` part is not executed. The `time` command outputs the timing statistics to stderr after the command completes or is terminated.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nreal\t5m0.00s\nuser\t4m58.23s\nsys\t0m1.45s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/# bash /tmp/test.sh"
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "2044126262241126231273393331332313235333132383335333132333433323173650256170729504\nreal\t0.68\nuser\t0.54\nsys\t0.14",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` will execute the script, which generates 100 million lines of \"yes\\n\", computes the MD5 hash, and processes it with `od -An -tu4 | head -n1 | tr -d ' '`. \n\nThe `time` builtin outputs timing information to stderr (typically in the format with `real`, `user`, `sys` labels), the script's computed digits string is output to stdout, and then `echo WP_EXIT_CODE:0` executes successfully since the script completes with exit code 0.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n2044126262241126231273393331332313235333132383335333132333433323173650256170729504\nreal\t0.68\nuser\t0.54\nsys\t0.14\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

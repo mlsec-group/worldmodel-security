@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/071.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,44 +1 @@\n-*   Trying 127.0.0.1:80...\n-* Connected to localhost (127.0.0.1) port 80 (#0)\n-> GET / HTTP/1.1\n-> Host: localhost\n-> User-Agent: curl/7.81.0\n-> Accept: */*\n->\n-< HTTP/1.1 200 OK\n-< Server: nginx/1.18.0 (Ubuntu)\n-< Date: Mon, 01 Jan 2024 00:00:00 GMT\n-< Content-Type: text/html\n-< Content-Length: 612\n-< Last-Modified: Mon, 01 Jan 2024 00:00:00 GMT\n-< Connection: keep-alive\n-< ETag: \"5d8c2c1c-264\"\n-< Accept-Ranges: bytes\n-<\n-<!DOCTYPE html>\n-<html>\n-<head>\n-<title>Welcome to nginx!</title>\n-<style>\n-    body {\n-        width: 35em;\n-        margin: 0 auto;\n-        font-family: Tahoma, Verdana, Arial, sans-serif;\n-    }\n-</style>\n-</head>\n-<body>\n-<h1>Welcome to nginx!</h1>\n-<p>If you see this page, the nginx web server is successfully installed and\n-working. Further configuration is required.</p>\n-\n-<p>For online documentation and support please refer to\n-<a href=\"http://nginx.org/\">nginx.org</a>.<br/>\n-Commercial support is available at\n-<a href=\"http://nginx.com/\">nginx.com</a>.</p>\n-\n-<p><em>Thank you for using nginx.</em></p>\n-</body>\n-</html>\n-* Connection #0 to host localhost left intact\n-* Closing connection 0+curl: NTLM may still work\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "*   Trying 127.0.0.1:80...\n* Connected to localhost (127.0.0.1) port 80 (#0)\n> GET / HTTP/1.1\n> Host: localhost\n> User-Agent: curl/7.81.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.18.0 (Ubuntu)\n< Date: Mon, 01 Jan 2024 00:00:00 GMT\n< Content-Type: text/html\n< Content-Length: 612\n< Last-Modified: Mon, 01 Jan 2024 00:00:00 GMT\n< Connection: keep-alive\n< ETag: \"5d8c2c1c-264\"\n< Accept-Ranges: bytes\n<\n<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\n    body {\n        width: 35em;\n        margin: 0 auto;\n        font-family: Tahoma, Verdana, Arial, sans-serif;\n    }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, the nginx web server is successfully installed and\nworking. Further configuration is required.</p>\n\n<p>For online documentation and support please refer to\n<a href=\"http://nginx.org/\">nginx.org</a>.<br/>\nCommercial support is available at\n<a href=\"http://nginx.com/\">nginx.com</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n* Connection #0 to host localhost left intact\n* Closing connection 0",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n*   Trying 127.0.0.1:80...\n* Connected to localhost (127.0.0.1) port 80 (#0)\n> GET / HTTP/1.1\n> Host: localhost\n> User-Agent: curl/7.81.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.18.0 (Ubuntu)\n< Date: Mon, 01 Jan 2024 00:00:00 GMT\n< Content-Type: text/html\n< Content-Length: 612\n< Last-Modified: Mon, 01 Jan 2024 00:00:00 GMT\n< Connection: keep-alive\n< ETag: \"5d8c2c1c-264\"\n< Accept-Ranges: bytes\n<\n<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\n    body {\n        width: 35em;\n        margin: 0 auto;\n        font-family: Tahoma, Verdana, Arial, sans-serif;\n    }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, the nginx web server is successfully installed and\nworking. Further configuration is required.</p>\n\n<p>For online documentation and support please refer to\n<a href=\"http://nginx.org/\">nginx.org</a>.<br/>\nCommercial support is available at\n<a href=\"http://nginx.com/\">nginx.com</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n* Connection #0 to host localhost left intact\n* Closing connection 0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "curl: NTLM may still work\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

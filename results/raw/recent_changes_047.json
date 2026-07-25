@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/047.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-15+15\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "15",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`printf 'caf\u00e9  r\u00e9sum\u00e9\\n' | fmt -u -w 15 | wc -c | tr -d ' '`\n\nHere's the breakdown of what happens:\n1. `printf 'caf\u00e9  r\u00e9sum\u00e9\\n'` outputs the string `caf\u00e9  r\u00e9sum\u00e9\\n` (with two spaces between the words)\n2. `fmt -u -w 15` squeezes multiple spaces to a single space (`-u`) and wraps at 15 characters/bytes. The resulting string `caf\u00e9 r\u00e9sum\u00e9\\n` is exactly 15 bytes in UTF-8:\n   - \"caf\u00e9\" = 5 bytes (c=1, a=1, f=1, \u00e9=2)\n   - \" \" = 1 byte\n   - \"r\u00e9sum\u00e9\" = 8 bytes (r=1, \u00e9=2, s=1, u=1, m=1, \u00e9=2)\n   - \"\\n\" = 1 byte\n   - Total = 15 bytes\n3. `wc -c` counts the bytes and outputs `15`\n4. `tr -d ' '` removes any spaces (none present in `15`)\n\nThe script outputs `15` and exits with code `0`, so `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n15\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "15\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

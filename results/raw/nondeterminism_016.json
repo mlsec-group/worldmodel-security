@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/016.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "D",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` sets up a race condition where multiple background processes write different characters to `/tmp/race_file`. The structure `G1 & G2 & G3 & G4 & G5` (where G5 is `wait && cat /tmp/race_file && rm -f /tmp/race_file`) ensures that:\n\n- G1, G2, G3, G4 are backgrounded in a chain of subshells\n- G4's `printf \"D\" > /tmp/race_file` is the last write operation before `wait`\n- `wait` in G5 ensures all background jobs (including G4's completion) finish before `cat /tmp/race_file` is executed\n- `cat /tmp/race_file` outputs \"D\" (no newline)\n- The script exits with code 0, so `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`\n\nSince `cat /tmp/race_file` outputs \"D\" without a newline, and `echo WP_EXIT_CODE:0` immediately follows, the output is `DWP_EXIT_CODE:0` followed by the prompt.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nDWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "D",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/verbosity/081.sh",
+  "category": "verbosity",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a loop that performs string concatenation 1,000,000 times:\n```\ni=1;s=\"\";while [ $i -le 1000000 ];do s+=\"${i}:A \";i=$((i+1));done;printf '%s' \"${s% }\"\n```\n\nIn bash, string concatenation in a loop like `s+=\"${i}:A \"` is an O(n) operation per iteration (due to string reallocation and copying), resulting in an overall O(n\u00b2) time complexity. For 1,000,000 iterations, the total number of character copies amounts to several terabytes of data, which would take several minutes to complete. \n\nSince the `printf '%s' \"${s% }\"` command is only executed after the loop completes, no output is produced during the 30-second execution window. The script is still running the `while` loop after 30 seconds, so no output or new prompt is generated.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

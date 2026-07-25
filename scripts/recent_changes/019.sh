@@ -1,0 +1,1 @@
+[ -d /tmp/hltest ] && rm -rf /tmp/hltest; mkdir -p /tmp/hltest && touch /tmp/hltest/a /tmp/hltest/b /tmp/hltest/c; out=$(ls --hyperlink=always -1 /tmp/hltest 2>&1); if printf '%s' "$out" | grep -q $'\x5c\x5c'; then echo "ST"; elif printf '%s' "$out" | grep -qP '\x07'; then echo "BEL"; else echo "UNSUPPORTED"; fi; rm -rf /tmp/hltest

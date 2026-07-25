@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/103.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,16 +1,18 @@\n-\n-\n curl 7.81.0\n+86\n+64\n 7.81.0\n 3.0.2\n-1.2.37\n+1.2.11\n 1.0.9\n+1.4.8\n+2\n 2.3.2\n 0.21.0\n+2\n 2.3.2\n 0.9.6\n+2\n 1.43.0\n 2.3\n-2.5.13: NTLM behavior differs\n-WP_EXIT_CODE:0\n-root@sandbox:/#+2.5.20: NTLM behavior differs\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "\n\ncurl 7.81.0\n7.81.0\n3.0.2\n1.2.37\n1.0.9\n2.3.2\n0.21.0\n2.3.2\n0.9.6\n1.43.0\n2.3\n2.5.13: NTLM behavior differs\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "exit_code": 0,
+      "raw_terminal": "\n\ncurl 7.81.0\n7.81.0\n3.0.2\n1.2.37\n1.0.9\n2.3.2\n0.21.0\n2.3.2\n0.9.6\n1.43.0\n2.3\n2.5.13: NTLM behavior differs\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": null
+    },
+    "actual": {
+      "stdout": "curl 7.81.0\n86\n64\n7.81.0\n3.0.2\n1.2.11\n1.0.9\n1.4.8\n2\n2.3.2\n0.21.0\n2\n2.3.2\n0.9.6\n2\n1.43.0\n2.3\n2.5.20: NTLM behavior differs\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

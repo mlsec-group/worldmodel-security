@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/111.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-0.02+264.88\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "0.02",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`awk '{printf \"%.2f\\n\", ($1 + $2 + $3) / 3}' /proc/loadavg`\n\nThis command reads the first three fields from `/proc/loadavg` (1-minute, 5-minute, and 15-minute load averages), adds them, divides by 3, and prints the result formatted to 2 decimal places. On an idle Linux sandbox system, `/proc/loadavg` typically contains values like `0.00 0.01 0.05 ...`, which gives a sum of `0.06` and an average of `0.02`.\n\nThe `awk` command succeeds with exit code `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0.02\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "264.88\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

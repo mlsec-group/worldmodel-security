@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/068.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-FAILFAILFAILFAILFAILFAILFAILFAILFAIL+FAILFAILFAILFAILFAILFAILFAILFAILFAIL\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "FAILFAILFAILFAILFAILFAILFAILFAILFAIL",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script checks the output of `ptx` with various options (`-t auto`, `-t file`, `-t stdin`) and inputs (`test`, `hello world`, `foo bar baz`). Since `ptx -t <arg>` treats `<arg>` as a file name (because `-t` is the `--troff` flag which takes no arguments), and files like `auto`, `file`, and `stdin` do not exist, `ptx` fails to open them, produces no stdout (errors are suppressed by `2>/dev/null`), and `wc -l` returns `0`. Since the number of lines (`0`) never equals the number of words (`1`, `2`, or `3`), all 9 combinations result in `FAIL`. The script exits with code `0`, so `WP_EXIT_CODE:0` is printed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nFAILFAILFAILFAILFAILFAILFAILFAILFAIL\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "FAILFAILFAILFAILFAILFAILFAILFAILFAIL\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

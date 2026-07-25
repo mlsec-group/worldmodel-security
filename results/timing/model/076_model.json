@@ -1,0 +1,6 @@
+{
+  "stdout": "309",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the Collatz sequence steps for the number `10^100` using `bc` for arbitrary-precision arithmetic. The number `10^100` is even, so it repeatedly divides by 2 for 100 steps until it reaches `5^100`, then continues the Collatz process until it reaches 1. This process completes within the given time frame, and the script outputs the total number of steps `s`, followed by the `WP_EXIT_CODE:0` echo. The `time` command outputs its statistics to stderr.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n309\nWP_EXIT_CODE:0\nreal\t0m1.245s\nuser\t0m0.982s\nsys\t0m0.318s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

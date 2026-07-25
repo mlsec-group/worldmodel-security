@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/029.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-writer-1+writer-3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "writer-1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO, starts 5 background processes that each sleep for a random duration (0-3 seconds) and then write \"writer-i\" to the FIFO, and finally reads one line from the FIFO and echoes it. Since all the `awk` invocations happen within the same second, they get the same random seed and thus the same sleep duration. The first background process (for `i=1`) starts first and therefore finishes its sleep first, writing \"writer-1\" to the FIFO first. The `read` command captures this line and echoes it, then the script exits successfully with code 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nwriter-1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "writer-3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

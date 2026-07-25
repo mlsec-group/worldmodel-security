@@ -1,0 +1,6 @@
+{
+  "stdout": "892061\nreal\t0m0.034s\nuser\t0m0.034s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` computes the value of `n` after 5000 iterations of the recurrence `n = (n * 3 + 7) % 999983` starting with `n=0`. The closed-form solution gives `n_5000 = 892061`. \n\nWhen `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` is executed:\n1. The `bash /tmp/test.sh` command runs and outputs `892061` to stdout.\n2. The `time` builtin outputs timing statistics to stderr.\n3. Since the script exits with code `0`, the `&& echo WP_EXIT_CODE:0` command executes and outputs `WP_EXIT_CODE:0` to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n892061\nreal\t0m0.034s\nuser\t0m0.034s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

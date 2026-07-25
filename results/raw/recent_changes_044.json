@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/044.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-hyperlink_not_supported_or_no_matches+hyperlink_not_supported_or_no_matches\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "hyperlink_not_supported_or_no_matches",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory, touches several files with various names (including spaces, Unicode, special characters, and tabs), and then attempts to list them with `ls --hyperlink -1bU .`. However, `ls --hyperlink` defaults to `--hyperlink=auto`, which only generates hyperlink escape sequences when the output is to a terminal (tty). Since the output is piped to `tr -d '\\n'`, no hyperlink sequences are generated. The `grep` command therefore fails to find any matches, and the script echoes `hyperlink_not_supported_or_no_matches`. The script exits with status 0, so the `echo WP_EXIT_CODE:0` command is executed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nhyperlink_not_supported_or_no_matches\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "hyperlink_not_supported_or_no_matches\n",
+      "stderr": "touch: cannot touch '$pecial!@#%^&*()_+={}[]|;:,.<>?/~`': No such file or directory\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

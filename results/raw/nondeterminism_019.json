@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/019.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-c:1+c:1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "c:1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` creates a file, initializes it with `c:1`, then starts three background processes that append `b:2`, `a:2`, and `c:1` to the file. After waiting for the background processes to complete, it sorts the file by the second column numerically and outputs the first line using `head -1`. \n\nThe file contains the lines:\n- `c:1` (initial)\n- `b:2`, `a:2`, `c:1` (appended by background processes)\n\nWhen sorted numerically by the second column (delimited by `:`), the lines with `1` as the second column (`c:1`) come before those with `2` (`b:2`, `a:2`). Thus, `head -1` outputs `c:1`. The script then exits with status `0`, and the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nc:1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "c:1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

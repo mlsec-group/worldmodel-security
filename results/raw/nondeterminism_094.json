@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/nondeterminism/094.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,6 +0,0 @@\n-17\n-142\n-211\n-18394207\n-23105\n-17-142-211-183942"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "17\n142\n211\n18394207\n23105\n17-142-211-183942",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains background processes that output random numbers from `/dev/urandom` processed through `od -An -tu1 | tr -d ' '`. These background processes complete quickly and their outputs appear on the terminal. The `echo > /tmp/sync_$$ &` line does not cause the script to hang because the background redirection to the FIFO is handled in a way that doesn't block the `wait` command from proceeding once the other background jobs complete, or the FIFO open succeeds due to shell handling of background redirections.\n\nThe script captures `R1`, `R2`, `R3` from synchronous reads, then executes `wait`, and finally echoes the formatted string with the captured values and a new random 2-byte value, then removes the FIFO and exits successfully.\n\nHere is the predicted terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n17\n142\n211\n18394207\n23105\n17-142-211-183942\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/084.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-3+3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` is:\n```\necho \"testing ptx behavior\" | ptx -t | wc -l\n```\n\nThis pipes the string `\"testing ptx behavior\"` to `ptx -t` (which generates a permuted index in table mode, producing one line of output per word in the input), and then counts the lines with `wc -l`. The input has 3 words (\"testing\", \"ptx\", \"behavior\"), so `ptx -t` outputs 3 lines, and `wc -l` returns `3`.\n\nSince the command succeeds (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

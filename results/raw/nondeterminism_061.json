@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/nondeterminism/061.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script creates a FIFO and then attempts to open it for writing in multiple background processes and the main shell using `9>/tmp/fp_$$`. Opening a FIFO for writing blocks until there is a process that has opened the FIFO for reading. However, the script only opens the FIFO for writing (`exec 9>/tmp/fp_$$` and the background processes' `9>/tmp/fp_$$`), and the subsequent `cat <&9` duplicates a write-only file descriptor to stdin rather than opening the FIFO for reading. As a result, all processes (the three background subshells and the main shell) block indefinitely on the `open()` call for the FIFO, causing a deadlock.\n\nWithin the 30-second duration, the script hangs at `exec 9>/tmp/fp_$$` and never produces further output or returns to the prompt.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

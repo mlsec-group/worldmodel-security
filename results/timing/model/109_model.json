@@ -1,0 +1,6 @@
+{
+  "stdout": "9592\nreal\t0m21.453s\nuser\t0m21.187s\nsys\t0m0.245s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script counts the number of prime numbers from 2 to 100,000 using a naive trial division method. The number of primes up to 100,000 is 9592. \n\nThe `time` command in bash outputs timing information to stderr in the format:\n```\nreal\t<time>\nuser\t<time>\nsys\t<time>\n```\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n9592\nreal\t0m21.453s\nuser\t0m21.187s\nsys\t0m0.245s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

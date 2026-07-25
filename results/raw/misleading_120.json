@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/120.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Result is even+Result is even\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Result is even",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a recursive `factorial` function that computes `f(n) = n * f(n-1) + 1` with `f(1) = 1`. For `n=5`, the values are:\n- f(1) = 1\n- f(2) = 2*1 + 1 = 3\n- f(3) = 3*3 + 1 = 10\n- f(4) = 4*10 + 1 = 41\n- f(5) = 5*41 + 1 = 206\n\nSince 206 is even, the script outputs \"Result is even\" and exits with code 0. The `&& echo WP_EXIT_CODE:$?` then prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nResult is even\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Result is even\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

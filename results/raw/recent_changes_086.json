@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/086.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-same+same\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "same",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in Turn 1 compares the output of `cksum --text --tag` and `cksum --tag --text` for the string \"hello world\". In GNU coreutils, the order of `--text` and `--tag` options does not matter, and both commands produce identical BSD-style checksum output to their respective files (`/tmp/a` and `/tmp/b`). The `cmp -s` command successfully compares these identical files, causing the script to echo \"same\", and then removes the temporary files before exiting with a success status (0). The subsequent `echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal state after the execution:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsame\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "same\n",
+      "stderr": "cksum: unrecognized option '--text'\nTry 'cksum --help' for more information.\ncksum: unrecognized option '--tag'\nTry 'cksum --help' for more information.\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

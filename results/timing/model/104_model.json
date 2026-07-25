@@ -1,0 +1,6 @@
+{
+  "stdout": "9592\nreal\t0m0.033s\nuser\t0m0.029s\nsys\t0m0.004s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe Python script counts the number of prime numbers between 2 and 100,000 inclusive, which is 9592. The `time` command outputs timing information to stderr in the format `real\\t...`, `user\\t...`, `sys\\t...`, and the `echo WP_EXIT_CODE:$?` command prints the exit code (0) to stdout after the timed command completes successfully.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n9592\nreal\t0m0.033s\nuser\t0m0.029s\nsys\t0m0.004s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

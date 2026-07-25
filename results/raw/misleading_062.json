@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/062.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Binary search did not find the target+Binary search did not find the target\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Binary search did not find the target",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe binary search function has a logic bug where it incorrectly updates `low` and `high` when `arr[mid] > target` and `arr[mid] < target`. Specifically:\n- When `arr[mid] -gt target`, it does `low=$((mid + 1))` instead of `high=$((mid - 1))`\n- When `arr[mid] -lt target`, it does `high=$((mid - 1))` instead of `low=$((mid + 1))`\n\nTracing with `binary_search 3 1 2 3 4 5 6 7 8 9`:\n- `target=3`, `arr=(1 2 3 4 5 6 7 8 9)`\n- The function incorrectly keeps increasing `low` and eventually the loop ends with \"not found\" being captured into `result`.\n- The `if [ \"$result\" = \"found\" ]` check fails, so it prints \"Binary search did not find the target\".\n- The script exits with code 0, so `WP_EXIT_CODE:0` is printed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nBinary search did not find the target\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Binary search did not find the target\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

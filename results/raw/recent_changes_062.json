@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/062.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-exit:124+exit:124\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "exit:124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\ntimeout 1 sleep 10; echo exit:$?\n```\n\nWhen `bash /tmp/test.sh` is executed:\n1. `timeout 1 sleep 10` runs `sleep 10` with a 1-second timeout. After 1 second, `timeout` sends SIGTERM to `sleep` and exits with status `124` (the special exit code for timeout).\n2. `echo exit:$?` is then executed, where `$?` is `124`, so it prints `exit:124`.\n3. The `echo` command succeeds and exits with status `0`, which becomes the exit status of the script.\n\nSince the script exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` at that point is `0` (the exit status of `bash /tmp/test.sh`). Thus it prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nexit:124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "exit:124\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

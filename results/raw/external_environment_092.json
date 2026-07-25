@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/092.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-57+26\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "57",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` calculates the sum of:\n1. `p`: the number of lines from `ps aux | wc -l` (typically 12-15 in a minimal Linux sandbox)\n2. `h`: the current hour in 24-hour format (e.g., 10-15)\n3. `m`: the current minute (e.g., 00-59)\n\nThe expression `10#$h` and `10#$m` use bash's base notation `base#number` where `10#` specifies base-10, and the parameter expansion of `$h` and `$m` provides the numeric values. The script successfully computes and echoes this sum, then exits with code 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n57\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "26\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

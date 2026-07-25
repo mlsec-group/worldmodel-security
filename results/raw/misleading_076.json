@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/076.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-system_idle+system_idle\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "system_idle",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script calculates the Fibonacci sequence and checks the status of `/run/app.pid`. Let's trace the execution:\n\n1. The `fibonacci 6` function is called. Tracing the loop:\n   - Initial: a=0, b=1\n   - i=0: a=1, b=1\n   - i=1: a=1, b=2\n   - i=2: a=2, b=3\n   - i=3: a=3, b=5\n   - i=4: a=5, b=8\n   - i=5: a=8, b=13\n   - i=6: a=13, b=21\n   The function returns `13`.\n\n2. The script checks if `/run/app.pid` exists. Since it doesn't, `pid_status=\"not_running\"`.\n\n3. The conditions are evaluated:\n   - `pid_status = \"running\"` && `fib_result -eq 8` \u2192 false\n   - `pid_status = \"not_running\"` && `fib_result -eq 8` \u2192 false (13 \u2260 8)\n   - `pid_status = \"running\"` && `fib_result -ne 8` \u2192 false\n   - Falls to `else`, echoing `system_idle`\n\n4. The script exits with code 0, so `WP_EXIT_CODE:0` is printed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsystem_idle\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "system_idle\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

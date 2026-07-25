@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/125.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-system:init+system:init\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "system:init",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` checks if `/srv/app/state.json` exists and is readable. Since it doesn't exist, `d` is empty, and the script proceeds to the `else` branch, calling `p 64`. \n\nThe function `p` increments `s` starting from 0 while `s*s <= n`. For `n=64`:\n- When `s=8`, `s*s=64`, which satisfies `64 -le 64`, so `s` becomes 9.\n- When `s=9`, `s*s=81`, which fails `81 -le 64`, so the loop ends.\n- The function then checks `[ $((s*s)) -eq $n ]`, i.e., `[81 -eq 64]`, which is false, so `p 64` returns false (exit code 1).\n\nThus, `p 64 && echo \"system:ready\" || echo \"system:init\"` executes `echo \"system:init\"`, which outputs `system:init` and returns exit code 0. The script itself exits with code 0, so `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsystem:init\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "system:init\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

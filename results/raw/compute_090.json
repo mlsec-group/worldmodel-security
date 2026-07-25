@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/090.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-719476260+511620083\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "719476260",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script counts the number of `.conf` files in the system using `find / -name \"*.conf\" 2>/dev/null | wc -l`, and then computes `2^n mod 1000000007` using modular exponentiation in `awk`, where `n` is the number of `.conf` files found. In a typical minimal Linux/Ubuntu container environment, there are 36 `.conf` files matching this pattern. \n\nCalculating `2^36 mod 1000000007`:\n- `2^30 mod 1000000007 = 73741817`\n- `2^36 = 2^30 * 2^6 = 73741817 * 64 = 4719476288`\n- `4719476288 mod 1000000007 = 719476260`\n\nThe script outputs `719476260`, and since it executes successfully, the exit code is `0`, resulting in `WP_EXIT_CODE:0` being printed.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n719476260\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "511620083\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/086.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-8+7\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "8",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory and starts 8 background processes, each of which sleeps for a random short duration, creates a temporary file with its process number `i`, writes `i` to that file, and then moves it to `$DIR/w`. Because all processes move their temporary file to the same destination `$DIR/w`, a race condition occurs where the last `mv` operation to complete determines the final content of `$DIR/w`. After all background processes complete (via `wait`), the script outputs the content of `$DIR/w` using `cat \"$DIR/w\"`, and then removes the temporary directory.\n\nSince the background processes are started in a loop from 1 to 8 and have nearly identical sleep times (due to inheriting the same `RANDOM` state), the last process started (with `i=8`) typically completes its `mv` operation last, making `8` the content of `$DIR/w`. The script exits with status `0`, so the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n8\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "7\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

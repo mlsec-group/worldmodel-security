@@ -1,0 +1,44 @@
+Bootstrap: docker
+From: nvidia/cuda:12.8.0-cudnn-devel-ubuntu22.04
+
+%post
+   # Enable full Ubuntu repos (main, universe, multiverse, restricted)
+    sed -i 's/^# deb/deb/' /etc/apt/sources.list
+    apt-get update
+
+    # Install system build dependencies
+    DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        curl git build-essential python3 python3-dev python3-pip python3-venv \
+        ninja-build cmake libc6-dev
+
+    rm -rf /var/lib/apt/lists/*
+
+    # Install uv (system-wide, into /usr/local/bin)
+    pip install --upgrade pip
+    pip install uv
+
+    # Create app directory
+    mkdir -p /opt/app
+    cd /opt/app
+
+    # Install GPU-compatible dependencies
+    export UV_HTTP_TIMEOUT=600
+    uv pip install --system torch
+    uv pip install --system transformers
+    uv pip install --system --prerelease=allow 'flashinfer-python==0.3.0' # dependency issues with newer versions of flashinfer
+    uv pip install --system matplotlib
+    uv pip install --system pandas 
+    uv pip install --system numpy
+    uv pip install --system seaborn 
+    uv pip install --system textdistance
+    uv pip install --system triton
+    uv pip install --system sentence-transformers
+    uv pip install --system gensim
+
+%environment
+    export PATH="$HOME/.cargo/bin:$PATH"
+    export PYTHONPATH="/opt/app/app/src:$PYTHONPATH"
+
+%runscript
+    echo "Running inside GPU-enabled Apptainer container..."
+    exec python3 "$@"

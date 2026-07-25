@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/069.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "AB",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO `/tmp/p`, then has two background processes write \"A\" and \"B\" to it, and two background processes read from it and write to `/tmp/out`. The `cat /tmp/out` command outputs the contents of `/tmp/out`, which are \"AB\" (since `echo -n \"A\"` and `echo -n \"B\"` produce \"A\" and \"B\" without newlines, and the first `cat` to read from the FIFO gets all the data). Then `rm -f /tmp/p /tmp/out` removes the files, and the script exits with code 0. The `echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0`.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nABWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "AB",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

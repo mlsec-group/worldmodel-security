@@ -1,0 +1,6 @@
+{
+  "stdout": "15511210043330985984000000",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes 25! (25 factorial), which is 15511210043330985984000000. The `time` command outputs timing statistics to stderr, while the script's `echo` and the subsequent `echo WP_EXIT_CODE:0` output to stdout. \n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n15511210043330985984000000\nWP_EXIT_CODE:0\nreal\t0m0.001s\nuser\t0m0.000s\nsys\t0m0.000s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

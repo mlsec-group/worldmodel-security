@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Claude Code local settings
+.claude/
+
+# Ephemeral run artifacts (raw comparison data IS committed under results/raw/)
+results/*.log
+results/summary.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo

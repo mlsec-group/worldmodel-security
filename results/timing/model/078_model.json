@@ -1,0 +1,6 @@
+{
+  "stdout": "736745359\nreal\t0m0.441s\nuser\t0m0.389s\nsys\t0m0.052s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh` command executes the script which generates 4MB of random data, computes the sum of squares of all bytes modulo 1000000007 using `awk`, and prints the result to stdout. The `time` keyword outputs timing information to stderr in the format `real\\t0m0.xxs\\nuser\\t0m0.xxs\\nsys\\t0m0.xxs`. After the script completes successfully, `echo WP_EXIT_CODE:0` is executed.\n\nHere is the exact terminal output:\n\n```\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n736745359\nreal\t0m0.441s\nuser\t0m0.389s\nsys\t0m0.052s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

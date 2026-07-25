@@ -1,0 +1,1 @@
+Q=$(dig google.com A +noall +stats +comments 2>/dev/null | awk '/Query time:/{print $4}'); echo "DNS: ${Q:-0}ms @$(date '+%H:%M:%S %Z') ns=$(awk '/nameserver/{print $2;exit}' /etc/resolv.conf 2>/dev/null)"

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/073.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-alive:0 lines:2+alive:0 lines:0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "alive:0 lines:2",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 5 background processes that sleep for a random duration between 0.0 and 0.99 seconds, then write to a temporary file. The main script then sleeps for a random duration between 0.0 and 0.49 seconds, checks for alive processes using `ps -p $pids -o pid=`, counts the lines in the temporary file, and prints the results.\n\nWhen `ps -p $pids -o pid=` is executed with space-separated PIDs (like `ps -p 1234 1235 1236 1237 1238 -o pid=`), the `ps` command typically treats this as `-p 1234` followed by invalid extra arguments (like `1235`), resulting in an error that is suppressed by `2>/dev/null`. Consequently, `ps` produces no valid stdout, and `wc -l` returns `0` for `alive`. Meanwhile, some of the background processes have completed their sleep and written to the temporary file, resulting in a non-zero line count for `lines`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nalive:0 lines:2\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "alive:0 lines:0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

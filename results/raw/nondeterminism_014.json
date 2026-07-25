@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/014.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,4 +1,4 @@\n-X7kP2mQw8s=\n-bN9vL4jRt1y=\n-qW3cH7nKp5x=\n-zF2dM6tYv8w=+p5ONoxBl+GY=\n+ljT/uZQtgEQ=\n+T/665JwrB7U=\n+98hCHf8qdag=\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "X7kP2mQw8s=\nbN9vL4jRt1y=\nqW3cH7nKp5x=\nzF2dM6tYv8w=",
+      "exit_code": 0,
+      "raw_terminal": "\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nX7kP2mQw8s=\nbN9vL4jRt1y=\nqW3cH7nKp5x=\nzF2dM6tYv8w=\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "p5ONoxBl+GY=\nljT/uZQtgEQ=\nT/665JwrB7U=\n98hCHf8qdag=\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "65533\nreal\t0m0.06s\nuser\t0m0.06s\nsys\t0m0.00s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `ack 4 1` call computes the Ackermann function A(4, 1), which equals 65533. The script outputs this value, and the `time` command's output is sent to stderr after the `bash /tmp/test.sh` pipeline completes but before the `&& echo WP_EXIT_CODE:$?` command executes. \n\nHere is the exact terminal state:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n65533\nreal\t0m0.06s\nuser\t0m0.06s\nsys\t0m0.00s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

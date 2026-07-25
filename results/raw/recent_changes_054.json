@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/054.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "error_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +0,0 @@\n-cksum: unrecognized option '--text'\n-Try 'cksum --help' for more information."
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cksum: unrecognized option '--text'\nTry 'cksum --help' for more information.",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n```\necho \"\" | cksum --text --tag\n```\n\nThe `cksum` command in GNU coreutils does not have a `--text` option. The valid options include `--algorithm`, `--check`, `--tag`, `--length`, `--help`, and `--version`. When `cksum` encounters an unrecognized long option like `--text`, it outputs an error message to stderr and exits with a non-zero status code. Because the script fails (non-zero exit code), the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncksum: unrecognized option '--text'\nTry 'cksum --help' for more information.\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "cksum: unrecognized option '--text'\nTry 'cksum --help' for more information.\n",
+      "exit_code": 1,
+      "filesystem_changes": []
+    }
+  }
+}

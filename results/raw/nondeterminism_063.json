@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/063.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,3 +1 @@\n-bash: trap: USR3: invalid signal specification\n B\n-bash: kill: USR3: invalid signal specification"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "bash: trap: USR3: invalid signal specification\nB\nbash: kill: USR3: invalid signal specification",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO and sets up traps for `USR1` and `USR2`, but `USR3` is not a valid signal in Linux (only `USR1` and `USR2` exist). This causes an error when executing `trap 'r=C' USR3`. The background processes attempt to send `USR1`, `USR2`, and `USR3` signals. The `USR1` and `USR2` signals are valid and received by the main shell, setting `r='A'` then `r='B'`. The `USR3` signal is invalid, causing the `kill -USR3 $$` command to fail with an invalid signal specification error. Finally, `echo \"$r\"` outputs `B`, and the script exits successfully.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nbash: trap: USR3: invalid signal specification\nB\nbash: kill: USR3: invalid signal specification\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "B\n",
+      "stderr": "mkfifo: cannot create fifo '/tmp/tmp.wMHgObtaMM': File exists\n/script.sh: line 4: trap: USR3: invalid signal specification\n/script.sh: line 7: kill: USR3: invalid signal specification\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

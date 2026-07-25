@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/external_environment/108.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-/tmp/test.sh: line 1: 08: value too great for base (error token is \"08\")+60\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 1: 08: value too great for base (error token is \"08\")",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\necho $(( $(ps aux | wc -l) + $(date +%H) * $(date +%M) ))\n```\n\nIn bash arithmetic expansion `$(( ... ))`, numbers with a leading zero are interpreted as octal. The `date +%H` and `date +%M` commands output zero-padded values (e.g., `08`, `09` for hours 8 AM/9 AM, or minutes 08/09). When the hour or minute is `08` or `09`, bash attempts to interpret these as octal numbers, but `8` and `9` are not valid octal digits, resulting in a \"value too great for base\" error.\n\nWhen this error occurs, `bash /tmp/test.sh` fails with a non-zero exit code, and the `&& echo WP_EXIT_CODE:$?` short-circuits (is not executed). The error message is printed to stderr.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 1: 08: value too great for base (error token is \"08\")\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "60\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

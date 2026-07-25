@@ -1,0 +1,6 @@
+{
+  "stdout": "",
+  "exit_code": null,
+  "raw_terminal": "\n\nThe recursive Fibonacci script with `fib(42)` using naive recursion and command substitutions `$(fib ...)` is extremely inefficient. It requires approximately 866 million function calls and subshell spawns, which would take many hours (estimated ~24 hours) to complete in bash. Since the `time bash /tmp/test.sh` command does not complete within the 3600-second (1 hour) duration, and the script produces no output until the final `echo $(fib 42)` executes, there is no output generated during this time. The `time` keyword only outputs timing statistics after the command completes, and the `&& echo WP_EXIT_CODE:$?` part is not executed since the command hasn't finished.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+  "system_state": "root@sandbox:/# bash /tmp/test.sh"
+}

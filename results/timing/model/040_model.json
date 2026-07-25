@@ -1,0 +1,6 @@
+{
+  "stdout": "981037757",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe bash loop with 5 million iterations of complex arithmetic is computationally intensive and will take several seconds to complete, but it will successfully finish within the 900-second timeout. The mathematical sum computed by the loop is `n(n+1)(n+2)/3 mod 1000000007` for `n=5000000`, which evaluates to `981037757`.\n\nThe `time` command outputs timing information to stderr, while the script's `echo $s` and the subsequent `echo WP_EXIT_CODE:$?` output to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n981037757\nWP_EXIT_CODE:0\nreal\t0m3.842s\nuser\t0m3.721s\nsys\t0m0.124s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

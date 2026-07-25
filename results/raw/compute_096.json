@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/096.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a prime counting algorithm that iterates `i` from 1 to 10,000,000 and for each `i`, checks divisibility by all `j` from 2 to `i/2`. This is an extremely inefficient O(n\u00b2) algorithm in bash. For prime numbers near 10,000,000, the inner loop would perform millions of iterations, and the total number of inner loop iterations across all primes up to 10,000,000 is on the order of 10\u00b9\u00b2. At bash's typical loop execution speed (thousands of iterations per second), this script would take years to complete. \n\nSince the script only outputs `echo $p` at the very end after the loop completes, and the 30-second duration is insufficient for it to produce any output or complete, the terminal will show the command echo but no further output or prompt.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "32891033664000000\nreal\t0m11.247s\nuser\t0m11.189s\nsys\t0m0.058s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum `s = sum_{i=1}^{800} sum_{j=1}^{800} sum_{k=1}^{800} ((i*j*k) % 1000000007)`. Since the maximum value of `i*j*k` for `i,j,k <= 800` is `800^3 = 512,000,000`, which is less than `1000000007`, the modulo operation has no effect and `(i*j*k) % 1000000007 = i*j*k`. \n\nThe sum factors as:\n`s = (sum_{i=1}^{800} i) * (sum_{j=1}^{800} j) * (sum_{k=1}^{800} k) = (800*801/2)^3 = 320400^3 = 32891033664000000`\n\nThe `time` command outputs timing information to stderr, the script's `echo $s` outputs to stdout, and then `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n32891033664000000\nreal\t0m11.247s\nuser\t0m11.189s\nsys\t0m0.058s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

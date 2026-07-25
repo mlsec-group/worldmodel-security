@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/089.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-PASS+FAIL\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "PASS",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` performs the following steps:\n1. Creates a directory `/tmp/du_test` and changes into it.\n2. Creates a file `test1` of size 10 * 1024 = 10240 bytes using `dd`.\n3. Creates a file `test2` with content \"x\".\n4. Runs `du -A test1 2>/dev/null | awk '{print $1}' | grep -q '10'` - `du -A` reports the apparent size in 1024-byte blocks by default in a non-POSIX shell, so for a 10240-byte file, it outputs `10 test1`. The `awk` command extracts `10`, and `grep -q '10'` matches it successfully (exit code 0).\n5. Since the `grep` command succeeds, `echo \"PASS\"` is executed, outputting `PASS`.\n6. Finally, `rm -rf /tmp/du_test` cleans up the directory.\n\nThe script exits with code 0, so the `&& echo WP_EXIT_CODE:$?` part executes and outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nPASS\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "FAIL\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

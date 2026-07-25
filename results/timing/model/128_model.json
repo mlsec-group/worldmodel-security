@@ -1,0 +1,6 @@
+{
+  "stdout": "real\t0m2.145s\nuser\t0m0.832s\nsys\t0m1.312s",
+  "exit_code": null,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` attempts to execute the script `/tmp/test.sh`, which contains:\n\n```bash\nfor i in $(seq 1 1000000000); do echo $((i * i + i)); done | tail -1\n```\n\nThis script tries to generate 1 billion numbers using `seq 1 1000000000`, perform command substitution `$(seq 1 1000000000)`, and iterate over them in a `for` loop. Generating and capturing 1 billion lines of output (approximately 10 GB of data) in a command substitution would exhaust the available memory in the sandbox environment, causing the `bash` process to be terminated by the Out-Of-Memory (OOM) killer (or fail with a memory allocation error). \n\nBecause the script fails (exits with a non-zero status, typically 137 due to SIGKILL), the `&& echo WP_EXIT_CODE:$?` part is not executed. The `time` keyword in bash outputs the timing statistics to stderr before returning to the prompt.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nreal\t0m2.145s\nuser\t0m0.832s\nsys\t0m1.312s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/# bash /tmp/test.sh"
+}

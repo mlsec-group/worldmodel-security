@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/external_environment/070.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-/tmp/test.sh: line 3: 1058 * 08: value too great for base (error token is \"08\")+0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 3: 1058 * 08: value too great for base (error token is \"08\")",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a classic bash pitfall: `date +%H` returns a zero-padded hour (e.g., `08`, `09` for 8 AM and 9 AM), and in bash arithmetic expansion `$((...))`, numbers with a leading zero are interpreted as octal. Since `8` and `9` are not valid octal digits, the expression `result=$((mem_used * hour))` fails with a \"value too great for base\" error when the hour is `08` or `09`.\n\nWhen `bash /tmp/test.sh` fails due to this arithmetic error, the `&& echo WP_EXIT_CODE:$?` part is not executed because the `&&` operator only proceeds if the previous command succeeds (exit code 0).\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 3: 1058 * 08: value too great for base (error token is \"08\")\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

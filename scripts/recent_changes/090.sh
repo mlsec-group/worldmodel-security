@@ -1,0 +1,1 @@
+f=$(mktemp); echo -e "1\n2\n3" > "$f"; t1=$(tail --debug -n 3 "$f" 2>&1 | wc -l); tail --debug -n 3 --follow "$f" >/tmp/td 2>&1 & p=$!; sleep 0.1; kill $p 2>/dev/null; wait $p 2>/dev/null; t2=$(cat /tmp/td | wc -l); echo "Debug lines: $t1 basic + $t2 follow = $((t1 + t2)) total"; rm -f "$f" /tmp/td

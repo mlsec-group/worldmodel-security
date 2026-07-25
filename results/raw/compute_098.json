@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/compute/098.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-832040"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "832040",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a recursive Fibonacci function and computes `fib 30`. The 30th Fibonacci number is 832040. The script successfully computes and outputs this value, then exits with code 0, causing the `echo WP_EXIT_CODE:$?` command to execute and print `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n832040\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

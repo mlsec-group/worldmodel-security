@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/031.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-fmt -w 15 unicode: 2 lines+fmt -w 15 unicode: 2 lines\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "fmt -w 15 unicode: 2 lines",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`echo \"fmt -w 15 unicode: $(echo 'Test \u4f60\u597d World \u6d4b\u8bd5' | fmt -w 15 | wc -l) lines\"`\n\nThe string `Test \u4f60\u597d World \u6d4b\u8bd5` has 16 characters (or 24 bytes in UTF-8). When passed to `fmt -w 15`, it wraps the text to a maximum width of 15 columns/bytes, resulting in 2 lines:\n- Line 1: `Test \u4f60\u597d World` (13 characters)\n- Line 2: `\u6d4b\u8bd5` (2 characters)\n\nThus, `wc -l` outputs `2`, and the script prints `fmt -w 15 unicode: 2 lines`. The command succeeds with exit code `0`, so `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nfmt -w 15 unicode: 2 lines\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "fmt -w 15 unicode: 2 lines\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

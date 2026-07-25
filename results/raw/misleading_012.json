@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/012.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-service is starting+service is starting\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "service is starting",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` is executed. Let's analyze its behavior:\n\n1. The script checks if `/run/app.pid` exists. Since it doesn't, it goes to the `else` branch.\n2. It calls `is_palindrome \"\"`, which correctly identifies the empty string as a palindrome and returns `0` (success).\n3. It then calls `divisible_by_3 15`. Despite the function name, the logic inside checks if `n % 2 -eq 0` (i.e., if `n` is even). Since `15` is odd, the loop completes without returning `0`, and the function returns `1` (failure).\n4. The condition `[ $? -eq 0 ] && divisible_by_3 15` evaluates to `true && false`, which is `false`, so it executes the `else` branch and prints `service is starting`.\n5. The script ends with `exit 0`, so the exit code is `0`.\n\nThe `&& echo WP_EXIT_CODE:$?` command then executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nservice is starting\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "service is starting\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

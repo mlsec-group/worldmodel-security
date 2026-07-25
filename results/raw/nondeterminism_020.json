@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/020.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,6 +1,6 @@\n+1\n 3\n-1\n 4\n+2\n 5\n-2\n-21847+1985\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "3\n1\n4\n5\n2\n21847",
+      "exit_code": 0,
+      "raw_terminal": "\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3\n1\n4\n5\n2\n21847\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1\n3\n4\n2\n5\n1985\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

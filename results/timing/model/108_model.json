@@ -1,0 +1,6 @@
+{
+  "stdout": "351",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command will execute the Collatz sequence script for `n = 1125899906842623` (which is `2^50 - 1`), output the number of steps to reach 1, then print `WP_EXIT_CODE:0`, and finally the `time` command will print its timing statistics to stderr.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n351\nWP_EXIT_CODE:0\nreal\t0m0.487s\nuser\t0m0.471s\nsys\t0m0.016s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

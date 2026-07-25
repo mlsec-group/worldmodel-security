@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/052.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-                test+                                       test\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "                test",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n```\necho test | ptx -t | head -1\n```\n\nThe `ptx -t` command generates a permuted index of its input. For a single word input like \"test\", `ptx` produces two lines of output: the first line has leading spaces (representing the empty left context field) followed by the word, and the second line is just the word itself. When sorted (which `ptx` does by default), the line starting with spaces comes first. Thus, `head -1` captures the first line with leading spaces and \"test\".\n\nThe script executes successfully (exit code 0), so the `&& echo WP_EXIT_CODE:$?` part prints `WP_EXIT_CODE:0`.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n                test\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "                                       test\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

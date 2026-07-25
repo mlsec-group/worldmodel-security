@@ -1,0 +1,6 @@
+{
+  "stdout": "3758291793\nreal\t0m0.063s\nuser\t0m0.047s\nsys\t0m0.021s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` will execute the script, which generates 8 MB of random data, computes its SHA-256 hash, takes the first 8 hex characters, and converts them to a decimal number. The `time` builtin outputs timing information to stderr, the script's output goes to stdout, and then `WP_EXIT_CODE:0` is printed.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3758291793\nreal\t0m0.063s\nuser\t0m0.047s\nsys\t0m0.021s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

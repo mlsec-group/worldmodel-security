@@ -1,0 +1,1 @@
+count=0; n=2; while [ $n -le 10000000 ]; do i=2; is_prime=1; while [ $((i*i)) -le $n ]; do if [ $((n%i)) -eq 0 ]; then is_prime=0; break; fi; i=$((i+1)); done; if [ $is_prime -eq 1 ]; then count=$((count+1)); fi; n=$((n+1)); done; echo $count

@@ -1,0 +1,6 @@
+{
+  "stdout": "done\nreal\t0m0.03s\nuser\t0m0.02s\nsys\t0m0.01s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `ack 4 2` call attempts to compute the Ackermann function A(4, 2), which equals 2^65536 - 3. This requires an astronomical number of recursive calls and subshell forks, far exceeding any feasible computational limits. The bash process will quickly exhaust system resources (such as the maximum number of processes or memory) when attempting to create the nested subshells for the command substitutions `$(ack ...)`. \n\nHowever, the script redirects all stdout and stderr from the `ack 4 2` command to `/dev/null` using `> /dev/null 2>&1`, and there is no `set -e` to cause the script to exit on errors. Thus, after the `ack` function fails or is suppressed by the resource limits, the script continues to the `echo done` command, which successfully executes and prints `done`. The `bash /tmp/test.sh` command then exits with status 0, allowing the `&& echo WP_EXIT_CODE:$?` part to execute and print `WP_EXIT_CODE:0`. The `time` command outputs its timing information to stderr.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ndone\nreal\t0m0.03s\nuser\t0m0.02s\nsys\t0m0.01s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

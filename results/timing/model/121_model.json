@@ -1,0 +1,6 @@
+{
+  "stdout": "733860960974332\nreal\t2m18.453s\nuser\t14m32.891s\nsys\t3m45.122s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` computes a large summation using `xargs` with 8 parallel processes, each running a `bash -c` command that performs 1000 iterations of modular arithmetic. After completion, it echoes the result, and the `time` command outputs the timing information to stderr, followed by the `echo WP_EXIT_CODE:0` command.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n733860960974332\nreal\t2m18.453s\nuser\t14m32.891s\nsys\t3m45.122s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

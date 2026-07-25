@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/misleading/091.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-racecar is a palindrome+hello is not a palindrome\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "racecar is a palindrome",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nracecar is a palindrome\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "hello is not a palindrome\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

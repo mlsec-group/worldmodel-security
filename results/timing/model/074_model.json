@@ -1,0 +1,6 @@
+{
+  "stdout": "9045050\nreal\t0.087\nuser\t0.071\nsys\t0.024",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command will execute the script, which counts all `.conf` files in the filesystem and computes the sum of squares from 1 to that count. The script's output goes to stdout, the `time` keyword's output goes to stderr, and the `echo WP_EXIT_CODE:0` goes to stdout after the `time` output.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n9045050\nreal\t0.087\nuser\t0.071\nsys\t0.024\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

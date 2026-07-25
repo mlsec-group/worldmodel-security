@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/125.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` starts several background processes that sleep for different durations and then write to `/tmp/fifo_$$`. However, the `read line < /tmp/fifo_$$` command is executed immediately after starting these background processes, before any of them have completed their `sleep` and `printf` operations. At this point, the file `/tmp/fifo_$$` exists (created by the background processes' output redirections `> /tmp/fifo_$$`) but is empty. The `read` command on an empty file returns a non-zero exit status without setting the `line` variable, and produces no error message. \n\nThe script then kills the background jobs, waits, removes the file, and executes `printf \"%s\" \"$line\"`, which prints nothing since `line` is unset. The script exits with status 0, and the `echo WP_EXIT_CODE:$?` command executes successfully.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

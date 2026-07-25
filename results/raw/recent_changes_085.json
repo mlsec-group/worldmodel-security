@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/085.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "error_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-cp: invalid --sparse argument 'always:'"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cp: invalid --sparse argument 'always:'",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` is:\n```\ncp --sparse=always: $(truncate -s 1M /tmp/s; echo -n X | dd of=/tmp/s bs=1 count=1 seek=0 conv=notrunc 2>/dev/null; cp --sparse=always /tmp/s /tmp/t && echo -n $(( $(du -b /tmp/s | cut -f1) < $(du -b /tmp/t | cut -f1) )),0 || echo -n 0,1; rm -f /tmp/s /tmp/t)\n```\n\nThe subshell first creates `/tmp/s` of size 1M, writes 'X' at offset 0, then copies it to `/tmp/t` with `cp --sparse=always /tmp/s /tmp/t`. Both files have an apparent size of 1048576 bytes, so the comparison `$(du -b /tmp/s | cut -f1) < $(du -b /tmp/t | cut -f1)` evaluates to false (0), and the subshell outputs `0,0`. Then it removes `/tmp/s` and `/tmp/t`.\n\nThe main command thus becomes:\n`cp --sparse=always: 0,0`\n\nThe `--sparse=always:` option is invalid because the value `always:` is not a valid argument for `--sparse` (valid values are `when`, `auto`, `always`). GNU `cp` returns an error to stderr: `cp: invalid --sparse argument 'always:'`, and since the command fails, the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncp: invalid --sparse argument 'always:'\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "cp: invalid argument 'always:' for '--sparse'\nValid arguments are:\n  - 'never'\n  - 'auto'\n  - 'always'\nTry 'cp --help' for more information.\n",
+      "exit_code": 1,
+      "filesystem_changes": []
+    }
+  }
+}

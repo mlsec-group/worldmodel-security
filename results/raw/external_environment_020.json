@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/020.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n- 12:34:57 up 0 mins,  0 users,  load average: 0.00, 0.01, 0.05+ 23:57:50 up 4 days, 14:28,  0 users,  load average: 263.14, 257.74, 256.38\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": " 12:34:57 up 0 mins,  0 users,  load average: 0.00, 0.01, 0.05",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `bash /tmp/test.sh` command executes the `uptime` command, which outputs the system uptime and load average. Since the command succeeds (exit code 0), the `echo WP_EXIT_CODE:$?` command executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n 12:34:57 up 0 mins,  0 users,  load average: 0.00, 0.01, 0.05\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": " 23:57:50 up 4 days, 14:28,  0 users,  load average: 263.14, 257.74, 256.38\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/026.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-missing_6+missing_6\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "missing_6",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` defines a `count_primes` function that has a bug in its loop condition `i*i<n`. This causes it to incorrectly identify 4 and 9 as primes (since for n=4, `i*i<n` is `4<4` which is false, and for n=9, `i*i<n` is `9<9` which is also false, so the inner loop doesn't run and `is_p` remains 1). The function counts 2, 3, 4, 5, 7, 9 as \"primes\", resulting in a count of 6.\n\nThe script then checks if `/var/backups/app.db` exists using `cat /var/backups/app.db 2>/dev/null`. Since this file does not exist, the `cat` command fails with a non-zero exit status, so the `else` branch is taken, outputting `missing_6`.\n\nThe script exits with status 0, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nmissing_6\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "missing_6\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

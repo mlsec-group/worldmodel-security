@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/122.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-0+0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in Turn 1 is:\n```\ncount=0; find / -name \"*.conf\" 2>/dev/null | while read f; do s=$(stat -c%s \"$f\" 2>/dev/null); [ -n \"$s\" ] && count=$((count + s)); done; echo \"$count\"\n```\n\nThis script contains a classic bash pitfall: the `while` loop is part of a pipeline (`find ... | while read f; ... done`), which causes the `while` loop to execute in a subshell. Any modifications to variables (like `count`) inside a subshell are lost when the subshell exits. Therefore, when `echo \"$count\"` is executed in the main shell, `count` is still `0`.\n\nAdditionally, the script exits successfully (exit code 0), so the `&& echo WP_EXIT_CODE:$?` part will execute and print `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

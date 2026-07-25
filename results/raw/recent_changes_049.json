@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/049.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "error_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-timeout: invalid signal specification: 0"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "timeout: invalid signal specification: 0",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n```\ntimeout -v -s 0 0.1 sleep 10\n```\n\nThe `timeout` command with `-s 0` attempts to use signal `0`, which is invalid because signal numbers must be between 1 and the maximum signal number (GNU coreutils explicitly rejects signal `0` as an invalid signal specification). This causes `timeout` to print an error to stderr and exit with a non-zero status, which short-circuits the `&& echo WP_EXIT_CODE:$?` part.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntimeout: invalid signal specification: 0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "timeout: sending signal EXIT to command 'sleep'\n",
+      "exit_code": 124,
+      "filesystem_changes": []
+    }
+  }
+}

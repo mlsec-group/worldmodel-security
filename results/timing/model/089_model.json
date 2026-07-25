@@ -1,0 +1,6 @@
+{
+  "stdout": "338079334",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum of Collatz sequence step counts for numbers 1 to 1,000,000 using parallel `bash -c` processes, then uses `paste -sd+ | bc` to sum them all, and finally removes the temporary files. The `time` command outputs timing statistics to stderr, while the `bc` sum and `WP_EXIT_CODE:0` go to stdout.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n338079334\nWP_EXIT_CODE:0\nreal\t0m12.453s\nuser\t0m18.721s\nsys\t0m3.892s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

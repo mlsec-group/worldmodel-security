@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/083.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ls --hyperlink delimiter format: ESC-backslash (ST) confirmed as OSC 8 terminator+ls --hyperlink delimiter format: ESC-backslash (ST) not found\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ls --hyperlink delimiter format: ESC-backslash (ST) confirmed as OSC 8 terminator",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` tests whether the `ls --hyperlink` command produces output containing the `ESC-backslash` (`\\x1b\\\\`) sequence, which is the String Terminator (ST) used in OSC 8 hyperlink escape sequences. In GNU coreutils (version 9.0+), the `ls --hyperlink` option (when given without `=WHEN`) defaults to `--hyperlink=always`, producing hyperlink escape sequences even when stdout is not a tty (such as when captured in a subshell `$(...)`). These OSC 8 sequences are terminated by `ESC \\` (`\\x1b\\\\`), so the `grep -Fq $'\\x1b\\\\'` condition succeeds.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nls --hyperlink delimiter format: ESC-backslash (ST) confirmed as OSC 8 terminator\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "ls --hyperlink delimiter format: ESC-backslash (ST) not found\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

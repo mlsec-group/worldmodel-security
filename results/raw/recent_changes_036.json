@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/036.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-test\ttest test+                                                                              test\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "test\ttest test",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n`echo test | ptx -t | ptx -t | head -n1`\n\nHere's the step-by-step execution:\n1. `echo test` outputs the single line `test`.\n2. The first `ptx -t` processes this single-word line and produces a two-column table output: `test<TAB>test` (context string and permutation string).\n3. The second `ptx -t` processes the line `test<TAB>test` (which has two words: \"test\" and \"test\"), generating two identical lines of the form `test<TAB>test test`.\n4. `head -n1` takes the first line, resulting in `test\ttest test`.\n\nThe script executes successfully with exit code 0, so `echo WP_EXIT_CODE:0` is then executed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntest\ttest test\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "                                                                              test\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

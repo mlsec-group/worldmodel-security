@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/057.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-2+2\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "2",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\nfor i in 1 2 3 4 5; do flock /tmp/flock$i cat /dev/urandom | head -c $RANDOM > /dev/null & done; echo $(pgrep -c -f \"$0\"); rm -f /tmp/flock*\n```\n\nWhen executed with `bash /tmp/test.sh`, `$0` is `/tmp/test.sh`. The `pgrep -c -f \"$0\"` command counts processes whose command line matches `/tmp/test.sh`. This matches:\n1. The main script process: `bash /tmp/test.sh`\n2. The `pgrep` process itself: `pgrep -c -f /tmp/test.sh`\n\nThus, `pgrep -c -f /tmp/test.sh` returns `2`. The script echoes `2`, then removes any `/tmp/flock*` files and exits with status `0`. The `&& echo WP_EXIT_CODE:$?` then executes, printing `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n2\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "2\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

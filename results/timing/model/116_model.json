@@ -1,0 +1,6 @@
+{
+  "stdout": "417040875\n0.430  0.415  0.015",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum `sum_{i=1}^{1000} sum_{j=1}^{i} (i*j) mod 1000000007`, which evaluates to `417040875`. The `time` command outputs timing information to stderr, and the `echo WP_EXIT_CODE:0` outputs to stdout after the script completes successfully.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n417040875\n0.430  0.415  0.015\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

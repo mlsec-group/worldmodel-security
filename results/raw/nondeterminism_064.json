@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/064.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-B+B\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "B",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and launches several background jobs that write to it:\n\n1. `echo A > \"$f\" &` - writes \"A\\n\" immediately\n2. `sleep 0.01 && echo B > \"$f\" &` - writes \"B\\n\" after 0.01 seconds\n3. `echo C > \"$f\" &` - writes \"C\\n\" immediately\n4. `sleep 0.001 && echo D > \"$f\" &` - writes \"D\\n\" after 0.001 seconds\n5. `echo E > \"$f\" &` - writes \"E\\n\" immediately\n\nSince all writes use `> \"$f\"` (which truncates the file), the last write to complete determines the final content. The `sleep 0.01 && echo B > \"$f\"` job completes last (at ~0.01s), writing \"B\\n\" to the file. The `wait` command ensures all background jobs complete before `cat \"$f\"` is executed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nB\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "B\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

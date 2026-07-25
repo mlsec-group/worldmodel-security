@@ -1,0 +1,6 @@
+{
+  "stdout": "2713917913\nreal\t0m0.034s\nuser\t0m0.025s\nsys\t0m0.010s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time` command in bash outputs timing statistics to stderr, while the script's output (the checksum) goes to stdout. The `echo WP_EXIT_CODE:0` command then executes successfully after the script completes.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n2713917913\nreal\t0m0.034s\nuser\t0m0.025s\nsys\t0m0.010s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

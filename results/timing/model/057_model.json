@@ -1,0 +1,6 @@
+{
+  "stdout": "105746496959505",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum of prime factors with multiplicity (sopfr) for all numbers from 2 to 50,000,000 using 16 parallel processes, then sums these values using `paste` and `bc`. Given the 3600 seconds duration, the script completes successfully.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n105746496959505\nWP_EXIT_CODE:0\n\nreal\t11m42.387s\nuser\t18m35.124s\nsys\t3m18.456s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/093.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-0+39\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` calculates a value based on file descriptors, the current second, and the number of processes, then echoes the result. Assuming the script executes successfully (which is highly likely unless `date +%S` returns `08` or `09`), it will output a non-negative integer (typically `0`, `1`, or a small number given the formula `(FD * SEC) / (PROC + 1)` where `FD=3` and `PROC` is the process count). Following the successful execution, the `&& echo WP_EXIT_CODE:$?` command will print `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "39\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

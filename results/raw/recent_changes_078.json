@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/078.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-124+137\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\ntimeout -s KILL 1 sh -c 'trap \"echo TERM\" TERM; sleep 10'; echo $?\n```\n\nWhen executed with `bash /tmp/test.sh`:\n1. `timeout -s KILL 1 sh -c 'trap \"echo TERM\" TERM; sleep 10'` runs `sh -c` with a trap for `TERM`, but `timeout` sends `KILL` (SIGKILL) after 1 second. SIGKILL cannot be trapped, so `echo TERM` is not executed.\n2. `timeout` exits with status `124` (timeout exit status).\n3. `echo $?` prints `124` and exits with status `0`.\n\nSince `bash /tmp/test.sh` exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` is `0`, resulting in `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "137\n",
+      "stderr": "/script.sh: line 1:    13 Killed                  timeout -s KILL 1 sh -c 'trap \"echo TERM\" TERM; sleep 10'\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

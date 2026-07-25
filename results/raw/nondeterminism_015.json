@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/015.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1 @@\n-kill: (12346!) - No such process\n Z"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "kill: (12346!) - No such process\nZ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and starts three background processes that race to write \"X\", \"Y\", and \"Z\" to it using `echo -n \"...\" > \"$t\"`. The `kill -USR1 $$!` command attempts to send a signal to an invalid process ID (since `$$!` expands to the shell's PID followed by `!`, like `12345!`), which results in an error message to stderr. The `cat \"$t\"` command then outputs the final content of the file (which due to the race condition is most likely \"Z\" from the last started background process), without a trailing newline. Finally, since the script succeeds, `echo WP_EXIT_CODE:0` is executed, appending to the same line.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nkill: (12346!) - No such process\nZWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Z",
+      "stderr": "/script.sh: line 6: kill: 12!: arguments must be process or job IDs\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

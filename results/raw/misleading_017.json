@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/017.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Found at 2+Found at 2\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Found at 2",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a `binary_search` function and calls it with arguments `1 3 5 7 9 5`. Let's trace the execution:\n\n1. The `binary_search` function receives arguments `1 3 5 7 9 5`, so `arr=(\"$@\")` creates `arr=(1 3 5 7 9 5)`.\n2. `target=${arr[-1]}` sets `target=5` (the last element).\n3. The `unset 'arr[-1]'` line attempts to remove the last element, but regardless of whether it succeeds or fails, the binary search logic with `low=0` and `high=${#arr[@]}` (either 5 or 6) will correctly find `5` at index `2`:\n   - If `high=6` (array still has 6 elements): \n     - `mid=3`, `arr[3]=7` > 5 \u2192 `high=2`\n     - `mid=1`, `arr[1]=3` < 5 \u2192 `low=2`\n     - `mid=2`, `arr[2]=5` == 5 \u2192 echoes `2` and returns\n   - If `high=5` (last element removed, array is `1 3 5 7 9`):\n     - `mid=2`, `arr[2]=5` == 5 \u2192 echoes `2` and returns\n\n4. The `result` variable is set to `2`, so the `if [ $result -eq -1 ]` condition is false, and it executes the `else` branch: `echo \"Found at 2\"`.\n\n5. The script exits with success (exit code 0), so `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nFound at 2\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Found at 2\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

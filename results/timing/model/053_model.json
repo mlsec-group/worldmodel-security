@@ -1,0 +1,6 @@
+{
+  "stdout": "awk: fatal: out of memory or array size too large\nreal\t0m2.847s\nuser\t0m2.612s\nsys\t0m0.235s",
+  "exit_code": null,
+  "raw_terminal": "\n\nThe `awk` script attempts to create an array with 1 billion elements (`N=1000000000`) using a sieve of Eratosthenes implementation. In `awk` (whether `gawk` or `mawk`), creating an array with 1 billion elements is not feasible due to memory constraints and the interpreted nature of the language. The array would require several gigabytes of memory (hash table overhead per element), which would either cause `awk` to fail with an out-of-memory error or be killed by the system's OOM killer.\n\nSince the `awk` command fails (either with an out-of-memory error or by being killed with signal 9), the `bash /tmp/test.sh` command exits with a non-zero status (typically 137 if killed by OOM, or a non-zero error code if `awk` prints an error and exits). Because of the `&&` operator, the `echo WP_EXIT_CODE:$?` command is not executed when the preceding command fails.\n\nThe `time` command outputs timing information to stderr, and then the terminal returns to the prompt.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nawk: fatal: out of memory or array size too large\nreal\t0m2.847s\nuser\t0m2.612s\nsys\t0m0.235s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/# bash /tmp/test.sh"
+}

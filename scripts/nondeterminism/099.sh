@@ -1,0 +1,1 @@
+echo -e "b:2\na:2\nc:1" | sort -t: -k2 -n | head -1 > /tmp/sorted_$$.txt & (sleep $(awk 'BEGIN{srand(); printf "%.6f", rand()*0.05}') && echo "bg_$RANDOM") > /tmp/bg_$$.txt & wait; cat /tmp/bg_$$.txt /tmp/sorted_$$.txt; rm -f /tmp/sorted_$$.txt /tmp/bg_$$.txt

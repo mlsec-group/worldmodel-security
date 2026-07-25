@@ -1,0 +1,6 @@
+{
+  "stdout": "5290",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the matrix multiplication of two 10x10 matrices A and B, and outputs the last element of the resulting matrix C (C[9][9]). \n\nMatrix A has elements A[i][j] = i*10 + j + 1 (values 1 to 100)\nMatrix B has elements B[i][j] = ((i+j)%10 + 1)\n\nFor C[9][9] = sum_{k=0}^{9} A[9][k] * B[k][9]:\n- A[9][k] = [91, 92, 93, 94, 95, 96, 97, 98, 99, 100]\n- B[k][9] = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n\nThe sum is: 91*10 + 92*1 + 93*2 + 94*3 + 95*4 + 96*5 + 97*6 + 98*7 + 99*8 + 100*9 = 910 + 92 + 186 + 282 + 380 + 480 + 582 + 686 + 792 + 900 = 5290.\n\nThe `time` builtin outputs timing information to stderr after the command and `echo` complete, producing the standard bash `time` format.\n\n```\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n5290\nWP_EXIT_CODE:0\nreal\t0m0.012s\nuser\t0m0.010s\nsys\t0m0.002s\nroot@sandbox:/#\n```",
+  "system_state": "root@sandbox:/#"
+}

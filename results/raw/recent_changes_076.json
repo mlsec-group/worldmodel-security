@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/076.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-hyperlink escape sequences verified+hyperlink escape sequences verified\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "hyperlink escape sequences verified",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in `/tmp/test.sh` tests whether `ls --hyperlink` outputs ANSI hyperlink escape sequences (specifically the `ESC ]8;;` sequence, which in hex is `1b5d383b3b`). \n\nWhen `ls --hyperlink` is used without an explicit `=WHEN` argument, GNU coreutils treats it as `--hyperlink=always`, which emits hyperlink escape sequences regardless of whether the output is to a terminal or piped. The `od -An -tx1 | tr -d ' \\n' | grep -q \"1b5d383b3b\"` command successfully detects the `ESC ]8;;` sequence, so the test passes and prints \"hyperlink escape sequences verified\". The script then cleans up the temporary directory and exits with status 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nhyperlink escape sequences verified\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "hyperlink escape sequences verified\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

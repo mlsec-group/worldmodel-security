@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/009.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "error_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +0,0 @@\n-du: cannot access 'test:': No such file or directory\n-du: cannot access '2048': No such file or directory"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "du: cannot access 'test:': No such file or directory\ndu: cannot access '2048': No such file or directory",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` is:\n`du -A test: $(truncate -s 1M /tmp/sparsefile && du -A /tmp/sparsefile | awk '{print $1}') && rm -f /tmp/sparsefile`\n\nWhen executed:\n1. The subshell `$(truncate -s 1M /tmp/sparsefile && du -A /tmp/sparsefile | awk '{print $1}')` first creates a 1M sparse file, then runs `du -A /tmp/sparsefile`. The `du -A` (or `--apparent-size`) option without a block size specifier uses 512-byte blocks by default. A 1M file (1048576 bytes) has an apparent size of 2048 in 512-byte blocks, so `du -A /tmp/sparsefile` outputs `2048 /tmp/sparsefile`, and `awk '{print $1}'` extracts `2048`.\n\n2. The main command becomes: `du -A test: 2048 && rm -f /tmp/sparsefile`\n\n3. `du -A test: 2048` attempts to access files named `test:` and `2048`, which do not exist, producing the errors:\n   - `du: cannot access 'test:': No such file or directory`\n   - `du: cannot access '2048': No such file or directory`\n\n4. Since the `du` command fails (non-zero exit status), the `&& rm -f /tmp/sparsefile` part is not executed, and the `&& echo WP_EXIT_CODE:$?` in the current turn's action is also not executed due to the failure of `bash /tmp/test.sh`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ndu: cannot access 'test:': No such file or directory\ndu: cannot access '2048': No such file or directory\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "du: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\n",
+      "exit_code": 1,
+      "filesystem_changes": []
+    }
+  }
+}

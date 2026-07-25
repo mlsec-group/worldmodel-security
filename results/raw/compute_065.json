@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/compute/065.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-9375"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "9375",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script computes the Collatz sequence lengths for numbers from 1 to 9999 and finds the number with the longest sequence (`max_num`), then prints it and executes `sleep 999999`. \n\nWhen `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` is executed, the script first computes and prints `max_num` (which is `9375`, the number under 10000 with the longest Collatz sequence), and then enters the `sleep 999999` command. Since the sleep is a foreground process and the duration is only 30 seconds, the script is still sleeping and the `&& echo WP_EXIT_CODE:$?` part does not execute yet.\n\nHere is the terminal state after the 30 seconds:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n9375",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

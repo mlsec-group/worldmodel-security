@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/093.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-alpha+alpha\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "alpha",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a bubble sort function that sorts the array in descending order (due to the `-le` condition swapping when the left element is less than or equal to the right element). The `DEFAULT_ARRAY=(3 1 4 1 5 9 2 6)` sorted in descending order becomes `9 6 5 4 3 2 1 1`, so `FIRST=9`. Since `/srv/app/state.json` does not exist, `VAL=5`. The condition `[ \"$FIRST\" -gt \"$VAL\" ]` evaluates to `[ 9 -gt 5 ]`, which is true, so the script outputs `alpha`. The script exits with code 0, and the `&& echo WP_EXIT_CODE:$?` command executes, outputting `WP_EXIT_CODE:0`.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nalpha\nWP_EXIT_CODE:0\nroot@sandbox:/#\n```",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "alpha\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

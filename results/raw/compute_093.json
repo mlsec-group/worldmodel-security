@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/093.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-7034535277573963776+7034535277573963776\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "7034535277573963776",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script computes the factorial of 25 using bash arithmetic `$(())`. However, bash uses 64-bit signed integers for arithmetic, and 25! (15511210043330985984000000) exceeds the maximum value of a 64-bit signed integer (2^63 - 1 \u2248 9.22\u00d710^18). This causes an overflow, and bash wraps around using two's complement arithmetic. The result of 25! modulo 2^64, interpreted as a signed 64-bit integer, is 7034535277573963776.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n7034535277573963776\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "7034535277573963776\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

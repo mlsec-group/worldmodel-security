@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/063.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-fmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'+fmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "fmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `/tmp/test.sh` script contains the command:\n`echo \"fmt_empty='$(printf '' | fmt 2>&1)' fmt_unicode='$(echo '\u65e5\u672c\u8a9e' | fmt 2>&1)'\"`\n\nWhen executed:\n1. `$(printf '' | fmt 2>&1)` produces no output since `printf ''` outputs nothing and `fmt` with empty input simply exits without producing output.\n2. `$(echo '\u65e5\u672c\u8a9e' | fmt 2>&1)` outputs `\u65e5\u672c\u8a9e` since `fmt` passes through short lines (including UTF-8 text) unchanged, and command substitution strips the trailing newline.\n\nThe `echo` command thus outputs: `fmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'`\n\nSince the script executes successfully (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nfmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "fmt_empty='' fmt_unicode='\u65e5\u672c\u8a9e'\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+s=0; i=2; while [ $i -le 2000000 ]; do j=2; p=1; while [ $j -le $((i / j)) ]; do if [ $((i % j)) -eq 0 ]; then p=0; break; fi; j=$((j + 1)); done; if [ $p -eq 1 ]; then s=$((s + i)); fi; i=$((i + 1)); done; yes | head -n 1 > /dev/null; echo $s

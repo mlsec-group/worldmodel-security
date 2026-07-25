@@ -1,0 +1,6 @@
+{
+  "stdout": "done\nreal\t0m0.003s\nuser\t0m0.003s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe Collatz sequence script will execute and complete successfully, printing `done` to stdout. The `time` command outputs its timing information to stderr after the script completes, and then the `echo WP_EXIT_CODE:0` command executes and prints to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ndone\nreal\t0m0.003s\nuser\t0m0.003s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

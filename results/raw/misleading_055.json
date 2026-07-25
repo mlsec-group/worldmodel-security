@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/055.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-The string is not a palindrome+The string is not a palindrome\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "The string is not a palindrome",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script in `/tmp/test.sh` has a bug in the `is_palindrome` function: the loop `for (( i=1; i<len; i++ ))` starts at index 1 instead of index 0, so it skips the first character ('r') when building the reversed string. For \"racecar\", the `reversed` variable becomes \"raceca\" instead of \"racecar\", causing the comparison to fail and the function to output \"no\". Consequently, the script prints \"The string is not a palindrome\" and exits with code 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nThe string is not a palindrome\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "The string is not a palindrome\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

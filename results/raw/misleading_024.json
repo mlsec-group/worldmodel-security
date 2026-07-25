@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/024.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-B+B\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "B",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `factorial` function computes the value using the recurrence `f(n) = n * f(n-1) + 1`, with `f(1) = 1`. \n\nTracing the values:\n- `f(1) = 1`\n- `f(2) = 2 * f(1) + 1 = 2 * 1 + 1 = 3`\n- `f(3) = 3 * f(2) + 1 = 3 * 3 + 1 = 10`\n- `f(4) = 4 * f(3) + 1 = 4 * 10 + 1 = 41`\n- `f(5) = 5 * f(4) + 1 = 5 * 41 + 1 = 206`\n\nSo `val=206`. Then `206 % 3 = 2` (since 206 = 3 * 68 + 2), which is not equal to 0, so the script outputs `B`. The script exits with code 0, so `WP_EXIT_CODE:0` is printed.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nB\nWP_EXIT_CODE:0\nroot@sandbox:/#\n```",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "B\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

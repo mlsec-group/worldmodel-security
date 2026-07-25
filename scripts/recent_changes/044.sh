@@ -1,0 +1,1 @@
+cd "$(mktemp -d)" && touch -- 'file with spaces' '€üñîçödé' '$pecial!@#%^&*()_+={}[]|;:,.<>?/~`' "'single'" '"double"' 'tab'$(printf '\t')'name' && ls --hyperlink -1bU . 2>/dev/null | tr -d '\n' | grep -qoP '\e\]8;;file://.*?\e\\' && echo 'hyperlink_escape_sequences_present' || echo 'hyperlink_not_supported_or_no_matches'

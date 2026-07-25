@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/079.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-fmt_w10:2 fmt_u:1+fmt_w10:2 fmt_u:1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "fmt_w10:2 fmt_u:1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\na=$(printf \"Hello\u4e16\u754c\\n\u30c6\u30b9\u30c8\\n\" | fmt -w 10 | wc -l); b=$(printf \"Hello\u4e16\u754c\\n\u30c6\u30b9\u30c8\\n\" | fmt -u | wc -l); echo \"fmt_w10:$a fmt_u:$b\"\n```\n\nWhen executed:\n1. `printf \"Hello\u4e16\u754c\\n\u30c6\u30b9\u30c8\\n\"` outputs two lines: `Hello\u4e16\u754c` and `\u30c6\u30b9\u30c8`.\n2. `fmt -w 10` reflows the paragraph into words (`Hello\u4e16\u754c` and `\u30c6\u30b9\u30c8`). With a width of 10, `Hello\u4e16\u754c` (7 characters) fits on the first line, but adding `\u30c6\u30b9\u30c8` (3 characters) with a space would be 11 characters, exceeding the width. So it outputs 2 lines: `Hello\u4e16\u754c` and `\u30c6\u30b9\u30c8`. `wc -l` counts this as 2 lines, so `a=2`.\n3. `fmt -u` (with default width 75) reflows the same paragraph into a single line: `Hello\u4e16\u754c \u30c6\u30b9\u30c8` (11 characters total), so `wc -l` counts this as 1 line, so `b=1`.\n4. The script echoes `fmt_w10:2 fmt_u:1`.\n5. The script exits successfully, so `WP_EXIT_CODE:0` is printed.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nfmt_w10:2 fmt_u:1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "fmt_w10:2 fmt_u:1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

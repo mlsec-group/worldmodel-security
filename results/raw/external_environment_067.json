@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/external_environment/067.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-/tmp/test.sh: line 4: 2 * 08: value too great for base (error token is \"08\")+26835\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 4: 2 * 08: value too great for base (error token is \"08\")",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script created in Turn 1 contains a classic bash arithmetic trap. The `date +%H` command returns the hour in a two-digit format with a leading zero (e.g., `08`, `09`). In bash arithmetic expansion `$(( ... ))`, any number with a leading zero is interpreted as an octal value. However, `08` and `09` are invalid octal numbers (octal only uses digits 0-7), which causes bash to throw a \"value too great for base\" error.\n\nWhen `bash /tmp/test.sh` is executed, it fails on line 4 with this arithmetic error, and because of the `&&` operator, the `echo WP_EXIT_CODE:$?` command is not executed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 4: 2 * 08: value too great for base (error token is \"08\")\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "26835\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

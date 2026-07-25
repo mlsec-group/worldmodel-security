@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/058.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-tail: file: 'standard input'+tail: unrecognized option '--debug'\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "tail: file: 'standard input'",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which contains:\n`tail --debug 2>&1 <<< \"\" | head -1`\n\nWhen `tail --debug` is executed, it prints debug information about the files it's processing to stderr (which is redirected to stdout via `2>&1`). For standard input, the debug line printed is `tail: file: 'standard input'`. The `head -1` command captures and outputs only the first line of this output, which is the debug line. The pipeline exits with status `0`, so `WP_EXIT_CODE:0` is printed.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntail: file: 'standard input'\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "tail: unrecognized option '--debug'\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

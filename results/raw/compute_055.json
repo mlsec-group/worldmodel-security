@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/compute/055.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,11 +0,0 @@\n-Traceback (most recent call last):\n-  File \"<string>\", line 1, in <module>\n-    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1));print(ack(4,2))\n-  File \"<string>\", line 1, in ack\n-    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n-  File \"<string>\", line 1, in ack\n-    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n-  File \"<string>\", line 1, in ack\n-    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n-  [Previous line repeated 995 more times]\n-RecursionError: maximum recursion depth exceeded"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1));print(ack(4,2))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe `ack(4, 2)` computation using a naive recursive Ackermann function in Python will quickly exceed the maximum recursion depth (default 1000), resulting in a `RecursionError`. Since the script fails with a non-zero exit code, the `&& echo WP_EXIT_CODE:$?` part will not execute.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1));print(ack(4,2))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  File \"<string>\", line 1, in ack\n    def ack(m,n):return n+1 if m==0 else ack(m-1,1)if n==0 else ack(m-1,ack(m,n-1))\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

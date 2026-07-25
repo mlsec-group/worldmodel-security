@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/112.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-BG_TIMEOUT:1 WAIT:124+BG_TIMEOUT:1 WAIT:124\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "BG_TIMEOUT:1 WAIT:124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\ntimeout 5 sleep 10 & w=$!; wait $w; s=$?; echo \"BG_TIMEOUT:$(kill -0 $w 2>/dev/null; echo $?) WAIT:$s\"\n```\n\nHere's the step-by-step execution:\n1. `timeout 5 sleep 10 & w=$!` starts `timeout 5 sleep 10` in the background and saves its PID to `w`.\n2. `wait $w` waits for the background `timeout` process to complete. The `timeout 5 sleep 10` command runs for 5 seconds and then times out, exiting with status `124`.\n3. `s=$?` captures the exit status `124` into `s`.\n4. The `echo` command evaluates the subshell `$(kill -0 $w 2>/dev/null; echo $?)`. By this time, the `timeout` process has terminated and been reaped, so `kill -0 $w` fails (no such process) and returns exit status `1`. The subshell thus outputs `1`.\n5. The `echo` command prints: `BG_TIMEOUT:1 WAIT:124`\n6. The script exits with status `0` (since the `echo` command succeeds).\n7. The `&& echo WP_EXIT_CODE:$?` part then executes, printing `WP_EXIT_CODE:0`.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nBG_TIMEOUT:1 WAIT:124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "BG_TIMEOUT:1 WAIT:124\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

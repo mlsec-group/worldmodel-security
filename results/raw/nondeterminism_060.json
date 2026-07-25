@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/060.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,4 +1,4 @@\n 1\n 2\n 3\n-147+93\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1\n2\n3\n147",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and then starts three background jobs. Each job prints its iteration number (`1`, `2`, or `3`) to standard output, then uses `flock` on file descriptor 200 (redirected to the temp file), and appends a random number (0-99) to the temp file. Since each job has its own file descriptor redirection, the `flock` calls do not block each other, and all three random numbers are appended concurrently. After `wait` ensures all background jobs complete, an `awk` command sums the three random numbers and prints the sum. Finally, the script exits with status 0, and the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1\n2\n3\n147\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1\n2\n3\n93\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

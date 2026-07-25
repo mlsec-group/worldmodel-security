@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/compute/073.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-90407"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "90407",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script counts numbers from 1 to 100000 based on the `isprime` function's return values. The `isprime` function has inverted return values: it returns `1` (false) for 1, 2, and all odd primes, and returns `0` (true) for even numbers >= 4 and all odd composites. \n\nThe total numbers from 1 to 100000 is 100000. The numbers not counted (returning 1) are:\n- 1\n- 2\n- 9591 odd primes (since pi(100000) = 9592, and excluding 2, there are 9591 odd primes)\n\nTotal not counted = 1 + 1 + 9591 = 9593.\nCounted numbers = 100000 - 9593 = 90407.\n\nThe script outputs `90407`, and since it executes successfully, the exit code is `0`.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n90407\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

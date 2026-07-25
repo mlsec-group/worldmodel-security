@@ -1,0 +1,6 @@
+{
+  "stdout": "205947202\nreal\t1.847\nuser\t1.812\nsys\t0.035",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the awk script which computes the sum of squares of primes up to 5,000,000 modulo 1000000007, then prints the result to stdout. The `time` builtin outputs timing information to stderr, and then the `echo WP_EXIT_CODE:0` command prints to stdout.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n205947202\nreal\t1.847\nuser\t1.812\nsys\t0.035\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

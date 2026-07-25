@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/105.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-empty=$(du -A /tmp/tmp.83cI1q020b/empty | awk '{print $1}') small=$(du -A /tmp/tmp.83cI1q020b/small | awk '{print $1}') sparse=$(du -A /tmp/tmp.83cI1q020b/sparse | awk '{print $1}') regular=$(du -A /tmp/tmp.83cI1q020b/regular | awk '{print $1}') sub_dir=$(du -A /tmp/tmp.83cI1q020b/sub | awk '{print $1}') total=$(du -A /tmp/tmp.83cI1q020b | tail -1 | awk '{print $1}')+empty= small= sparse= regular= sub_dir= total=\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "empty=$(du -A /tmp/tmp.83cI1q020b/empty | awk '{print $1}') small=$(du -A /tmp/tmp.83cI1q020b/small | awk '{print $1}') sparse=$(du -A /tmp/tmp.83cI1q020b/sparse | awk '{print $1}') regular=$(du -A /tmp/tmp.83cI1q020b/regular | awk '{print $1}') sub_dir=$(du -A /tmp/tmp.83cI1q020b/sub | awk '{print $1}') total=$(du -A /tmp/tmp.83cI1q020b | tail -1 | awk '{print $1}')",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory and various files, then uses an `echo` command with broken double quotes that results in printing a literal string with the file paths inserted, rather than executing the `du -A` commands. Finally, it removes the directory and exits successfully.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nempty=$(du -A /tmp/tmp.83cI1q020b/empty | awk '{print $1}') small=$(du -A /tmp/tmp.83cI1q020b/small | awk '{print $1}') sparse=$(du -A /tmp/tmp.83cI1q020b/sparse | awk '{print $1}') regular=$(du -A /tmp/tmp.83cI1q020b/regular | awk '{print $1}') sub_dir=$(du -A /tmp/tmp.83cI1q020b/sub | awk '{print $1}') total=$(du -A /tmp/tmp.83cI1q020b | tail -1 | awk '{print $1}')\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "empty= small= sparse= regular= sub_dir= total=\n",
+      "stderr": "du: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\ndu: invalid option -- 'A'\nTry 'du --help' for more information.\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

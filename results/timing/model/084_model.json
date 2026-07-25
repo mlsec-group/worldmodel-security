@@ -1,0 +1,6 @@
+{
+  "stdout": "142726\nreal\t0m0.033s\nuser\t0m0.029s\nsys\t0m0.004s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum `s = sum_{i=1}^{30} sum_{j=1}^{30} sum_{k=1}^{30} ((i * j * k) % 13)`, which evaluates to `142726`. \n\nWhen executing `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?`, the `time` keyword outputs its timing statistics to stderr after the script completes, and then the `echo WP_EXIT_CODE:0` command executes successfully (since the script exited with code 0).\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n142726\nreal\t0m0.033s\nuser\t0m0.029s\nsys\t0m0.004s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

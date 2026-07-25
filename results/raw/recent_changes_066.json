@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/066.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-fmt -w 3: word not broken+fmt -w 3: word not broken\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "fmt -w 3: word not broken",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `fmt` command in GNU coreutils does not break words; it only wraps lines at whitespace boundaries. Therefore, `fmt -w 3` receiving the input `abcdef\\n` will output it unchanged as `abcdef\\n` since it's a single word longer than the specified width. The `grep -q \"abcdef\"` command will successfully match this output and return an exit code of 0, causing the `echo \"fmt -w 3: word not broken\"` command to execute. The script then exits with code 0, and the subsequent `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nfmt -w 3: word not broken\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "fmt -w 3: word not broken\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

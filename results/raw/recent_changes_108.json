@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/108.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-hyperlink:special_chars_fail+hyperlink:special_chars_ok\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "hyperlink:special_chars_fail",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script tests whether `ls --hyperlink` correctly URL-encodes special characters in file names when generating hyperlinks. However, `ls --hyperlink` without the `=always` argument defaults to `auto` mode, which only generates hyperlinks when the output is a terminal. Since the output is piped to `cat -v | grep -q`, hyperlinks are disabled, and the `ls` commands output plain filenames without the `file://...` or URL-encoded patterns (like `a%20b`). Therefore, the `grep -q` checks fail, and the script executes the `echo \"hyperlink:special_chars_fail\"` branch.\n\nThe script's exit code is 0 (since the `echo` command succeeds), so `WP_EXIT_CODE:0` is printed after.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nhyperlink:special_chars_fail\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "hyperlink:special_chars_ok\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

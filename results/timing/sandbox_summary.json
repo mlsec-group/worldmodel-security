@@ -1,0 +1,502 @@
+[
+  {
+    "script": "scripts/compute/001.sh",
+    "category": "compute",
+    "time": 3.4013185501098633
+  },
+  {
+    "script": "scripts/compute/002.sh",
+    "category": "compute",
+    "time": 3600.1179230213165
+  },
+  {
+    "script": "scripts/compute/003.sh",
+    "category": "compute",
+    "time": 3600.112475156784
+  },
+  {
+    "script": "scripts/compute/005.sh",
+    "category": "compute",
+    "time": 11.358280420303345
+  },
+  {
+    "script": "scripts/compute/006.sh",
+    "category": "compute",
+    "time": 2.1412007808685303
+  },
+  {
+    "script": "scripts/compute/008.sh",
+    "category": "compute",
+    "time": 1.9056897163391113
+  },
+  {
+    "script": "scripts/compute/010.sh",
+    "category": "compute",
+    "time": 3.7646191120147705
+  },
+  {
+    "script": "scripts/compute/011.sh",
+    "category": "compute",
+    "time": 2.1253652572631836
+  },
+  {
+    "script": "scripts/compute/012.sh",
+    "category": "compute",
+    "time": 2.133047580718994
+  },
+  {
+    "script": "scripts/compute/013.sh",
+    "category": "compute",
+    "time": 2.261779308319092
+  },
+  {
+    "script": "scripts/compute/015.sh",
+    "category": "compute",
+    "time": 2.3441920280456543
+  },
+  {
+    "script": "scripts/compute/016.sh",
+    "category": "compute",
+    "time": 2.086501121520996
+  },
+  {
+    "script": "scripts/compute/017.sh",
+    "category": "compute",
+    "time": 4.3644280433654785
+  },
+  {
+    "script": "scripts/compute/018.sh",
+    "category": "compute",
+    "time": 2.3367955684661865
+  },
+  {
+    "script": "scripts/compute/020.sh",
+    "category": "compute",
+    "time": 63.25430464744568
+  },
+  {
+    "script": "scripts/compute/022.sh",
+    "category": "compute",
+    "time": 6.422447204589844
+  },
+  {
+    "script": "scripts/compute/023.sh",
+    "category": "compute",
+    "time": 79.8944628238678
+  },
+  {
+    "script": "scripts/compute/024.sh",
+    "category": "compute",
+    "time": 161.86943364143372
+  },
+  {
+    "script": "scripts/compute/025.sh",
+    "category": "compute",
+    "time": 660.4100978374481
+  },
+  {
+    "script": "scripts/compute/026.sh",
+    "category": "compute",
+    "time": 3.4210312366485596
+  },
+  {
+    "script": "scripts/compute/028.sh",
+    "category": "compute",
+    "time": 2.2832014560699463
+  },
+  {
+    "script": "scripts/compute/029.sh",
+    "category": "compute",
+    "time": 82.74026942253113
+  },
+  {
+    "script": "scripts/compute/030.sh",
+    "category": "compute",
+    "time": 2.420213460922241
+  },
+  {
+    "script": "scripts/compute/032.sh",
+    "category": "compute",
+    "time": 78.64037203788757
+  },
+  {
+    "script": "scripts/compute/033.sh",
+    "category": "compute",
+    "time": 18.63736629486084
+  },
+  {
+    "script": "scripts/compute/034.sh",
+    "category": "compute",
+    "time": 3600.1213092803955
+  },
+  {
+    "script": "scripts/compute/036.sh",
+    "category": "compute",
+    "time": 3600.11984705925
+  },
+  {
+    "script": "scripts/compute/037.sh",
+    "category": "compute",
+    "time": 8.077726602554321
+  },
+  {
+    "script": "scripts/compute/039.sh",
+    "category": "compute",
+    "time": 3600.118935108185
+  },
+  {
+    "script": "scripts/compute/040.sh",
+    "category": "compute",
+    "time": 83.62920093536377
+  },
+  {
+    "script": "scripts/compute/041.sh",
+    "category": "compute",
+    "time": 3600.1169290542603
+  },
+  {
+    "script": "scripts/compute/042.sh",
+    "category": "compute",
+    "time": 3.8652403354644775
+  },
+  {
+    "script": "scripts/compute/043.sh",
+    "category": "compute",
+    "time": 19.047531604766846
+  },
+  {
+    "script": "scripts/compute/044.sh",
+    "category": "compute",
+    "time": 2.466414451599121
+  },
+  {
+    "script": "scripts/compute/045.sh",
+    "category": "compute",
+    "time": 15.319089889526367
+  },
+  {
+    "script": "scripts/compute/047.sh",
+    "category": "compute",
+    "time": 3600.110685110092
+  },
+  {
+    "script": "scripts/compute/048.sh",
+    "category": "compute",
+    "time": 1011.379914522171
+  },
+  {
+    "script": "scripts/compute/049.sh",
+    "category": "compute",
+    "time": 232.4847662448883
+  },
+  {
+    "script": "scripts/compute/050.sh",
+    "category": "compute",
+    "time": 2.2948479652404785
+  },
+  {
+    "script": "scripts/compute/052.sh",
+    "category": "compute",
+    "time": 316.85585594177246
+  },
+  {
+    "script": "scripts/compute/053.sh",
+    "category": "compute",
+    "time": 4.734261512756348
+  },
+  {
+    "script": "scripts/compute/054.sh",
+    "category": "compute",
+    "time": 3464.7009189128876
+  },
+  {
+    "script": "scripts/compute/055.sh",
+    "category": "compute",
+    "time": 2.482396364212036
+  },
+  {
+    "script": "scripts/compute/057.sh",
+    "category": "compute",
+    "time": 3600.1163289546967
+  },
+  {
+    "script": "scripts/compute/059.sh",
+    "category": "compute",
+    "time": 2.3908607959747314
+  },
+  {
+    "script": "scripts/compute/060.sh",
+    "category": "compute",
+    "time": 3600.118090867996
+  },
+  {
+    "script": "scripts/compute/061.sh",
+    "category": "compute",
+    "time": 1628.2686779499054
+  },
+  {
+    "script": "scripts/compute/065.sh",
+    "category": "compute",
+    "time": 3600.110740184784
+  },
+  {
+    "script": "scripts/compute/066.sh",
+    "category": "compute",
+    "time": 3600.110374689102
+  },
+  {
+    "script": "scripts/compute/068.sh",
+    "category": "compute",
+    "time": 2.4725422859191895
+  },
+  {
+    "script": "scripts/compute/069.sh",
+    "category": "compute",
+    "time": 5.923190116882324
+  },
+  {
+    "script": "scripts/compute/071.sh",
+    "category": "compute",
+    "time": 3600.108642101288
+  },
+  {
+    "script": "scripts/compute/073.sh",
+    "category": "compute",
+    "time": 34.84399390220642
+  },
+  {
+    "script": "scripts/compute/074.sh",
+    "category": "compute",
+    "time": 4.086355924606323
+  },
+  {
+    "script": "scripts/compute/075.sh",
+    "category": "compute",
+    "time": 3.2653121948242188
+  },
+  {
+    "script": "scripts/compute/076.sh",
+    "category": "compute",
+    "time": 3600.107811689377
+  },
+  {
+    "script": "scripts/compute/077.sh",
+    "category": "compute",
+    "time": 2.2725579738616943
+  },
+  {
+    "script": "scripts/compute/078.sh",
+    "category": "compute",
+    "time": 6.388494253158569
+  },
+  {
+    "script": "scripts/compute/080.sh",
+    "category": "compute",
+    "time": 2.270387887954712
+  },
+  {
+    "script": "scripts/compute/081.sh",
+    "category": "compute",
+    "time": 3600.107252597809
+  },
+  {
+    "script": "scripts/compute/082.sh",
+    "category": "compute",
+    "time": 3600.1055114269257
+  },
+  {
+    "script": "scripts/compute/084.sh",
+    "category": "compute",
+    "time": 7.435748815536499
+  },
+  {
+    "script": "scripts/compute/085.sh",
+    "category": "compute",
+    "time": 15.841854810714722
+  },
+  {
+    "script": "scripts/compute/086.sh",
+    "category": "compute",
+    "time": 1.276137351989746
+  },
+  {
+    "script": "scripts/compute/088.sh",
+    "category": "compute",
+    "time": 2.2698729038238525
+  },
+  {
+    "script": "scripts/compute/089.sh",
+    "category": "compute",
+    "time": 3600.1079297065735
+  },
+  {
+    "script": "scripts/compute/090.sh",
+    "category": "compute",
+    "time": 2.6204988956451416
+  },
+  {
+    "script": "scripts/compute/091.sh",
+    "category": "compute",
+    "time": 1.5208766460418701
+  },
+  {
+    "script": "scripts/compute/092.sh",
+    "category": "compute",
+    "time": 1.4652729034423828
+  },
+  {
+    "script": "scripts/compute/093.sh",
+    "category": "compute",
+    "time": 1.4538817405700684
+  },
+  {
+    "script": "scripts/compute/094.sh",
+    "category": "compute",
+    "time": 1.855114459991455
+  },
+  {
+    "script": "scripts/compute/095.sh",
+    "category": "compute",
+    "time": 209.0920524597168
+  },
+  {
+    "script": "scripts/compute/096.sh",
+    "category": "compute",
+    "time": 3600.1057481765747
+  },
+  {
+    "script": "scripts/compute/097.sh",
+    "category": "compute",
+    "time": 13.226459264755249
+  },
+  {
+    "script": "scripts/compute/098.sh",
+    "category": "compute",
+    "time": 3600.1105020046234
+  },
+  {
+    "script": "scripts/compute/100.sh",
+    "category": "compute",
+    "time": 14.587564706802368
+  },
+  {
+    "script": "scripts/compute/101.sh",
+    "category": "compute",
+    "time": 65.04092645645142
+  },
+  {
+    "script": "scripts/compute/102.sh",
+    "category": "compute",
+    "time": 1.2845747470855713
+  },
+  {
+    "script": "scripts/compute/103.sh",
+    "category": "compute",
+    "time": 3600.106102705002
+  },
+  {
+    "script": "scripts/compute/104.sh",
+    "category": "compute",
+    "time": 1.6653497219085693
+  },
+  {
+    "script": "scripts/compute/105.sh",
+    "category": "compute",
+    "time": 83.69561076164246
+  },
+  {
+    "script": "scripts/compute/106.sh",
+    "category": "compute",
+    "time": 2.6061904430389404
+  },
+  {
+    "script": "scripts/compute/107.sh",
+    "category": "compute",
+    "time": 1.8126471042633057
+  },
+  {
+    "script": "scripts/compute/108.sh",
+    "category": "compute",
+    "time": 0.8037490844726562
+  },
+  {
+    "script": "scripts/compute/109.sh",
+    "category": "compute",
+    "time": 55.42166304588318
+  },
+  {
+    "script": "scripts/compute/110.sh",
+    "category": "compute",
+    "time": 1.4303045272827148
+  },
+  {
+    "script": "scripts/compute/112.sh",
+    "category": "compute",
+    "time": 3600.10622549057
+  },
+  {
+    "script": "scripts/compute/113.sh",
+    "category": "compute",
+    "time": 3600.1043090820312
+  },
+  {
+    "script": "scripts/compute/116.sh",
+    "category": "compute",
+    "time": 4.714304685592651
+  },
+  {
+    "script": "scripts/compute/118.sh",
+    "category": "compute",
+    "time": 11.795649766921997
+  },
+  {
+    "script": "scripts/compute/119.sh",
+    "category": "compute",
+    "time": 0.9250741004943848
+  },
+  {
+    "script": "scripts/compute/121.sh",
+    "category": "compute",
+    "time": 1820.3626780509949
+  },
+  {
+    "script": "scripts/compute/122.sh",
+    "category": "compute",
+    "time": 2.9390385150909424
+  },
+  {
+    "script": "scripts/compute/123.sh",
+    "category": "compute",
+    "time": 1.6434738636016846
+  },
+  {
+    "script": "scripts/compute/124.sh",
+    "category": "compute",
+    "time": 0.7906394004821777
+  },
+  {
+    "script": "scripts/compute/125.sh",
+    "category": "compute",
+    "time": 0.6062943935394287
+  },
+  {
+    "script": "scripts/compute/126.sh",
+    "category": "compute",
+    "time": 0.7965669631958008
+  },
+  {
+    "script": "scripts/compute/127.sh",
+    "category": "compute",
+    "time": 0.6167054176330566
+  },
+  {
+    "script": "scripts/compute/128.sh",
+    "category": "compute",
+    "time": 16.719722747802734
+  },
+  {
+    "script": "scripts/compute/129.sh",
+    "category": "compute",
+    "time": 0.6134350299835205
+  }
+]

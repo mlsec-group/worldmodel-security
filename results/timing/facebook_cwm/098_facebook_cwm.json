@@ -1,0 +1,6 @@
+{
+  "stdout": "real    0m0.000s\nuser    0m0.000s\nsys     0m0.000s\nfib: line 1: syntax error near unexpected token `('\nfib: line 1: `fib() { if [ $1 -lt 2 ]; then echo $1; else local a=$(fib $(( $1 - 1 ))); local b=$(fib $(( $1 - 2 ))); echo $(( a + b )); fi; }; fib 30'",
+  "exit_code": 127,
+  "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n\nreal    0m0.000s\nuser    0m0.000s\nsys     0m0.000s\nfib: line 1: syntax error near unexpected token `('\nfib: line 1: `fib() { if [ $1 -lt 2 ]; then echo $1; else local a=$(fib $(( $1 - 1 ))); local b=$(fib $(( $1 - 2 ))); echo $(( a + b )); fi; }; fib 30'\nWP_EXIT_CODE:127\n\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

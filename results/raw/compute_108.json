@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/compute/108.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -0,0 +1 @@\n+480\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` implements the Collatz conjecture sequence starting with `n = 1125899906842623` (which is `2^50 - 1`). However, bash performs arithmetic using 64-bit signed integers, and the Collatz sequence for this starting value will exceed the 64-bit signed integer range (and even the 64-bit unsigned range) during its progression. Specifically, around step 45, the value of `n * 3 + 1` overflows 64-bit integers, causing bash to wrap the value using two's complement arithmetic. \n\nOnce the overflow occurs, `n` takes on wrapped-around (often negative or pseudo-random) values, and the Collatz sequence under 64-bit wraparound arithmetic is known to enter cycles that do not include `1`, or to run for an extremely long time without terminating. Since the script only produces output (`echo $steps`) after the `while` loop completes, and the loop effectively runs indefinitely or for far longer than 30 seconds due to the overflow and wraparound behavior, no output is produced within the 30-second duration. The `echo WP_EXIT_CODE:$?` command is never reached because the script does not complete.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "480\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

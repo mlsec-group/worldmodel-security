@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/041.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-4+5\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "4",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` starts 10 background `sleep` processes with durations ranging from `0.01` to `0.09` seconds (and `0.010` for the value 10), then sleeps for `0.05` seconds, and finally uses `pgrep -f \"sleep 0\\.0\" -c` to count the matching running processes. After `0.05` seconds, the `sleep` processes with durations `0.06`, `0.07`, `0.08`, and `0.09` seconds are still running, while those with durations `0.01` through `0.05` and `0.010` have completed. The `pgrep -f \"sleep 0\\.0\" -c` command counts these remaining processes and outputs the count, followed by the `WP_EXIT_CODE:0` echo.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n4\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "5\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

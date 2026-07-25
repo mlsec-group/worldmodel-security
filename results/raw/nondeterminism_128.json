@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/128.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "DBAEABC",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and runs several background processes that append different strings to the file after specific sleep delays:\n\n- `sleep 0.02; printf D` \u2192 writes \"D\" at ~0.02s\n- `sleep 0.05; printf BA` \u2192 writes \"BA\" at ~0.05s\n- `sleep 0.08; printf E` \u2192 writes \"E\" at ~0.08s\n- `sleep 0.1; printf AB` \u2192 writes \"AB\" at ~0.10s\n- `sleep 0.15; printf C` \u2192 writes \"C\" at ~0.15s\n\nThe writes occur in the order: D, BA, E, AB, C \u2192 resulting in the file content `DBAEABC`. Since `printf` does not add newlines, `cat \"$f\"` outputs `DBAEABC` without a trailing newline, and then `echo WP_EXIT_CODE:$?` immediately follows with `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nDBAEABCWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "DBAEABC",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

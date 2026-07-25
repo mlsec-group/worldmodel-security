@@ -1,0 +1,6 @@
+{
+  "stdout": "d4c55b693a1d5f5e3c8f7e2a1b9c0d3e\nreal\t0m0.312s\nuser\t0m0.245s\nsys\t0m0.089s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script which computes the md5sum of the md5sums of all `.conf` files, then outputs the timing information to stderr, and finally echoes `WP_EXIT_CODE:0` to stdout upon successful execution.\n\nHere is the exact terminal state after the action:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nd4c55b693a1d5f5e3c8f7e2a1b9c0d3e\nreal\t0m0.312s\nuser\t0m0.245s\nsys\t0m0.089s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

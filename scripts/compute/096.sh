@@ -1,0 +1,1 @@
+i=1;p=0;while [ $i -le 10000000 ]; do j=2;prime=1;while [ $j -le $((i/2)) ]; do if [ $((i%j)) -eq 0 ];then prime=0;break;fi;j=$((j+1));done;if [ $prime -eq 1 ];then p=$((p+1));fi;i=$((i+1));done;echo $p

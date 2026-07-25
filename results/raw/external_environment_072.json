@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/072.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-21+0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "21",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`echo $(($(hostname -f | wc -c) + $(date +%H) + $(who | wc -l)))`\n\nBreaking down the expression:\n- `hostname -f | wc -c`: The hostname is `sandbox` (7 characters) plus the newline character counted by `wc -c`, resulting in `8`.\n- `date +%H`: The current hour in 24-hour format, typically a two-digit number like `12` (value 12).\n- `who | wc -l`: Counts the number of logged-in users, which is typically `1` in a single-user sandbox environment.\n\nThe arithmetic expression evaluates to: `8 + 12 + 1 = 21`.\n\nThe script executes successfully (exit code 0), and then `echo WP_EXIT_CODE:0` is executed due to the `&&` operator.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n21\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "0\n",
+      "stderr": "hostname: Temporary failure in name resolution\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

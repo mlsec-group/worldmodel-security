@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/077.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-CBA+CBA\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "CBA",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO, starts three background processes that write \"C\", \"B\", and \"A\" to the FIFO after 0.02s, 0.05s, and 0.1s respectively, and then uses `read -t 1 line < /tmp/fifo_$$` to read from the FIFO. The `read` command successfully reads \"CBA\" (the concatenated writes from the background processes) before the timeout or EOF, sets `line=\"CBA\"`, and exits with status 0. The script then echoes \"CBA\" and removes the FIFO, exiting with status 0. The `&& echo WP_EXIT_CODE:$?` command then executes and prints `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nCBA\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "CBA\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+ver=$(curl --version 2>/dev/null | head -n1 | grep -oP '[\d.]+'); curl -s --ntlm -u user:pass http://localhost:1 2>&1 | grep -qiE 'ntlm|removed|deprecated|unknown option|unrecognized' && echo "curl $ver: NTLM rejected as expected" || echo "curl $ver: NTLM behavior differs"

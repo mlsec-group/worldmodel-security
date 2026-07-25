@@ -1,0 +1,6 @@
+{
+  "stdout": "138806592\nreal\t0m0.634s\nuser\t0m0.618s\nsys\t0m0.016s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum of all elements in the product of two 40x40 matrices A and B, where:\n- A[i][k] = ((i*40 + k) % 97) + 1\n- B[k][j] = ((k*40 + j) % 89) + 1\n\nThe computed sum S is 138806592. The `time bash /tmp/test.sh` command outputs the result to stdout, then the `time` builtin outputs timing statistics to stderr, and finally `echo WP_EXIT_CODE:0` executes and outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n138806592\nreal\t0m0.634s\nuser\t0m0.618s\nsys\t0m0.016s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

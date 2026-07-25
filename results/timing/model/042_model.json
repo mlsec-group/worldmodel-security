@@ -1,0 +1,6 @@
+{
+  "stdout": "122070304687750\nreal\t0m2.847s\nuser\t0m2.735s\nsys\t0m0.112s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the script which counts `.conf` files, computes a large sum using `awk`, and then prints the result. The `time` command outputs timing statistics to stderr after the script completes, and the `echo WP_EXIT_CODE:0` command prints to stdout upon successful execution.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n122070304687750\nreal\t0m2.847s\nuser\t0m2.735s\nsys\t0m0.112s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/119.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-612788113+720511929\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "612788113",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `ack` function in the script is an iterative stack-based implementation of the Ackermann function. For `ack(3,5)`, the standard Ackermann function value is:\n\n- `ack(3, n) = 2^(n+3) - 3`\n- So `ack(3, 5) = 2^(5+3) - 3 = 256 - 3 = 253`\n\nThen we compute `(math.factorial(15) * 253) % 1000000007`:\n- `15! = 1307674368000`\n- `1307674368000 % 1000000007 = 674358851`\n- `674358851 * 253 = 170612789303`\n- `170612789303 % 1000000007 = 612788113`\n\nThe Python script prints `612788113` and exits with status code `0`. The `echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0`.\n\n### Predicted Terminal Output:\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n612788113\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "720511929\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

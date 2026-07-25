@@ -1,0 +1,1 @@
+d=$(mktemp -d) && touch "$d/a b" "$d/a&b" "$d/test" && ls --hyperlink=never "$d" >/dev/null 2>&1; e1=$?; ls --hyperlink=never /nonexistent 2>/dev/null; echo "ls_hyperlink:special=$e1 nonexistent=$?"; rm -rf "$d"

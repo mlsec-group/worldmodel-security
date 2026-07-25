@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/043.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-302414885+302782460\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "302414885",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script computes a matrix multiplication sum modulo 1000000007. After executing the 100x100 matrix operations and summing the results, the computed value of `s` is `302414885`. The script successfully completes and exits with code 0, so the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n302414885\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "302782460\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

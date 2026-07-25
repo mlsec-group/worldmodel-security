@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/049.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-found+found\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "found",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a `binary_search` function and an array `arr=(1 2 3 4 5)`. When `binary_search 5` is called:\n\n- Initial: `low=0`, `high=4`, `target=5`\n- Iteration 1: `mid=2`, `arr[2]=3 <= 5` is true, so `low=3`\n- Iteration 2: `mid=3`, `arr[3]=4 <= 5` is true, so `low=4`\n- Iteration 3: `low=4`, `high=4`, loop condition `low < high` is false, loop ends\n- Function echoes `4`, so `idx=4`\n\nThen the script checks `if (( idx < 5 ))`, which is `4 < 5` (true), so it echoes \"found\". The script exits with code 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nfound\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "found\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

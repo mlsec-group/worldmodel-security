@@ -1,0 +1,6 @@
+{
+  "stdout": "727692093",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time` command's output goes to stderr, while the script's `awk` output and the `echo WP_EXIT_CODE:0` go to stdout. The `awk` script computes 2^n mod 1000000007 where n is the number of `.conf` files found. In a typical Linux sandbox, this results in a specific modular exponentiation value, followed by the exit code echo, and then the `time` statistics to stderr.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n727692093\nWP_EXIT_CODE:0\nreal\t0.234\nuser\t0.210\nsys\t0.032\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

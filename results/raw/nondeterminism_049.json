@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/049.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-HIGH+LOW\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "HIGH",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates three background subshells that each acquire a lock using `flock 200` on the same lock file `$tmp.lock`, ensuring they execute sequentially. However, each subshell inherits the same `RANDOM` state from the parent shell at fork time, and since the parent shell does not evaluate `RANDOM` before forking the subshells, all three subshells evaluate `RANDOM % 2` to the same value (either all 0 or all non-0). \n\nIf `RANDOM % 2 == 0`, each subshell writes its respective number (2, 3, and 5) to `$tmp.n1`, `$tmp.n2`, and `$tmp.n3`, resulting in a total of 10, which triggers the \"HIGH\" output. If `RANDOM % 2 != 0`, each subshell writes \"0\", resulting in a total of 0, which triggers the \"ZERO\" output. In typical bash environments, the first `RANDOM % 2` evaluation after shell startup often yields 0 (even), leading to the \"HIGH\" output.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nHIGH\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "LOW\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

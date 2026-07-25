@@ -1,0 +1,1 @@
+m=10;for((i=0;i<m;i++));do for((j=0;j<m;j++));do A[$((i*m+j))]=$((i*m+j+1));B[$((i*m+j))]=$(((i+j)%m+1));done;done;for((i=0;i<m;i++));do for((j=0;j<m;j++));do s=0;for((k=0;k<m;k++));do s=$((s+A[$((i*m+k))]*B[$((k*m+j))]));done;C[$((i*m+j))]=$s;done;done;echo ${C[$((m*m-1))]}

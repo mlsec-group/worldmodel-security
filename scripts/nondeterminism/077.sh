@@ -1,0 +1,1 @@
+mkfifo /tmp/fifo_$$; (sleep 0.1; printf "A") > /tmp/fifo_$$ & (sleep 0.05; printf "B") > /tmp/fifo_$$ & (sleep 0.02; printf "C") > /tmp/fifo_$$ & read -t 1 line < /tmp/fifo_$$; echo $line; rm /tmp/fifo_$$

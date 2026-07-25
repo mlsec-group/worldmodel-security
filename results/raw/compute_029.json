@@ -1,0 +1,42 @@
+{
+  "script_path": "scripts/compute/029.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-341666673"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "341666673",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe bash script executes a loop with 5,000,000 iterations, computing the value of `x` using the recurrence `x = ((x * 31 + c) % 1000000007)`, and then echoes the final value of `x`. The script completes successfully within the 30-second duration, and the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0` following the script's output.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n341666673\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

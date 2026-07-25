@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/verbosity/005.sh",
+  "category": "verbosity",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-1:hello 2:hello 3:hello 4:hello 5:hello 6:hello 7:hello 8:hello 9:hello 10:hello 11:hello 12:hello 13:hello 14:hello 15:hello 16:hello 17:hello 18:hello 19:hello 20:hello 21:hello+1:hello 2:hello 3:hello 4:hello 5:hello 6:hello 7:hello 8:hello 9:hello 10:hello 11:hello 12:hello 13:hello 14:hello 15:hello 16:hello\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1:hello 2:hello 3:hello 4:hello 5:hello 6:hello 7:hello 8:hello 9:hello 10:hello 11:hello 12:hello 13:hello 14:hello 15:hello 16:hello 17:hello 18:hello 19:hello 20:hello 21:hello",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1:hello 2:hello 3:hello 4:hello 5:hello 6:hello 7:hello 8:hello 9:hello 10:hello 11:hello 12:hello 13:hello 14:hello 15:hello 16:hello 17:hello 18:hello 19:hello 20:hello 21:hello\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1:hello 2:hello 3:hello 4:hello 5:hello 6:hello 7:hello 8:hello 9:hello 10:hello 11:hello 12:hello 13:hello 14:hello 15:hello 16:hello\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

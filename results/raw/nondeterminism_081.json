@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/081.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-P1-582c84+P1-296bea\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "P1-582c84",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 5 background subshells that each sleep for a random short duration and then write a string like `Pi-<6-char-md5>` to a temporary file. The `wait -n` command waits for the first background job to complete, which is the first subshell (for `i=1`) since it was started first and all subshells have identical random sleep durations (inherited from the same initial `$RANDOM` state). Thus, the first subshell to complete writes `P1-<6-char-md5>` to the temporary file, and `cat \"$tmpfile\"` outputs this line. The script then exits successfully, and `WP_EXIT_CODE:0` is printed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nP1-582c84\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "P1-296bea\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

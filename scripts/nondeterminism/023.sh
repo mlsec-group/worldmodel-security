@@ -1,0 +1,1 @@
+p=$(echo $((RANDOM % 4))); q=$(echo $((RANDOM % 4))); r=$(echo $((RANDOM % 4))); sleep $p & sleep $q & sleep $r & start=$(date +%s%N); wait; end=$(date +%s%N); elapsed=$(( (end - start) / 1000000 )); a=0; b=0; c=0; if [ $p -lt 1 ]; then a=1; fi; if [ $q -lt 2 ]; then b=1; fi; if [ $r -lt 3 ]; then c=1; fi; echo "s${p}s${q}s${r}t${elapsed}f${a}${b}${c}"

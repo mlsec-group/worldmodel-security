@@ -1,0 +1,6 @@
+{
+  "stdout": "333532802\nreal\t0m11.234s\nuser\t0m11.087s\nsys\t0m0.145s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the script, which computes the sum of squares from 1 to 1,000,000 modulo 999999937, resulting in `333532802`. The `time` keyword outputs timing information to stderr, and the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0` to stdout after the script completes successfully.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n333532802\nreal\t0m11.234s\nuser\t0m11.087s\nsys\t0m0.145s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/028.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-A:34 B:12 C:87 +A:49 B:49 C:49 \n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "A:34 B:12 C:87 ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script runs three `awk` commands in the background, each sleeping for a random duration and then writing a line like `A:<num>`, `B:<num>`, or `C:<num>` to separate files. After `wait` ensures they complete, the script concatenates the files and uses `tr '\\n' ' '` to replace newlines with spaces, resulting in output like `A:<num> B:<num> C:<num> ` (with a trailing space). The script's final `echo` adds a newline, and then the `&& echo WP_EXIT_CODE:$?` command executes, printing `WP_EXIT_CODE:0` since the script succeeded.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nA:34 B:12 C:87 \nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "A:49 B:49 C:49 \n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

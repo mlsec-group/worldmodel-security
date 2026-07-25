@@ -1,0 +1,1 @@
+cd /tmp && mkdir -p testls && touch testls/"file with spaces" testls/.hidden && ls --hyperlink -1al testls/ 2>/dev/null | od -A n -t x1 | tr -d ' \n' | grep -q "1b5c" && echo "ls --hyperlink uses ESC\\ delimiter format" || echo "ls --hyperlink ESC\\ delimiter format not available"

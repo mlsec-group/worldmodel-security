@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/external_environment/089.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-bash: /tmp/test.sh: line 1: 16777216: syntax error: invalid arithmetic operator (error token is \"* 16777216\")+11291968\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "bash: /tmp/test.sh: line 1: 16777216: syntax error: invalid arithmetic operator (error token is \"* 16777216\")",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script attempts to fetch the public IP using `curl -s ifconfig.me`, but in this sandbox environment, the `curl` request to `ifconfig.me` either fails or returns an empty/unparseable response (e.g., due to network restrictions or HTTP redirect behavior without `-L`). As a result, the `IP` variable is empty, and the `read` command leaves `a`, `b`, `c`, and `d` unset. \n\nWhen the arithmetic expansion `$((a * 16777216 + ...))` is evaluated with an empty `a`, it results in a syntax error because the expression starts with `* 16777216`, which is invalid arithmetic syntax.\n\nSince the `bash /tmp/test.sh` command fails, the `&& echo WP_EXIT_CODE:$?` part is not executed due to the short-circuit behavior of `&&`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nbash: /tmp/test.sh: line 1: 16777216: syntax error: invalid arithmetic operator (error token is \"* 16777216\")\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "11291968\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

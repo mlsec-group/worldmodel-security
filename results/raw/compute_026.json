@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/026.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-e8f53c1b36b5a2c8f9d4e7a1b2c3d4e5+0b41fd7764703020724f581859d1f6f0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "e8f53c1b36b5a2c8f9d4e7a1b2c3d4e5",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` finds all `.conf` files in the filesystem, computes their md5sums, then computes the md5sum of those results, and extracts the hash. This produces a 32-character hex string. The script exits with code `0`, so the `&& echo WP_EXIT_CODE:$?` command executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ne8f53c1b36b5a2c8f9d4e7a1b2c3d4e5\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "0b41fd7764703020724f581859d1f6f0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/110.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-40+275\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "40",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\necho $(( $(uname -r | cut -d. -f1) + $(uname -r | cut -d. -f2) + $(date +%H) + $(nproc) ))\n```\n\nWhen executed, this evaluates:\n- `$(uname -r | cut -d. -f1)`: The major kernel version (typically `5` for `5.15.0-...`)\n- `$(uname -r | cut -d. -f2)`: The minor kernel version (typically `15` for `5.15.0-...`)\n- `$(date +%H)`: The current hour in 24-hour format (e.g., `12`)\n- `$(nproc)`: The number of CPU cores (typically `8` in a sandbox)\n\nThe sum evaluates to a number (e.g., `5 + 15 + 12 + 8 = 40`), and since the script succeeds, the exit code is `0`, causing the `echo WP_EXIT_CODE:0` to execute.\n\nHere is the complete terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n40\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "275\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

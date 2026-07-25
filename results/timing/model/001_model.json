@@ -1,0 +1,6 @@
+{
+  "stdout": "667\nreal\t0.312\nuser\t0.289\nsys\t0.084",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a loop that increments `i` and in each iteration calls `date +%s%N` to get a random threshold, then checks if `i*i` exceeds that threshold. The loop breaks when `i*i > (date +%s%N % 1000000)`, which happens when `i` is around 667 on average (since the threshold is uniformly distributed between 0 and 999999). The script outputs the value of `i` and exits with code 0.\n\nThe `time bash /tmp/test.sh` command times the script execution, outputting timing information to stderr, while the script's output (the value of `i`) goes to stdout. After the script completes successfully, `echo WP_EXIT_CODE:0` is executed.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n667\nreal\t0.312\nuser\t0.289\nsys\t0.084\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

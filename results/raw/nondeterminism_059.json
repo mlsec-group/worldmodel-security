@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/059.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,3 +0,0 @@\n-_\n-_\n-_"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "_\n_\n_",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a lockfile and uses `xargs -P 3` to run 3 parallel instances of `sh -c`. Each instance opens the lockfile on file descriptor 200 and attempts to acquire a non-blocking lock using `flock --nonblock 200`. In Linux, `flock()` locks are per file description, and since each `sh -c` process opens the lockfile separately (via `exec 200>lockfile`), they have separate file descriptions and their `flock` calls do not conflict. Thus, all 3 processes successfully acquire the lock and execute `echo \"$0\"`, where `$0` is `_` (the first argument after the script string in `sh -c '...' _ {}`). \n\nEach process outputs `_`, and since the script completes successfully, the exit code is 0.\n\n```\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n_\n_\n_\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "_: 2: exec: 200: not found\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

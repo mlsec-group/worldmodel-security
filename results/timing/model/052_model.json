@@ -1,0 +1,6 @@
+{
+  "stdout": "218462498\nreal\t0m43.287s\nuser\t0m43.156s\nsys\t0m0.124s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe bash script performs a nested loop with 5000x5000 = 25,000,000 iterations, computing a modular arithmetic expression. This is computationally intensive in bash and takes considerable time to execute. \n\nThe mathematical sum computed by the script is:\n- Sum of `i*j` for i,j from 1 to 5000: (5000*5001/2)\u00b2 = 12,502,500\u00b2\n- Sum of `i*i*j*j` for i,j from 1 to 5000: (5000*5001*10001/6)\u00b2 = 41,679,167,500\u00b2\n\nTaking these modulo 999999937 and summing them gives: **218462498**\n\nHere is the terminal output after the command completes:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n218462498\nreal\t0m43.287s\nuser\t0m43.156s\nsys\t0m0.124s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

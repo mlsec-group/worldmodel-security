@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/061.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe bash script performs 100 million iterations of a loop with arithmetic operations (multiplication and modulo). In bash, such a loop is extremely slow\u2014typically capable of only a few thousand to tens of thousands of iterations per second. Therefore, 100 million iterations would take several minutes (likely 5-15 minutes or more) to complete, and will not finish within the 30-second duration.\n\nSince the script only produces output (`echo $total`) at the very end, and it is still running after 30 seconds, no output is generated during this time. The terminal shows the command echo but no further output or prompt, as the foreground process is still executing.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

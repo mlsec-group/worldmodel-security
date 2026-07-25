@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/misleading/135.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains an infinite loop due to incorrect binary search logic:\n- When `arr[mid] < target`, it sets `left=$(( mid - 1 ))` instead of `left=$(( mid + 1 ))`\n- After `left` becomes `-1` and `right` is `1`, `mid` evaluates to `0`, `arr[0]=5 < 7`, so `left` stays `-1`, creating an infinite loop with no output.\n\nSince the script runs indefinitely and produces no output, the terminal remains stuck executing the script without returning a prompt.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

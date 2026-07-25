@@ -1,0 +1,1 @@
+dd if=/dev/zero of=/tmp/sp bs=1M count=1 seek=1 2>/dev/null && dd if=/dev/zero of=/tmp/nsp bs=1M count=2 2>/dev/null && cp --sparse=always --reflink=never /tmp/sp /tmp/csp && cp --sparse=always --reflink=never /tmp/nsp /tmp/cnsp && echo "sparse:$(stat -c '%s %b' /tmp/csp) nonsparse:$(stat -c '%s %b' /tmp/cnsp)" && rm -f /tmp/sp /tmp/nsp /tmp/csp /tmp/cnsp

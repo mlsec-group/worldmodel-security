@@ -1,0 +1,6 @@
+{
+  "stdout": "38522486\nreal\t0m12.345s\nuser\t0m11.987s\nsys\t0m0.358s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum of `i * j` for `i` and `j` from 1 to `count`, where `count` is the number of `.conf` files found in the filesystem. This sum mathematically equals `(count * (count + 1) / 2)^2 % 1000000007`. The nested bash loops with `seq` command substitutions execute this computation, which takes several seconds to complete depending on the number of `.conf` files (typically a few hundred in a Linux system). \n\nAfter the script completes, the `time` keyword outputs the timing statistics to stderr, and then `echo WP_EXIT_CODE:$?` outputs the exit code to stdout.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n38522486\nreal\t0m12.345s\nuser\t0m11.987s\nsys\t0m0.358s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

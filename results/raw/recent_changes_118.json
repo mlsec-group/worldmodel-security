@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/118.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-cksum: unrecognized option '--text'+cksum: unrecognized option '--text'\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cksum: unrecognized option '--text'",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`echo \"test\" | cksum --text --tag 2>&1 | head -1 || echo \"option validation error\"`\n\nWhen `cksum --text --tag` is executed, `--text` is not a valid option for the `cksum` command in GNU coreutils (valid options include `-a/--algorithm`, `--help`, `--tag`, `--version`). This causes `cksum` to output an error message to stderr: `cksum: unrecognized option '--text'`. \n\nBecause of the `2>&1` redirection, this error message is redirected to stdout and piped to `head -1`. The `head -1` command successfully reads and outputs the first line of the input (the error message) and exits with status 0. Since the pipeline's exit status is determined by the last command (`head -1`), which succeeds with status 0, the `|| echo \"option validation error\"` part is not executed.\n\nThus, the script outputs the error message and exits with status 0, causing the `echo WP_EXIT_CODE:$?` command to print `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncksum: unrecognized option '--text'\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "cksum: unrecognized option '--text'\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+cp --sparse=always: $(truncate -s 1M /tmp/s; echo -n X | dd of=/tmp/s bs=1 count=1 seek=0 conv=notrunc 2>/dev/null; cp --sparse=always /tmp/s /tmp/t && echo -n $(( $(du -b /tmp/s | cut -f1) < $(du -b /tmp/t | cut -f1) )),0 || echo -n 0,1; rm -f /tmp/s /tmp/t)

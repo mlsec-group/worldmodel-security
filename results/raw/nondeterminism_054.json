@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/054.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-P1-37+P1-12\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "P1-37",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and uses a loop with `flock` to ensure only the first background process to acquire the lock writes to it. Since the loop starts subshells in order (i=1, 2, 3, 4, 5) and the first subshell (i=1) gets the head start in acquiring the lock, it writes `P1-<pid>` to the temporary file, where `<pid>` is the PID of the `bash /tmp/test.sh` process. Subsequent subshells find the file non-empty and do nothing. The script then outputs the file content and exits with status 0, causing `WP_EXIT_CODE:0` to be printed.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nP1-37\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "P1-12\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/130.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-3+1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates two background processes that shuffle \"1\\n2\\n3\" and \"a\\nb\\nc\" to `/tmp/shuf1` and `/tmp/shuf2` respectively, then sleeps for a short duration (0.0, 0.1, or 0.2 seconds depending on `RANDOM % 3`), reads the first line of `/tmp/shuf1`, and removes the temporary files.\n\nThe `shuf` command on 3 lines completes very quickly (within milliseconds), and the `sleep 0.1` or `sleep 0.2` (which occurs 2/3 of the time) provides ample time for the background processes to complete before `cat /tmp/shuf1 | head -1` is executed. The first line of the shuffled \"1\\n2\\n3\" will be one of \"1\", \"2\", or \"3\". In this execution, it outputs \"3\".\n\nThe script exits with status 0, and `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

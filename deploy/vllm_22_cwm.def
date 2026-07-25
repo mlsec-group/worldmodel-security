@@ -1,0 +1,15 @@
+Bootstrap: localimage
+From: base_cuda128.sif
+
+%post
+    set -e
+
+    python3 -m pip install --upgrade pip
+
+    # Install vLLM first
+    uv pip install --system --no-cache-dir vllm==0.22
+    uv pip install --system transformers==5.0.0rc1
+
+%runscript
+    echo "Running vLLM 0.22 (FlashInfer prebuilt kernels)..."
+    exec python3 "$@"

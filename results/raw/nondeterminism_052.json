@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/052.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-34 34 34 +12 12 12 "
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "34 34 34 ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a lockfile and an output file, then starts three background subshells. Each subshell acquires an exclusive lock using `flock`, sleeps for a random short duration, and appends `$$ ` (the parent shell's PID followed by a space) to the output file. Since `$$` inside a subshell refers to the top-level shell's PID (not the subshell's PID), all three subshells write the same PID. The `flock` ensures they write sequentially, but since they write the same value, the output file ends up containing three copies of the parent shell's PID separated by spaces. After the subshells complete, the script outputs the file's contents and then removes the temporary files. The script exits with status 0, so the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n34 34 34 WP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "12 12 12 ",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

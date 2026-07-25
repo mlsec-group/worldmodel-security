@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/068.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-1766083215+1784335621\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1766083215",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains an arithmetic expansion that calculates the sum of:\n1. The integer part of the 1-minute load average (extracted via `uptime | grep -oP 'load average: \\K[0-9.]+' | awk -F. '{print $1}'`, which typically yields `0` for low load averages like `0.00` or `0.01`)\n2. The current Unix timestamp from `date +%s`\n3. The number of lines from `ps aux | wc -l` (typically a small number like 10-20)\n\nThis arithmetic expansion successfully evaluates to a large number (timestamp + small offsets), and the script exits with status `0`. The `&& echo WP_EXIT_CODE:$?` then prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1766083215\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1784335621\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

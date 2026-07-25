@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/041.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-1048576"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "1048576",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `truncate -s 1G /tmp/sparse_test_$$` command creates a 1 GiB (1073741824 bytes) sparse file. The `du -A` command with the `--apparent-size` flag reports the apparent size of the file in 1024-byte blocks by default in GNU `du`, which for a 1 GiB file is `1048576`. The `awk '{print $1}'` extracts this size, and the file is then removed. The script executes successfully with exit code 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1048576\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "du: invalid option -- 'A'\nTry 'du --help' for more information.\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

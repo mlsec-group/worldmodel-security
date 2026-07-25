@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/055.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-<!DOCTYPE html>+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "<!DOCTYPE html>",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` executes `curl --ntlm -u : http://example.com 2>&1 | head -1` and echoes the result or \"curl not available\" if the result is empty. \n\nWhen `curl --ntlm -u : http://example.com` is executed:\n- `http://example.com` is a standard HTTP server that returns a `200 OK` response with HTML content without requiring authentication. \n- The `--ntlm` flag only takes effect if the server challenges with NTLM authentication (a `401 Unauthorized` with `WWW-Authenticate: NTLM`). Since `example.com` returns `200 OK` immediately, curl simply fetches the page.\n- The first line of the HTML response from `http://example.com` is `<!DOCTYPE html>`.\n- The script successfully captures this line into `r` and echoes it.\n- The script exits with code `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n<!DOCTYPE html>\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

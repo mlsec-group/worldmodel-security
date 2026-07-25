@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/032.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Exit: 124+Exit: 124\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Exit: 124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`timeout -s TERM -k 2 5 sleep 10 & pid=$!; wait $pid 2>/dev/null; echo \"Exit: $?\"`\n\nWhen executed:\n1. `timeout -s TERM -k 2 5 sleep 10 &` starts the timeout process in the background. After 5 seconds, it sends SIGTERM to `sleep 10`, which terminates. GNU `timeout` exits with status `124` when a command times out and is killed.\n2. `pid=$!` captures the PID of the background `timeout` process.\n3. `wait $pid 2>/dev/null` waits for the `timeout` process to complete, and its exit status (`124`) is stored in `$?`.\n4. `echo \"Exit: $?\"` prints `Exit: 124`. The `echo` command succeeds, so the script's overall exit status is `0`.\n\nSince `bash /tmp/test.sh` exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes, printing `WP_EXIT_CODE:0`.\n\n### Predicted Terminal State:\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nExit: 124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Exit: 124\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

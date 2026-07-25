@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/084.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ABCDEFGH+DHFABCEG\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ABCDEFGH",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a function `f` that sleeps for a random number of seconds (0, 1, or 2) and then prints its argument without a newline. It then starts 8 background processes for `f A` through `f H`, waits for them to complete, and prints a newline. Since all background processes are forked from the same parent shell and inherit the same `RANDOM` state, they all evaluate to the same sleep time, resulting in a race condition where the output order is typically the creation order: `ABCDEFGH`. After the processes complete, `echo \"\"` prints a newline, and the `WP_EXIT_CODE:0` is printed since the script executed successfully.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nABCDEFGH\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "DHFABCEG\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

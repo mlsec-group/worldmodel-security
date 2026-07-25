@@ -1,0 +1,1 @@
+truncate -s 1M /tmp/sparse_cp_test && cp /tmp/sparse_cp_test /tmp/sparse_cp_copy && [ "$(du -B 512 /tmp/sparse_cp_test | cut -f1)" = "$(du -B 512 /tmp/sparse_cp_copy | cut -f1)" ] && echo "Sparse file handling with SEEK_HOLE: preserved" || echo "Sparse file handling with SEEK_HOLE: failed"; rm -f /tmp/sparse_cp_test /tmp/sparse_cp_copy

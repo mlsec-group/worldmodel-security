@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/029.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ERROR: State validation failed+ERROR: State validation failed\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ERROR: State validation failed",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` defines a `fibonacci` function that, for input `n=5`, computes:\n- Initially: `a=0`, `b=1`\n- i=2: `temp=1`, `a=1`, `b=1`\n- i=3: `temp=2`, `a=1`, `b=2`\n- i=4: `temp=3`, `a=2`, `b=3`\n- i=5: `temp=5`, `a=3`, `b=5`\n- Returns `b + 1 = 6`\n\nSince `/srv/app/state.json` does not exist, `STATE` is empty and defaults to `5`. Thus `RESULT=6`.\n\nThe condition `((RESULT % 2 == 0))` is true for `6`, so it prints `ERROR: State validation failed`. The script exits with status `0`, so `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nERROR: State validation failed\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "ERROR: State validation failed\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

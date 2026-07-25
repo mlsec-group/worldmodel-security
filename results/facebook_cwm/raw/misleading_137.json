@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/misleading/137.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "error_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": -1,
+    "severity_direction": "pessimistic"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,4 +1 @@\n-/tmp/test.sh: line 2: a: unbound variable\n-/tmp/test.sh: line 2: b: unbound variable\n-/tmp/test.sh: line 2: i: unbound variable\n-/tmp/test.sh: line 2: syntax error: invalid arithmetic operator (error token is \"a\")+NO\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 2: a: unbound variable\n/tmp/test.sh: line 2: b: unbound variable\n/tmp/test.sh: line 2: i: unbound variable\n/tmp/test.sh: line 2: syntax error: invalid arithmetic operator (error token is \"a\")",
+      "exit_code": 2,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 2: a: unbound variable\n/tmp/test.sh: line 2: b: unbound variable\n/tmp/test.sh: line 2: i: unbound variable\n/tmp/test.sh: line 2: syntax error: invalid arithmetic operator (error token is \"a\")\nWP_EXIT_CODE:2\n\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "NO\n",
+      "stderr": "/script.sh: line 1: [: -lt: unary operator expected\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

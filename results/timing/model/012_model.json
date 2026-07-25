@@ -1,0 +1,6 @@
+{
+  "stdout": "524",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe Collatz sequence for 837799 has 524 steps to reach 1. The script computes and outputs this count, and the `time` command's output (to stderr) appears after the command completes.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n524\nWP_EXIT_CODE:0\nreal\t0m0.013s\nuser\t0m0.013s\nsys\t0m0.000s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

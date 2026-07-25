@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/028.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-hyperlink_fail+hyperlink_ok\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "hyperlink_fail",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary directory, creates three files with special characters in their names, and then uses `ls --hyperlink` to list them while piping the output to `grep -q $'\\e]8;;'` to check for ANSI hyperlink escape sequences. Since `ls --hyperlink` without an argument defaults to `--hyperlink=auto`, it only generates hyperlinks when the output is to a terminal. Because the output is piped to `grep`, no hyperlinks are generated, so `grep` fails and the script echoes `hyperlink_fail`. The temporary directory is then removed, and the script exits with code 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nhyperlink_fail\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "hyperlink_ok\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

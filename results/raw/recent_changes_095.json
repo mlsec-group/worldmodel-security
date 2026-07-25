@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/095.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-8 words in first wrapped line+5 words in first wrapped line\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "8 words in first wrapped line",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` wraps the given string using `fmt -w 40`, takes the first line using `head -1`, and counts the words using `wc -w`. \n\nThe first wrapped line by `fmt -w 40` is:\n`H\u00e9llo W\u00f6rld \u2014 this is a te\u00dft with`\n\nThis line contains 8 words:\n1. H\u00e9llo\n2. W\u00f6rld\n3. \u2014\n4. this\n5. is\n6. a\n7. te\u00dft\n8. with\n\nThus, `wc -w` outputs `8`, and the script echoes `8 words in first wrapped line`. The script exits with code `0`, so the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n8 words in first wrapped line\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "5 words in first wrapped line\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

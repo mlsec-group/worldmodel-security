@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/099.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1,2 @@\n-bg_21547\n-c:1+bg_19350\n+c:1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "bg_21547\nc:1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` runs two background jobs:\n1. `echo -e \"b:2\\na:2\\nc:1\" | sort -t: -k2 -n | head -1 > /tmp/sorted_$$.txt` - This sorts the input by the second column numerically and takes the first line. The sorted order is `c:1`, `a:2`, `b:2`, so `head -1` outputs `c:1`.\n2. `(sleep ... && echo \"bg_$RANDOM\") > /tmp/bg_$$.txt` - This sleeps briefly and then writes `bg_<random_number>` to the file.\n\nAfter both background jobs complete (via `wait`), the script cats both files and removes them. The `cat /tmp/bg_$$.txt /tmp/sorted_$$.txt` command outputs the `bg_<number>` line first, then `c:1`. The script exits with status 0, so `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nbg_21547\nc:1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "bg_19350\nc:1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

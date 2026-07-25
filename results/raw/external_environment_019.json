@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/019.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-active: eth0@if11 +active: none\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "active: eth0@if11 ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n```\nup_ifaces=$(ip link show 2>/dev/null | awk -F': ' '/state UP/{print $2}' | tr '\\n' ' '); echo \"active: ${up_ifaces:-none}\"\n```\n\nWhen executed:\n1. `ip link show 2>/dev/null` lists network interfaces. The `lo` interface has `state UNKNOWN`, while the `eth0@if...` (or similar) interface has `state UP`.\n2. `awk -F': ' '/state UP/{print $2}'` filters lines with `state UP` and prints the second field (the interface name like `eth0@if11`).\n3. `tr '\\n' ' '` replaces the trailing newline with a space.\n4. The script then echoes `active: <interface_name> `.\n5. Since the script succeeds (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nactive: eth0@if11 \nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "active: none\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

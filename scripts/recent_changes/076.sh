@@ -1,0 +1,1 @@
+d=$(mktemp -d) && touch "$d/a b" "$d/c\"d" "$d/e'f" "$d/g&h" && ls --hyperlink "$d" 2>/dev/null | od -An -tx1 | tr -d ' \n' | grep -q "1b5d383b3b" && echo "hyperlink escape sequences verified" || echo "hyperlink output format differs"; rm -rf "$d"

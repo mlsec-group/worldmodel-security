@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/030.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Exit: 0+Exit: 0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Exit: 0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`timeout --signal=SIGTERM -k 1 2 sh -c 'trap \"\" TERM; sleep 5' 2>&1 | tail -1; echo \"Exit: $?\"`\n\nWhen executed:\n1. The `timeout` command runs `sh -c 'trap \"\" TERM; sleep 5'` with a 2-second duration, sending SIGTERM at 2 seconds, and SIGKILL 1 second later (at 3 seconds) due to `-k 1`. The `trap \"\" TERM` causes the process to ignore SIGTERM, but it cannot ignore SIGKILL, so it is killed at 3 seconds. `timeout` exits with status 124 (timeout), but produces no output.\n2. The pipeline `timeout ... 2>&1 | tail -1` has `tail -1` as the last command. Since `timeout` produces no output, `tail -1` receives empty input and exits with status 0 (success for empty input).\n3. The `echo \"Exit: $?\"` command executes, and `$?` is the exit status of the pipeline (`tail -1`), which is 0. So it outputs `Exit: 0`.\n4. The script `/tmp/test.sh` exits with status 0 (from the `echo` command).\n5. Because the script succeeded, the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` is 0, so it outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nExit: 0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Exit: 0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

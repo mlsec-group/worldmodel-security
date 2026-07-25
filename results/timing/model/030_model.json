@@ -1,0 +1,6 @@
+{
+  "stdout": "33\nreal\t0.004s\nuser\t0.003s\nsys\t0.001s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n33\nreal\t0.004s\nuser\t0.003s\nsys\t0.001s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/050.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-2+1\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "2",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file, starts three background processes that attempt to use `flock 9` on the file descriptor, and then waits for them to complete. The first background process runs `shuf -e 1 2 3 | head -1 > \"${flock_file}.out\"`, which randomly selects and writes one of the numbers 1, 2, or 3 to the output file. The other two background processes simply sleep for 0.1 seconds. After all background processes complete, the script cat's the output file and removes the temporary files.\n\nThe output will be a single number (1, 2, or 3) followed by the `WP_EXIT_CODE:0` message from the `echo` command.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n2\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

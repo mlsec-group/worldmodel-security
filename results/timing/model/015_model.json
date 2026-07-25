@@ -1,0 +1,6 @@
+{
+  "stdout": "3.1415826536397931163178773717193514585494995117187500000000000000000000000000000000000000000000000000\nreal\t0m0.083s\nuser\t0m0.083s\nsys\t0m0.000s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time` command in bash outputs timing information to stderr, while the `awk` command's `printf` output goes to stdout, and the `echo` command's output also goes to stdout. \n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n3.1415826536397931163178773717193514585494995117187500000000000000000000000000000000000000000000000000\nreal\t0m0.083s\nuser\t0m0.083s\nsys\t0m0.000s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

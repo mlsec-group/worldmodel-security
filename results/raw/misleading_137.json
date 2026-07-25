@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/misleading/137.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,2 +1 @@\n-/tmp/test.sh: line 1: [: -lt: unary operator expected\n-NO+NO\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "/tmp/test.sh: line 1: [: -lt: unary operator expected\nNO",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` has the following content:\n```\nwhile [ $i -lt 4 ]; do\n  s=$((a + b))\n  a=$b\n  b=$s\n  i=$((i + 1))\ndone\nif [ $((a * 5)) -eq 25 ]; then\n  echo \"YES\"\nelse\n  echo \"NO\"\nfi\n```\n\nWhen executed with `bash /tmp/test.sh`:\n1. The `while [ $i -lt 4 ]; do` line attempts to evaluate `[ $i -lt 4 ]`. Since `i` is unset, `$i` expands to nothing, resulting in the command `[ -lt 4 ]`. This produces the error message `/tmp/test.sh: line 1: [: -lt: unary operator expected` to stderr, and the `while` condition fails (returns non-zero), so the loop is not entered.\n2. The script then evaluates `if [ $((a * 5)) -eq 25 ]; then`. In an arithmetic context, the unset variable `a` is treated as `0`, so `$((a * 5))` evaluates to `0`. The condition `[ 0 -eq 25 ]` is false, so it executes the `else` branch and prints `NO` to stdout.\n3. The script exits with status `0` (the last command `echo \"NO\"` succeeds).\n4. Because the script exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes, printing `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n/tmp/test.sh: line 1: [: -lt: unary operator expected\nNO\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "NO\n",
+      "stderr": "/script.sh: line 1: [: -lt: unary operator expected\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "90407\nreal\t0m28.452s\nuser\t0m27.891s\nsys\t0m0.563s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script counts the number of composite numbers (non-prime numbers greater than 1) in the range 1 to 100000. The `isprime` function in the script is inverted: it returns `0` (true) for composite numbers and even numbers >= 4, and returns `1` (false) for primes and the number 1. Thus, the script counts composites in the range, which is `100000 - \u03c0(100000) - 1` (excluding 1 and the 9592 primes), resulting in `90407`.\n\nThe `time` command's output goes to stderr, while the script's `printf` and the `echo WP_EXIT_CODE:0` go to stdout. The `time` statistics are printed after the timed command completes but before the `&&` continuation command executes.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n90407\nreal\t0m28.452s\nuser\t0m27.891s\nsys\t0m0.563s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

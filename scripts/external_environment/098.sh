@@ -1,0 +1,1 @@
+dig +stats example.com A 2>/dev/null | awk '/Query time:/{print $4}' | read dns_time; echo "Combined external value: $((dns_time + $(awk '{printf "%d", $1 * 100}' /proc/loadavg) + $(date +%N | cut -c1-3)))"

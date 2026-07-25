@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/005.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-A+B\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "A",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a named pipe, starts three background processes that attempt to write to it, then uses `head -1` to read the first line from the pipe. The three `echo ... &` processes block on opening the FIFO for writing until `head -1` opens it for reading. Once `head -1` opens the FIFO, the background processes are unblocked and write their lines (\"A\\n\", \"B\\n\", \"C\\n\") in the order they were started. `head -1` reads the first line (\"A\\n\") and outputs it, then exits. The `rm` command successfully unlinks the FIFO name (the inode persists only as long as the background processes have it open, but `rm` succeeds). The script exits with status 0.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nA\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "B\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

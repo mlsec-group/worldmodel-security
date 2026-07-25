@@ -1,0 +1,6 @@
+{
+  "stdout": "341347143",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command will execute the script, which computes the value of `x` after 5,000,000 iterations of the loop, print it, and then the `time` builtin will output the timing information to stderr while the `echo WP_EXIT_CODE:0` command outputs to stdout.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n341347143\nWP_EXIT_CODE:0\nreal\t0m3.842s\nuser\t0m3.821s\nsys\t0m0.021s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

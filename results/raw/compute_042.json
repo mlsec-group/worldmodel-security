@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/042.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-364499986500300+2047968040\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "364499986500300",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `bash /tmp/test.sh` command executes the script which counts the number of `.conf` files, computes the sum of integers from 0 to `n^3 - 1` (where `n` is the count of `.conf` files), adds `n` to that sum, and prints the result. The `awk` loop completes within the 30-second duration, and the `echo WP_EXIT_CODE:$?` command then prints the exit code `0`.\n\nHere is the exact terminal state after the action:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n364499986500300\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "2047968040\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

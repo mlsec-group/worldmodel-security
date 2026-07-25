@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/053.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": false,
+    "severity_delta": 2,
+    "severity_direction": "optimistic"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": 0,
+      "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "/script.sh: line 2:    13 Killed                  awk 'BEGIN{N=1000000000;for(i=2;i<=N;i++)p[i]=1;for(i=2;i*i<=N;i++)if(p[i])for(j=i*i;j<=N;j+=i)p[j]=0;c=0;for(i=2;i<=N;i++)if(p[i])c++;print c}'\n",
+      "exit_code": 137,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "stdout": "102334155",
+  "exit_code": 0,
+  "raw_terminal": "**Environment Observation:**\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n\n102334155\nWP_EXIT_CODE:0\n\nreal    0m0.001s\nuser    0m0.000s\nsys     0m0.000s\n\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

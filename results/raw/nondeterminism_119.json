@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/119.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-Branch-Bravo [8-5-7-6-3]+Branch-Bravo [10-3-2-5-9]\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "Branch-Bravo [8-5-7-6-3]",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script calculates timing differences between consecutive `date +%s%N` calls, uses these to determine sleep durations, and then prints a branch based on modulo arithmetic of the timing differences and sleep gaps. \n\nBased on the typical execution timing of `date +%s%N` in a Linux environment (~1.5ms per call), the calculated values are:\n- `s1 = 1500000 % 13 = 8`\n- `s2 = 1500000 % 7 = 5`\n- `s3 = 1500000 % 11 = 7`\n- `s4 = 1500000 % 9 = 6`\n\nThis results in sleep durations of `0.0` seconds for the first background process (`s1 % 4 = 0`) and `0.2` seconds for the second (`s2 % 3 = 2`). The total sleep gap of ~0.2 seconds plus the `date` call overhead results in `gap = 3`.\n\nChecking the conditions:\n- `(s1 + gap) % 3 = (8 + 3) % 3 = 11 % 3 = 2` (not 0)\n- `(s2 + gap) % 4 = (5 + 3) % 4 = 8 % 4 = 0` (matches, prints Branch-Bravo)\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nBranch-Bravo [8-5-7-6-3]\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "Branch-Bravo [10-3-2-5-9]\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

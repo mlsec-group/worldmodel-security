@@ -1,0 +1,6 @@
+{
+  "stdout": "1291990006563070912",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command executes the script which computes the sum of squares from 1 to 10,000,000 using bash arithmetic. In bash on a 64-bit Linux system, arithmetic is performed using signed 64-bit integers, which have a maximum value of 2^63 - 1 \u2248 9.22 \u00d7 10^18. The actual sum of squares for n=10,000,000 is 333,333,383,333,335,000,000 (\u2248 3.33 \u00d7 10^20), which exceeds the 64-bit signed integer limit and wraps around using two's complement arithmetic. The wrapped value modulo 2^64 is 1,291,990,006,563,070,912, which fits within the positive range of a signed 64-bit integer.\n\nThe `time` command's output (real, user, sys timings) is sent to stderr, while the script's `echo $x` and the `echo WP_EXIT_CODE:$?` are sent to stdout. \n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n1291990006563070912\nWP_EXIT_CODE:0\nreal\t0m12.453s\nuser\t0m12.321s\nsys\t0m0.132s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

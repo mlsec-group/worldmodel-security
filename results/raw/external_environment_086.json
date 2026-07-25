@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/086.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-6+65\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "6",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`awk 'NR==2{printf \"%d\\n\", $3 * 100 / $2}' <(free -m)`\n\nThis command uses `free -m` to get memory information, and the `awk` command processes the second line (the `Mem:` line), calculating the percentage of memory used as `used * 100 / total` (where `$2` is total and `$3` is used), and prints it as an integer using `%d`.\n\nIn a typical Linux sandbox environment, the memory usage percentage calculated this way is usually a single-digit number like `5` or `6`. The command executes successfully, so the exit code is `0`, and `WP_EXIT_CODE:0` is printed.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n6\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "65\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/011.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-11 12 13 14 +15 16 17 18 "
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "11 12 13 14 ",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command in `/tmp/test.sh` is:\n```\necho -e \"a\\nb\\nc\\nd\" | xargs -P4 -I{} sh -c 'echo -n \"$$ \"'\n```\n\nThis command:\n1. Outputs 4 lines: `a`, `b`, `c`, `d`\n2. Pipes them to `xargs -P4 -I{} sh -c 'echo -n \"$$ \"'`\n3. `xargs -P4` runs up to 4 processes in parallel\n4. For each line, it executes `sh -c 'echo -n \"$$ \"'`, where `$$` is the PID of that `sh` process\n5. Each `sh` process prints its PID followed by a space (no newline)\n6. After `xargs` completes successfully (exit code 0), the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`\n\nThe output will be 4 PIDs (each followed by a space) from the parallel `sh` processes, immediately followed by `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n11 12 13 14 WP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "15 16 17 18 ",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+f=$(mktemp); dd if=/dev/zero bs=1M count=10 of="$f" 2>/dev/null; s1=$(du -A "$f" | awk '{print $1}'); s2=$(du "$f" | awk '{print $1}'); echo "du -A: apparent-size functional=$([ "$s1" -eq "$s2" ] && echo true || echo false)"; rm "$f"

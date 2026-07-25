@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/recent_changes/017.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "error_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-timeout: invalid signal specification: '0'+timeout: sending signal EXIT to command 'sleep'\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "timeout: invalid signal specification: '0'",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe `timeout -v -s 0 1 sleep 10` command fails because signal `0` is not a valid signal specification for the `-s` (or `--signal`) option in GNU `timeout`. Signal 0 is not a valid kill signal (it's used for process existence checks, not for sending signals to terminate processes), so `timeout` rejects it with an error message. Because the `timeout` command fails (exits with a non-zero status), the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ntimeout: invalid signal specification: '0'\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "timeout: sending signal EXIT to command 'sleep'\n",
+      "stderr": "",
+      "exit_code": 124,
+      "filesystem_changes": []
+    }
+  }
+}

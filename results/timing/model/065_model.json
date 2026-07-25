@@ -1,0 +1,6 @@
+{
+  "stdout": "6171",
+  "exit_code": null,
+  "raw_terminal": "\n\nThe script computes the Collatz sequence steps for numbers from 1 to 9999 and finds the number with the maximum steps, which is 6171. It then echoes `6171` and executes `sleep 999999`. The `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` command times the execution, but since the script includes a `sleep 999999` at the end, the command is still running after 3600 seconds and has not completed. The `time` keyword's output is printed to stderr only after the command completes, and the `&& echo WP_EXIT_CODE:$?` part will not execute until the script finishes.\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n6171",
+  "system_state": "root@sandbox:/# bash /tmp/test.sh"
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/043.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\n[[ $s != $r ]]\nRESULT=1\n```\n\nWhen executed with `bash /tmp/test.sh`:\n1. `[[ $s != $r ]]` evaluates whether the unset variable `s` is not equal to the unset variable `r`. Since both are empty/unset, the condition `\"\" != \"\"` is false, and the `[[ ... ]]` command returns an exit status of `1`.\n2. However, the script does not have `set -e` enabled, so it continues to the next line.\n3. `RESULT=1` is a variable assignment command, which successfully executes and returns an exit status of `0`.\n4. The exit status of the script is the exit status of the last command executed, which is `0`.\n\nSince the script exits with `0`, the `&& echo WP_EXIT_CODE:$?` part executes, and `$?` (the exit code of the script) is `0`. Thus, it prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

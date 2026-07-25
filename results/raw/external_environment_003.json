@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/003.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +0,0 @@\n-UP"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "UP",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command `ip link show eth0 | grep -o 'state [A-Z]*' | cut -d' ' -f2`, which extracts the operational state of the `eth0` network interface. In a typical Linux/sandbox environment with networking, `ip link show eth0` outputs a line containing `state UP`, and the `grep` and `cut` commands extract `UP`. The script exits with status `0`, so the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nUP\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "Device \"eth0\" does not exist.\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

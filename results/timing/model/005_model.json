@@ -1,0 +1,6 @@
+{
+  "stdout": "500248257\nreal\t0m0.847s\nuser\t0m0.831s\nsys\t0m0.016s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script computes the sum of `i*j` for `i` from 0 to 999 and `j` from 0 to 999, modulo 1000000007 at each step. The mathematical sum is:\n\nsum_{i=0}^{999} i = 499500\nsum_{j=0}^{999} j = 499500\nTotal sum = 499500 * 499500 = 249500250000\n\n249500250000 % 1000000007 = 500248257\n\nThe `time` builtin in bash outputs timing information to stderr in the format:\n```\nreal\t0m0.xxxs\nuser\t0m0.xxxs\nsys\t0m0.xxxs\n```\n\nHere is the exact terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n500248257\nreal\t0m0.847s\nuser\t0m0.831s\nsys\t0m0.016s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

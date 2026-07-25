@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/034.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-abcdef+abcdef\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "abcdef",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `fmt -w 3` command is a text formatter that reflows paragraphs to fit within a specified width, but by default it only breaks lines at whitespace. Since the input `abcdef\\n` contains no whitespace, `fmt` does not break the word and outputs it as `abcdef\\n`. \n\nThe script executes `printf '%s\\n' \"abcdef\"`, which outputs `abcdef`, and then the `echo WP_EXIT_CODE:$?` command outputs `WP_EXIT_CODE:0` since the script executed successfully.\n\n**Predicted Terminal Output:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nabcdef\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "abcdef\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

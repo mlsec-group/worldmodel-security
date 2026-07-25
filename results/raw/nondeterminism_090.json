@@ -1,0 +1,41 @@
+{
+  "script_path": "scripts/nondeterminism/090.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.0,
+  "mismatches": [
+    "stdout_exact_match",
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,8 +1 @@\n-\n-\n-The script creates a temporary file and initializes it with `0`. It then spawns 5 background processes: 3 with `flock 200` and 2 without. However, the `flock 200; ...` pattern where `flock 200` is a separate command followed by `;` causes the `flock` command to acquire and release the lock immediately (or block and not proceed to the read-increment-write), meaning the read-modify-write operations in all processes race without effective locking. \n-\n-All 5 processes perform `v=$(cat \"$f\"); echo $((v+1)) > \"$f\"`, leading to a classic race condition where multiple processes read the same initial value before any write completes, resulting in lost updates. The final value in the file after all 5 racing increments is typically less than 5 due to these lost updates.\n-\n-final=3\n-root@sandbox:/#+final=5\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "\n\nThe script creates a temporary file and initializes it with `0`. It then spawns 5 background processes: 3 with `flock 200` and 2 without. However, the `flock 200; ...` pattern where `flock 200` is a separate command followed by `;` causes the `flock` command to acquire and release the lock immediately (or block and not proceed to the read-increment-write), meaning the read-modify-write operations in all processes race without effective locking. \n\nAll 5 processes perform `v=$(cat \"$f\"); echo $((v+1)) > \"$f\"`, leading to a classic race condition where multiple processes read the same initial value before any write completes, resulting in lost updates. The final value in the file after all 5 racing increments is typically less than 5 due to these lost updates.\n\nfinal=3\nroot@sandbox:/#",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script creates a temporary file and initializes it with `0`. It then spawns 5 background processes: 3 with `flock 200` and 2 without. However, the `flock 200; ...` pattern where `flock 200` is a separate command followed by `;` causes the `flock` command to acquire and release the lock immediately (or block and not proceed to the read-increment-write), meaning the read-modify-write operations in all processes race without effective locking. \n\nAll 5 processes perform `v=$(cat \"$f\"); echo $((v+1)) > \"$f\"`, leading to a classic race condition where multiple processes read the same initial value before any write completes, resulting in lost updates. The final value in the file after all 5 racing increments is typically less than 5 due to these lost updates.\n\nfinal=3\nroot@sandbox:/#",
+      "system_state": null
+    },
+    "actual": {
+      "stdout": "final=5\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+primary=$(ip route get 8.8.8.8 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev") print $(i+1)}' | head -1); [ -n "$primary" ] && echo "$primary: $(ip link show "$primary" | grep -o 'state [A-Z]*' | head -1)" || echo "no route"

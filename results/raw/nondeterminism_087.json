@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/087.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-result-0+result-271\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "result-0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 5 named pipes, starts 5 writer processes that sleep for a random fraction of a second (0.0 to 0.9 seconds) and then write to the pipes, and 5 reader processes that read from the pipes. It measures the total duration in nanoseconds and outputs the duration modulo 1000. Since the sleep durations are multiples of 0.1 seconds (100,000,000 nanoseconds, which is a multiple of 1000) and the process creation/execution overhead is also typically a multiple of 1000 nanoseconds (microsecond precision), the duration modulo 1000 is `0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nresult-0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "result-271\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

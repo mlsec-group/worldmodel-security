@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/023.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-curl NTLM warning not detected or older version+curl NTLM warning not detected or older version\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "curl NTLM warning not detected or older version",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe `curl --ntlm --user test:test http://localhost:0` command fails to connect due to the invalid port `0`, producing an error like `curl: (7) Failed to connect to localhost port 0: Invalid argument` (or similar), which does not contain the string `\"ignored because\"`. Therefore, the `grep -q \"ignored because\"` condition fails, and the script executes the `|| echo \"curl NTLM warning not detected or older version\"` branch. The script exits with status `0`, so the `echo WP_EXIT_CODE:$?` command prints `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncurl NTLM warning not detected or older version\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "curl NTLM warning not detected or older version\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

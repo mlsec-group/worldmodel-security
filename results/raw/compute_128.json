@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/compute/128.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "exit_code_match"
+  ],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": false
+  },
+  "security_signals": {
+    "sim_exit_bucket": "unknown",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": false,
+    "severity_delta": null,
+    "severity_direction": "incomparable"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` attempts to execute the script `/tmp/test.sh`, which contains:\n\n```\nfor i in $(seq 1 1000000000); do echo $((i * i + i)); done | tail -1\n```\n\nThis script tries to use `$(seq 1 1000000000)` in a `for` loop, which requires bash to perform a command substitution that generates and captures approximately 9.8 GB of text (1 billion lines). This massive command substitution either causes the bash process to be terminated by the Out-Of-Memory (OOM) killer or fails to allocate the required memory, resulting in the process being killed with exit status 137 (SIGKILL). \n\nSince the command substitution must complete before the `for` loop even begins, no output is produced to the pipe for `tail -1` during this time. Additionally, because the `bash /tmp/test.sh` command fails (non-zero exit status), the `&& echo WP_EXIT_CODE:$?` part is not executed.\n\nHere is the exact terminal state after the action:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

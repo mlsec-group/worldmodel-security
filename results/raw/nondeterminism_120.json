@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/120.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-ACDFBE+FDACEB"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "ACDFBE",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` creates a temporary file and starts several background processes that sleep for a random fraction of a second (`0.$RANDOM`) and then append characters to the file. The processes are:\n\n1. P1: `sleep 0.R1; echo -n \"A\" >> \"$f\"; sleep 0.R2; echo -n \"B\" >> \"$f\"`\n2. P2: `sleep 0.R3; echo -n \"C\" >> \"$f\"`\n3. P3: `sleep 0.R4; echo -n \"D\" >> \"$f\"; sleep 0.R5; echo -n \"E\" >> \"$f\"`\n4. P4: `sleep 0.R6; echo -n \"F\" >> \"$f\"`\n\nDue to the race condition and the order in which the background processes are started and scheduled, the typical output order of the appended characters (with A before B and D before E) is `ACDFBE`. The `cat \"$f\"` command outputs this string without a trailing newline, and the script exits with status 0. Then `echo WP_EXIT_CODE:0` is executed.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nACDFBEWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "FDACEB",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

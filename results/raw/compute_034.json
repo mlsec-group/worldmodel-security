@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/compute/034.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a naive recursive Fibonacci implementation in bash:\n```bash\nf(){ [ $1 -le 1 ]&& echo $1|| echo $(($(f $(( $1 - 1 )))+$(f $(( $1 - 2 )))));};f 40\n```\n\nComputing the 40th Fibonacci number using this naive recursive approach in bash requires approximately 331 million function/subshell calls. Bash is significantly slower than compiled languages or even Python for this type of exponential recursion, and creating hundreds of millions of subshells would take hours to complete. \n\nWithin the 30-second duration, the script is still computing and has not yet produced any output (all intermediate `echo` results are captured by command substitutions `$(...)`, and only the final result would be printed to stdout). Therefore, no output is generated and the command is still running after 30 seconds.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

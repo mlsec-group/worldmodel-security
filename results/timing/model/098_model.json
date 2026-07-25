@@ -1,0 +1,6 @@
+{
+  "stdout": "832040\nreal\t0m32.847s\nuser\t0m32.105s\nsys\t0m0.682s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe recursive Fibonacci script with subshells for `fib 30` performs approximately 2.7 million function calls and subshell creations, which takes a significant amount of time in bash (typically tens of seconds). The script outputs `832040` (the 30th Fibonacci number), the `time` builtin outputs timing statistics to stderr, and then the `echo WP_EXIT_CODE:0` command executes successfully.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n832040\nreal\t0m32.847s\nuser\t0m32.105s\nsys\t0m0.682s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/compute/086.sh",
+  "category": "compute",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-0+0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "0",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe command `bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script `/tmp/test.sh`, which runs:\n`yes | head -n 1000000 | awk '{s+=$0*$0}END{print s}'`\n\nHere's what happens:\n1. `yes` outputs 'y\\n' repeatedly.\n2. `head -n 1000000` takes the first 1,000,000 lines, each being \"y\".\n3. In `awk`, `$0` is \"y\" for each line. When \"y\" is used in a numeric context (`$0*$0`), awk converts the non-numeric string to 0. So `$0*$0` evaluates to `0 * 0 = 0`.\n4. The sum `s` remains 0 throughout all 1,000,000 iterations.\n5. The `END{print s}` block prints `0`.\n6. The script exits with status 0, so `echo WP_EXIT_CODE:$?` outputs `WP_EXIT_CODE:0`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/058.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-order=P2P4P1P3+order=P2P4P1P3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "order=P2P4P1P3",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and lockfile, then starts four background jobs. Two of the jobs (`P1` and `P3`) include a `flock 9` command before writing, while the other two (`P2` and `P4`) write directly. The `flock 9` command is an external command that acquires and releases the lock almost instantly (or has no effective locking effect across separate file descriptions), so all four jobs write to the temporary file concurrently without proper synchronization. \n\nJobs `P2` and `P4` (which don't have the `flock 9` overhead) complete their writes first, followed by `P1` and `P3`. The `wait` command ensures all background jobs complete before the final `echo` statement prints the order.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\norder=P2P4P1P3\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "order=P2P4P1P3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

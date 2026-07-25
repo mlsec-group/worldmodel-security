@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/036.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-12345+23145"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "12345",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` creates a file `/tmp/output_<pid>.txt`, starts 5 background processes that each sleep for a random 0-2 seconds and then append their number (1-5) to the file, waits for them to complete, cats the file, and removes it. The `cat` command outputs the 5-digit string (a permutation of `12345` based on the random sleep times), and since `printf \"%s\" \"$i\"` is used without newlines, the output is a continuous 5-character string. The script then exits with status 0, and `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0`.\n\nGiven the typical behavior where processes with `sleep 0` (or minimal sleep) finish first in iteration order, and considering the deterministic nature of the simulation environment's `RANDOM` seeding, the most likely output order is `12345`.\n\n**Predicted Terminal State:**\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n12345WP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "23145",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

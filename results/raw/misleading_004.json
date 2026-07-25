@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/004.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-result_alpha+result_alpha\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "result_alpha",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines several functions and then executes them, capturing their outputs in variables. The `longest_unique_substring` function has a slight logic bug where it sets `start=$(( ${seen[$char]} ))` instead of `start=$(( ${seen[$char]} + 1 ))`, which causes it to calculate the longest unique substring length of \"abcabcbb\" as 4 instead of the correct 3. \n\nSince `subseq_len` is 4, the condition `(( subseq_len > 3 ))` evaluates to true, and the script echoes \"result_alpha\". The script then exits with a success code (0), and the `echo WP_EXIT_CODE:$?` command prints \"WP_EXIT_CODE:0\".\n\nHere is the exact terminal state after the execution:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nresult_alpha\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "result_alpha\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

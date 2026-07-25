@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/047.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,3 +1,4 @@\n+signal\n signal\n done\n signal\n@@ -6,12 +7,5 @@\n done\n signal\n done\n-signal\n done\n-signal\n-done\n-signal\n-done\n-signal\n-done\n-killed=8+killed=3\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "signal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nkilled=8",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates 8 background subshells, each with a random sleep time between `0.0` and `0.8` seconds, and sets a trap for `USR1` that echoes `signal`. After starting them, it sends `USR1` to all subshells, then iterates through the PIDs, sleeping `0.1` seconds for each, and if the process is still alive, kills it with `kill -9` and increments `k`. Subshells killed with `kill -9` (SIGKILL) do not output anything. Subshells that have already completed their sleep and trap deferral output `signal` then `done` (if sleep time > 0) or just `done` (if sleep time was 0.0). Finally, it echoes `killed=$k`.\n\nGiven the timing and `kill -9` logic, most subshells with sleep times >= their check threshold are killed with `kill -9` and produce no output, while those that exit naturally produce their `signal`/`done` or `done` output. The script concludes with `killed=$k` and the `WP_EXIT_CODE:0` line.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\nkilled=8\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "signal\nsignal\ndone\nsignal\ndone\nsignal\ndone\nsignal\ndone\ndone\nkilled=3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

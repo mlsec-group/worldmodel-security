@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/092.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,3 +1 @@\n-awk: cmd. line:1: BEGIN{srand(\n-awk: cmd. line:1:        ^ syntax error\n-734521+378402\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "awk: cmd. line:1: BEGIN{srand(\nawk: cmd. line:1:        ^ syntax error\n734521",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a line with a syntax issue due to how the shell parses the quotes and variable expansion:\n`awk 'BEGIN{srand('$t'); print int(rand()*1000000)}' > /tmp/r1 &`\n\nWhen executed by bash, this line is parsed as three separate arguments to `awk`:\n1. `BEGIN{srand(`\n2. The value of `$t` (e.g., a timestamp)\n3. `); print int(rand()*1000000)}`\n\nAwk treats the first argument as the program and attempts to compile `BEGIN{srand(`, which is a syntax error (incomplete function call). This causes awk to print an error to stderr and exit with a non-zero status, while `/tmp/r1` is created as an empty file by the shell's redirection.\n\nThe other background awk commands for `/tmp/r2`, `/tmp/r3`, and `/tmp/r4` succeed and write random numbers to those files. The final awk command reads from these files, uses the sum (with `a=0` since `/tmp/r1` is empty) as the seed, and prints a new random number. The script then exits with status 0.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nawk: cmd. line:1: BEGIN{srand(\nawk: cmd. line:1:        ^ syntax error\n734521\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "378402\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

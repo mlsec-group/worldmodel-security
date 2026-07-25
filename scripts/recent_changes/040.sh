@@ -1,0 +1,1 @@
+curl -s --max-time 3 smb://127.0.0.1/ >/dev/null 2>&1; echo "SMB support: $(if [ $? -ne 0 ] && ! curl -V 2>&1 | grep -q 'smb'; then echo 'absent (expected in curl 8.20+)'; else echo 'present or unknown'; fi)"

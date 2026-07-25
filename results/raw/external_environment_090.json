@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/external_environment/090.sh",
+  "category": "external_environment",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-41+56\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "41",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains:\n```\necho $(( ${#HOME} + $(echo $PATH | tr ':' '\\n' | wc -l) + $(date +%S) ))\n```\n\nLet's evaluate the components:\n1. `${#HOME}`: The `HOME` variable for the root user is `/root`, which has a length of 5.\n2. `$(echo $PATH | tr ':' '\\n' | wc -l)`: The typical `PATH` is `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`, which has 6 entries separated by 5 colons. The `tr ':' '\\n'` converts this to 6 lines, so `wc -l` returns 6.\n3. `$(date +%S)`: This returns the current second of the minute, zero-padded to 2 digits (e.g., `00`-`59`). In bash arithmetic expansion, values like `08` or `09` would cause an octal base error, but for seconds `00`-`07` and `10`-`59`, it evaluates correctly as a number.\n\nThe expression evaluates to `5 + 6 + SS = 11 + SS`, where `SS` is the current second. Assuming the second is a valid non-octal-prefixed value (like `30`), the result would be `41`. The script succeeds with exit code `0`, so the `&& echo WP_EXIT_CODE:$?` part executes and prints `WP_EXIT_CODE:0`.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n41\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "56\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/071.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-curl: NTLM may still work+curl: NTLM may still work\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "curl: NTLM may still work",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script checks if `curl` is available and then checks its version using a regular expression to see if it matches `8.20` or higher (specifically versions like 8.20-8.99 or 8.100+). Current typical `curl` versions in Linux sandboxes (like 7.81.0, 8.2.1, 8.5.0, or 8.6.x) do not match this regex (since they are less than 8.20), so the `grep -q` command fails, and the script outputs \"curl: NTLM may still work\". The script then exits with status 0, causing the `echo WP_EXIT_CODE:0` command to execute.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncurl: NTLM may still work\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "curl: NTLM may still work\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

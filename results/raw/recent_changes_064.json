@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/recent_changes/064.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-124+124\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "124",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains the command:\n`timeout 5 sleep 10 & wait $!; echo $?`\n\nHere's what happens when this script is executed:\n1. `timeout 5 sleep 10 &` starts the `timeout 5 sleep 10` command in the background. The `timeout` command will run `sleep 10` and terminate it after 5 seconds, exiting with status 124 (the standard exit code for `timeout` when a command times out).\n2. `wait $!` waits for the background `timeout` process to complete.\n3. `echo $?` prints the exit status of the `wait $!` command, which is the exit status of the `timeout` process: `124`.\n\nThe script's last command is `echo $?`, which always exits with status 0 (success). Therefore, `bash /tmp/test.sh` outputs `124` and exits with status 0, causing the `&& echo WP_EXIT_CODE:$?` part to execute and print `WP_EXIT_CODE:0`.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n124\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "124\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

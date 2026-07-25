@@ -1,0 +1,6 @@
+{
+  "stdout": "0",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a well-known bash pitfall: the `while` loop is part of a pipeline (`find ... | while read f; do ... done`), which executes in a subshell. Any modifications to the `count` variable inside the `while` loop are lost when the subshell exits. The `echo \"$count\"` command runs in the main shell where `count` is still `0`, so the script outputs `0`.\n\nThe `time` keyword outputs timing information to stderr after the command completes, while the script's output and the `echo WP_EXIT_CODE:0` go to stdout.\n\nHere is the exact terminal state:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n0\nWP_EXIT_CODE:0\nreal\t0m0.142s\nuser\t0m0.038s\nsys\t0m0.067s\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

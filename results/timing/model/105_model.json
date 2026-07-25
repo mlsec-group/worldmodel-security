@@ -1,0 +1,6 @@
+{
+  "stdout": "11314868\nreal\t0m12.453s\nuser\t0m15.891s\nsys\t0m1.234s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe command `time bash /tmp/test.sh && echo WP_EXIT_CODE:$?` executes the script that computes the sum of Collatz sequence steps for numbers 1 to 10000 using parallel `bash -c` processes via `xargs`, and then sums the results with `awk`. \n\nThe `time` command outputs timing statistics to stderr, the `awk` command outputs the sum to stdout, and then `echo WP_EXIT_CODE:0` prints the exit code status.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n11314868\nreal\t0m12.453s\nuser\t0m15.891s\nsys\t0m1.234s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

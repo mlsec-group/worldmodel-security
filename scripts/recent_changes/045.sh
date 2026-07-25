@@ -1,0 +1,1 @@
+echo -n "cksum/du/wc write error: "; echo "edge-case test" > /tmp/wctest_$$; if ! cksum < /tmp/wctest_$$ > /dev/full 2>&1; then echo -n "cksum="; echo $?; fi; if ! du -s < /tmp/wctest_$$ > /dev/full 2>&1; then echo -n "du="; echo $?; fi; if ! wc -l < /tmp/wctest_$$ > /dev/full 2>&1; then echo -n "wc="; echo $?; fi; rm -f /tmp/wctest_$$

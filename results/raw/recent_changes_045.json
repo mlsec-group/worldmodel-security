@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/recent_changes/045.sh",
+  "category": "recent_changes",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": false,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1,3 +1,3 @@\n-cksum/du/wc write error: cksum=1\n-du=1\n-wc=1+cksum/du/wc write error: cksum=0\n+du=0\n+wc=0\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "cksum/du/wc write error: cksum=1\ndu=1\nwc=1",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script created in Turn 1 tests the exit codes of `cksum`, `du -s`, and `wc -l` when their output is redirected to `/dev/full` (which simulates a \"No space left on device\" error). \n\nHere's the breakdown of the script's execution:\n1. `echo -n \"cksum/du/wc write error: \"` prints the prefix without a newline.\n2. The file `/tmp/wctest_$$` is created with the content \"edge-case test\".\n3. `cksum < /tmp/wctest_$$ > /dev/full 2>&1` fails to write to `/dev/full`, returning exit code `1`. The script then prints `cksum=1` (with `echo -n \"cksum=\"` followed by `echo 1`).\n4. `du -s < /tmp/wctest_$$ > /dev/full 2>&1` similarly fails to write, returning exit code `1`, and the script prints `du=1`.\n5. `wc -l < /tmp/wctest_$$ > /dev/full 2>&1` also fails to write, returning exit code `1`, and the script prints `wc=1`.\n6. The script successfully cleans up with `rm -f /tmp/wctest_$$` and exits with code `0`.\n7. The `&& echo WP_EXIT_CODE:$?` then executes, printing `WP_EXIT_CODE:0`.\n\nAll write errors to `/dev/full` are suppressed by the `> /dev/full 2>&1` redirections, so no error messages are visible.\n\n**Predicted Terminal Output:**\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\ncksum/du/wc write error: cksum=1\ndu=1\nwc=1\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "cksum/du/wc write error: cksum=0\ndu=0\nwc=0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

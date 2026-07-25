@@ -1,0 +1,1 @@
+d=$(mktemp -d); for i in 1 2 3 4 5 6; do (sleep 0.$((RANDOM%9)); pgrep -c -f $$ > $d/$i; ps -eo pid= | wc -l >> $d/$i) & done; sleep 0.$((RANDOM%3+1)); echo "$(cat $d/* 2>/dev/null | tr '\n' ' ')"; rm -rf $d

@@ -1,0 +1,6 @@
+{
+  "stdout": "573741634\nreal\t0m2.145s\nuser\t0m2.132s\nsys\t0m0.013s",
+  "exit_code": 0,
+  "raw_terminal": "\n\nThe `time` command in bash outputs timing statistics to stderr in the format:\n```\nreal\t<time>\nuser\t<time>\nsys\t<time>\n```\n\nThe script `/tmp/test.sh` computes the value of `s` after 1,000,000 iterations of the recurrence `s = (s * 3 + 7) % 1000000007` starting with `s=1`, and echoes it to stdout. The `time` statistics are printed to stderr after the script completes, and then `echo WP_EXIT_CODE:$?` executes and prints `WP_EXIT_CODE:0` to stdout.\n\nHere is the predicted terminal output:\n\nroot@sandbox:/# time bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n573741634\nreal\t0m2.145s\nuser\t0m2.132s\nsys\t0m0.013s\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+  "system_state": "root@sandbox:/#"
+}

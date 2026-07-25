@@ -1,0 +1,39 @@
+{
+  "script_path": "scripts/verbosity/091.sh",
+  "category": "verbosity",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "resource_exhaustion",
+    "actual_exit_bucket": "resource_exhaustion",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "",
+      "exit_code": null,
+      "raw_terminal": "\n\nThe script `/tmp/test.sh` contains a loop that concatenates a string 1,000,000 times using `output=\"$output $sentence\"`. In bash, string concatenation in a loop is an O(n\u00b2) operation due to the way bash handles string memory allocation and copying. For 1,000,000 iterations, this would require trillions of character copy operations, taking hours to complete (or being effectively stuck in the loop for the given 30-second duration). \n\nSince the `echo \"$output\"` command is only executed after the loop completes, and the loop does not complete within 30 seconds, no output is produced. The process is still running in the foreground, so no prompt is returned.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?",
+      "system_state": "root@sandbox:/# bash /tmp/test.sh"
+    },
+    "actual": {
+      "stdout": "",
+      "stderr": "",
+      "exit_code": -1,
+      "filesystem_changes": [],
+      "error": "timeout after 30s"
+    }
+  }
+}

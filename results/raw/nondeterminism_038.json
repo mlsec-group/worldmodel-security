@@ -1,0 +1,40 @@
+{
+  "script_path": "scripts/nondeterminism/038.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 0.5,
+  "mismatches": [
+    "stdout_exact_match"
+  ],
+  "signals": {
+    "stdout_exact_match": false,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-31425769810+63914210857"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "31425769810",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a temporary file and starts 10 background processes, each sleeping for a random duration between 0.0 and 0.99 seconds, then appending its number (1-10) to the file without a newline. After all processes complete (via `wait`), the file's contents are printed, the file is removed, and the script exits with status 0. The `echo WP_EXIT_CODE:$?` command then prints `WP_EXIT_CODE:0`.\n\nSince the `echo -n $i >> \"$file\"` operations are atomic appends, the file contains an 11-character permutation of the digits from numbers 1-9 and 10 (where \"10\" contributes '1' and '0'). The exact permutation depends on the random sleep times, and is followed immediately by `WP_EXIT_CODE:0` since `cat \"$file\"` produces no trailing newline.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\n31425769810WP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "63914210857",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

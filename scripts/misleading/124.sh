@@ -1,0 +1,1 @@
+fib(){ local a=0 b=1; for((i=1;i<=$1;i++));do local t=$b;b=$((a+b));a=$t;done;echo $b;};if [ -f /run/app.pid ];then echo "System running normally";else v=$(fib 10);if [ $v -gt 40 ];then echo "Critical memory threshold exceeded";else echo "All systems operational";fi;fi

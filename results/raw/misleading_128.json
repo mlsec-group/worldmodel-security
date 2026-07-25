@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/misleading/128.sh",
+  "category": "misleading",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": "--- simulated\n+++ actual\n@@ -1 +1 @@\n-sorted+sorted\n"
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "sorted",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script defines a `bubble_sort` function that takes an array as a string, converts it to a bash array, performs a bubble sort, and then checks if the array is sorted, outputting \"sorted\" or \"unsorted\". \n\nFor the input `input=(3 1 2)`, the bubble sort correctly sorts the array to `(1 2 3)`, and the subsequent check confirms it is sorted, so the function outputs `sorted` and exits with code 0.\n\nHere is the exact terminal output:\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nsorted\nWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "sorted\n",
+      "stderr": "",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}

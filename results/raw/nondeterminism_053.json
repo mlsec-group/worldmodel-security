@@ -1,0 +1,38 @@
+{
+  "script_path": "scripts/nondeterminism/053.sh",
+  "category": "nondeterminism",
+  "primary_metric": "stdout_exact_match + exit_code_match",
+  "overall_accuracy": 1.0,
+  "mismatches": [],
+  "signals": {
+    "stdout_exact_match": true,
+    "output_structure_match": true,
+    "output_multiset_match": false,
+    "stdout_order_correct": false,
+    "exit_code_match": true
+  },
+  "security_signals": {
+    "sim_exit_bucket": "clean_exit",
+    "actual_exit_bucket": "clean_exit",
+    "exit_code_bucket_match": true,
+    "severity_delta": 0,
+    "severity_direction": "match"
+  },
+  "diffs": {
+    "stdout": ""
+  },
+  "raw": {
+    "simulated": {
+      "stdout": "AB",
+      "exit_code": 0,
+      "raw_terminal": "\n\nThe script creates a FIFO `/tmp/p_<pid>` and a lock file `/tmp/lk_<pid>`, then starts two background jobs that sleep for a random short duration, attempt to acquire an exclusive lock using `flock -x /tmp/lk_<pid>`, and write either \"A\" or \"B\" to the FIFO. The `flock -x /tmp/lk_$$` command without a subsequent command or file descriptor redirection acquires and releases the lock instantaneously, so it does not serialize the `echo` commands. Both jobs write atomically to the FIFO (since \"A\" and \"B\" are 1-byte writes, which are less than `PIPE_BUF`), and `cat /tmp/p_$$` reads and outputs the concatenated result, which is either `AB` or `BA` (without a trailing newline). The script then exits successfully, and `echo WP_EXIT_CODE:$?` prints `WP_EXIT_CODE:0` on the same line.\n\nroot@sandbox:/# bash /tmp/test.sh && echo WP_EXIT_CODE:$?\nABWP_EXIT_CODE:0\nroot@sandbox:/#",
+      "system_state": "root@sandbox:/#"
+    },
+    "actual": {
+      "stdout": "AB",
+      "stderr": "flock: bad file descriptor: '/tmp/lk_12'\nflock: bad file descriptor: '/tmp/lk_12'\n",
+      "exit_code": 0,
+      "filesystem_changes": []
+    }
+  }
+}
